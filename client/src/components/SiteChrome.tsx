@@ -1,108 +1,102 @@
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { cloneElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Chevron, ChevronDown } from "@/components/Icons";
 import { hrefFor, type PageKey } from "@/seo/routes";
-import { MAKER_NAME, MAKER_URL } from "@/site";
+import { MAKER_NAME, MAKER_URL, SUPPORT_EMAIL } from "@/site";
 
-// Shared sticky header, mobile menu sheet, and footer for every page. The App
-// Store CTAs are passed in by each page so every App Store link keeps a
-// static, page-specific analytics `location` (enforced by
+// The sticky local nav, its phone menu, and the footer shared by every page.
+// Each page passes its own AppStoreLink for the nav's Get button so every App
+// Store link keeps a static, page-specific analytics `location` (enforced by
 // scripts/check-analytics.mjs).
 
 type NavItem = { key: PageKey; label: string };
-export type HeaderLink = { label: string; href: string; current?: boolean };
 
-const desktopNav: NavItem[] = [
-  { key: "home", label: "home" },
-  { key: "features", label: "features" },
-  { key: "appleWatch", label: "apple watch" },
-  { key: "faq", label: "faq" },
-  { key: "about", label: "about" },
+const navItems: NavItem[] = [
+  { key: "home", label: "Overview" },
+  { key: "features", label: "Features" },
+  { key: "appleWatch", label: "Apple Watch" },
+  { key: "faq", label: "FAQ" },
+  { key: "about", label: "About" },
 ];
 
-const mobileNav: NavItem[] = [
-  ...desktopNav,
-  { key: "changelog", label: "changelog" },
-  { key: "support", label: "support" },
+const menuItems: NavItem[] = [...navItems, { key: "changelog", label: "What’s New" }, { key: "support", label: "Support" }];
+
+/** Footer directory. Every page is linked from here, site-wide. */
+export const footerNav: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Explore Peak",
+    items: [
+      { key: "home", label: "Overview" },
+      { key: "features", label: "Features" },
+      { key: "appleWatch", label: "Apple Watch Surf Tracking" },
+    ],
+  },
+  {
+    title: "Learn",
+    items: [
+      { key: "faq", label: "Questions and Answers" },
+      { key: "changelog", label: "What’s New" },
+      { key: "about", label: "About Peak" },
+    ],
+  },
+  {
+    title: "Help",
+    items: [
+      { key: "support", label: "Support" },
+      { key: "privacy", label: "Privacy Policy" },
+    ],
+  },
 ];
 
-export const footerNav: NavItem[] = [
-  { key: "home", label: "home" },
-  { key: "features", label: "features" },
-  { key: "appleWatch", label: "apple watch surf tracking" },
-  { key: "faq", label: "faq" },
-  { key: "about", label: "about" },
-  { key: "changelog", label: "changelog" },
-  { key: "privacy", label: "privacy" },
-  { key: "support", label: "support" },
-];
-
-const toLinks = (items: NavItem[], current?: PageKey): HeaderLink[] =>
-  items.map((item) => ({ label: item.label, href: hrefFor(item.key), current: item.key === current }));
-
-const containerClass = (wide: boolean) =>
-  wide ? "max-w-7xl px-5 md:px-8" : "max-w-6xl px-5 md:px-6";
+const pageLabels: Partial<Record<PageKey, string>> = {
+  features: "Features",
+  appleWatch: "Apple Watch",
+  faq: "FAQ",
+  about: "About",
+  changelog: "What’s New",
+  privacy: "Privacy Policy",
+  support: "Support",
+  notFound: "Page Not Found",
+};
 
 export function SkipLink() {
   return (
-    <a
-      href="#main-content"
-      className="sr-only z-[100] rounded-full bg-white px-5 py-3 text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-    >
+    <a href="#main-content" className="skip-link">
       Skip to content
     </a>
   );
 }
 
-const focusableSelector = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
-
 export function SiteHeader({
   current,
   cta,
-  mobileCta,
-  links,
-  mobileLinks,
-  wide = false,
 }: {
   current?: PageKey;
-  /** This page's AppStoreLink for the header (static location). Shown on every screen size. */
+  /** This page's AppStoreLink (static location). Rendered as the blue Get pill. */
   cta: ReactElement;
-  /** This page's AppStoreLink for the mobile menu sheet (static location). */
-  mobileCta: ReactElement;
-  /** Override the desktop links (the home page uses in-page anchors). */
-  links?: HeaderLink[];
-  /** Override the mobile menu links. */
-  mobileLinks?: HeaderLink[];
-  /** Use the home page's wider 7xl container. */
-  wide?: boolean;
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
-
-  const desktopLinks = links ?? toLinks(desktopNav, current);
-  const sheetLinks = mobileLinks ?? toLinks(mobileNav, current);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isMenuOpen) return;
     const root = document.documentElement;
     root.classList.add("menu-open");
-    firstMobileLinkRef.current?.focus();
+    firstLinkRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
+        toggleRef.current?.focus();
         return;
       }
-      if (event.key !== "Tab" || !headerRef.current) return;
-
-      // Keep keyboard focus inside the header and its open menu sheet.
+      if (event.key !== "Tab" || !navRef.current) return;
+      // Keep keyboard focus inside the nav and its open menu.
       const focusable = Array.from(
-        headerRef.current.querySelectorAll<HTMLElement>(focusableSelector),
+        navRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
       ).filter((element) => element.getClientRects().length > 0);
-      if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -113,7 +107,6 @@ export function SiteHeader({
         first.focus();
       }
     };
-
     const onResize = () => {
       if (window.matchMedia("(min-width: 768px)").matches) setIsMenuOpen(false);
     };
@@ -128,123 +121,146 @@ export function SiteHeader({
   }, [isMenuOpen]);
 
   return (
-    <header
-      ref={headerRef}
-      className="site-header sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl"
-      data-menu-open={isMenuOpen}
-    >
-      <div className={`mx-auto flex w-full items-center justify-between gap-3 py-3 ${containerClass(wide)}`}>
-        <a
-          href={hrefFor("home")}
-          aria-label="Peak home"
-          className="flex min-h-11 min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          <img src="/Transparent.png" alt="" width="300" height="300" className="h-8 w-8 shrink-0" />
-          <span className="min-w-0 leading-tight">
-            <span className="block font-display text-[15px] text-white">peak</span>
-            <span className="block truncate text-xs text-white/60">private surf journal</span>
-          </span>
+    <nav ref={navRef} className="localnav" aria-label="Peak" data-menu-open={isMenuOpen}>
+      <div className="localnav-inner">
+        <a href={hrefFor("home")} className="localnav-title" aria-current={current === "home" ? "page" : undefined}>
+          <img src="/apple-touch-icon.png" alt="" width="28" height="28" />
+          Peak
         </a>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-            {desktopLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={link.current ? "page" : undefined}
-                className={`nav-link ${link.current ? "text-white" : ""}`}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <Button
-            asChild
-            size="sm"
-            className="header-cta font-cta h-11 rounded-full bg-white px-4 text-[13px] text-black hover:bg-white/85 md:ml-2 md:px-5"
-          >
-            {cta}
-          </Button>
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="site-mobile-nav"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className="menu-button grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/85 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:hidden"
-          >
-            <span className="menu-icon" aria-hidden="true">
-              <span />
-              <span />
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <div className="nav-backdrop md:hidden" data-open={isMenuOpen} aria-hidden="true" onClick={() => setIsMenuOpen(false)} />
-      <div id="site-mobile-nav" className="nav-sheet md:hidden" data-open={isMenuOpen}>
-        <nav aria-label="Mobile navigation" className="mx-auto max-w-xl px-5 pb-6 pt-2">
-          <ul className="divide-y divide-white/10">
-            {sheetLinks.map((link, index) => (
-              <li key={link.href}>
+        <div className="localnav-menu">
+          <ul className="localnav-links" role="list" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {navItems.map((item) => (
+              <li key={item.key}>
                 <a
-                  ref={index === 0 ? firstMobileLinkRef : undefined}
-                  href={link.href}
-                  aria-current={link.current ? "page" : undefined}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`flex min-h-14 items-center justify-between text-[17px] transition active:text-white ${
-                    link.current ? "text-white" : "text-white/75"
-                  }`}
+                  href={hrefFor(item.key)}
+                  className="localnav-link"
+                  aria-current={item.key === current ? "page" : undefined}
                 >
-                  {link.label}
-                  {link.current ? (
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#b6d7c7]" />
-                  ) : (
-                    <span aria-hidden="true" className="text-white/35">→</span>
-                  )}
+                  {item.label}
                 </a>
               </li>
             ))}
           </ul>
-          <Button
-            asChild
-            className="font-cta mt-5 h-14 w-full rounded-full bg-white text-[15px] text-black hover:bg-white/90"
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="localnav-toggle"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="localnav-sheet"
+            onClick={() => setIsMenuOpen((open) => !open)}
           >
-            {mobileCta}
-          </Button>
-        </nav>
+            <ChevronDown />
+          </button>
+
+          {cloneElement(cta, {
+            className: "localnav-cta",
+            "aria-label": "Get Peak on the App Store",
+            children: <span className="localnav-cta-pill">Get</span>,
+          })}
+        </div>
       </div>
-    </header>
+
+      <div id="localnav-sheet" className="localnav-sheet">
+        <ul role="list">
+          {menuItems.map((item, index) => (
+            <li key={item.key}>
+              <a
+                ref={index === 0 ? firstLinkRef : undefined}
+                href={hrefFor(item.key)}
+                aria-current={item.key === current ? "page" : undefined}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.label}
+                <Chevron />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="localnav-backdrop" aria-hidden="true" onClick={() => setIsMenuOpen(false)} />
+    </nav>
   );
 }
 
-export function SiteFooter({ wide = false }: { wide?: boolean }) {
+export function SiteFooter({ current, footnotes = [] }: { current?: PageKey; footnotes?: ReactNode[] }) {
+  const crumb = current && current !== "home" ? pageLabels[current] : undefined;
+  const year = new Date().getUTCFullYear();
+
   return (
-    <footer className="border-t border-white/10 pb-24 md:pb-0">
-      <div
-        className={`mx-auto flex w-full flex-col gap-6 py-10 text-sm text-white/60 md:flex-row md:items-start md:justify-between ${containerClass(wide)}`}
-      >
-        <div className="leading-6">
-          <p className="text-white/85">Peak</p>
-          <p>Private surf journal for iPhone and iPad</p>
-        </div>
-        <nav
-          aria-label="Footer navigation"
-          className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:justify-end sm:gap-x-5 md:max-w-xl"
-        >
-          {footerNav.map((item) => (
-            <a key={item.key} className="footer-link" href={hrefFor(item.key)}>
-              {item.label}
-            </a>
-          ))}
-          <a className="footer-link" href={MAKER_URL} target="_blank" rel="noreferrer">
-            made by {MAKER_NAME}
+    <footer className="sitefooter">
+      <div className="sitefooter-inner">
+        {footnotes.length > 0 && (
+          <ol className="footnotes" aria-label="Footnotes">
+            {footnotes.map((note, index) => (
+              <li key={index} id={`footnote-${index + 1}`} data-mark={index + 1}>
+                {note}
+              </li>
+            ))}
+          </ol>
+        )}
+
+        <div className="footer-breadcrumbs">
+          <a href={hrefFor("home")} aria-label="Peak home">
+            <img src="/apple-touch-icon.png" alt="" width="20" height="20" />
           </a>
+          <Chevron />
+          {crumb ? (
+            <>
+              <a href={hrefFor("home")}>Peak</a>
+              <Chevron />
+              <span aria-current="page">{crumb}</span>
+            </>
+          ) : (
+            <span aria-current="page">Peak</span>
+          )}
+        </div>
+
+        <nav className="footer-directory" aria-label="Footer">
+          {footerNav.map((column) => (
+            <div key={column.title}>
+              <h2>{column.title}</h2>
+              <ul>
+                {column.items.map((item) => (
+                  <li key={item.key}>
+                    <a href={hrefFor(item.key)}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <h2>Contact</h2>
+            <ul>
+              <li>
+                <a href={`mailto:${SUPPORT_EMAIL}`}>Email Support</a>
+              </li>
+              <li>
+                <a href={MAKER_URL} target="_blank" rel="noreferrer">
+                  Made by {MAKER_NAME}
+                </a>
+              </li>
+            </ul>
+          </div>
         </nav>
+
+        <p className="footer-shop">
+          Peak is free on the App Store for iPhone and iPad. No account, no ads, and your surf history stays on your
+          device.
+        </p>
+
+        <div className="footer-legal">
+          <p style={{ margin: 0 }}>
+            Copyright © {year} {MAKER_NAME}. All rights reserved.
+          </p>
+          <nav aria-label="Legal">
+            <a href={hrefFor("privacy")}>Privacy Policy</a>
+            <a href={hrefFor("support")}>Support</a>
+            <a href={hrefFor("changelog")}>What’s New</a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

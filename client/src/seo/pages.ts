@@ -470,8 +470,8 @@ export function renderHead(page: SitePage) {
     `<link rel="shortcut icon" href="/favicon.ico" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`,
     `<link rel="alternate" type="text/plain" title="Peak Surf for AI assistants" href="/llms.txt" />`,
-    meta("name", "theme-color", "#000000"),
-    meta("name", "color-scheme", "dark"),
+    meta("name", "theme-color", "#ffffff"),
+    meta("name", "color-scheme", "light"),
   );
 
   if (page.usesCloudinary) {

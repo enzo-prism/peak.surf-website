@@ -1,191 +1,112 @@
-
-
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import AppleLogo from "@/components/AppleLogo";
+import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
-import { AppStoreBadge } from "@/components/AppStoreBadge";
-import { MobileDownloadBar } from "@/components/MobileDownloadBar";
-import { SiteFooter, SiteHeader, SkipLink } from "@/components/SiteChrome";
+import { DownloadBlock, PageHero, PageShell } from "@/components/Kit";
 
 const timeline = [
-  {
-    year: "2022",
-    detail: "started as a senior project at cal poly san luis obispo.",
-  },
-  {
-    year: "2025",
-    detail: "became a web app.",
-  },
-  {
-    year: "2026",
-    detail: "released the ios app.",
-  },
+  { year: "2022", detail: "Started as a senior project at Cal Poly San Luis Obispo." },
+  { year: "2025", detail: "Became a web app." },
+  { year: "2026", detail: "Released the iOS app." },
 ];
 
 const projectImages = [
   {
-    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/v1768584748/Frame_9_yra6b9.webp",
-    alt: "senior project board.",
-    label: "senior project (2022)",
+    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_900/v1768584748/Frame_9_yra6b9.webp",
+    alt: "Senior project board.",
+    label: "Senior project, 2022",
   },
   {
-    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/v1768584748/Frame_8_npiaty.webp",
-    alt: "initial backend architecture diagram 01.",
-    label: "backend architecture",
+    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_900/v1768584748/Frame_8_npiaty.webp",
+    alt: "Initial backend architecture diagram, part one.",
+    label: "Backend architecture",
   },
   {
-    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/v1768584746/Frame_7_owtjqy.webp",
-    alt: "initial backend architecture diagram 02.",
-    label: "backend architecture",
+    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_900/v1768584746/Frame_7_owtjqy.webp",
+    alt: "Initial backend architecture diagram, part two.",
+    label: "Backend architecture",
   },
   {
-    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/v1768584754/Frame_13_jkc6yo.webp",
-    alt: "early logo explorations.",
-    label: "early logo concepts",
+    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_900/v1768584754/Frame_13_jkc6yo.webp",
+    alt: "Early logo explorations.",
+    label: "Early logo concepts",
   },
   {
-    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/v1768584750/Frame_6_x212si.webp",
-    alt: "early ui and ux concept 01.",
-    label: "early ui + ux concepts",
+    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_900/v1768584750/Frame_6_x212si.webp",
+    alt: "Early UI and UX concept, part one.",
+    label: "Early UI and UX concepts",
   },
   {
-    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/v1768584750/Frame_5_drfacf.webp",
-    alt: "early ui and ux concept 02.",
-    label: "early ui + ux concepts",
+    src: "https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_900/v1768584750/Frame_5_drfacf.webp",
+    alt: "Early UI and UX concept, part two.",
+    label: "Early UI and UX concepts",
   },
 ];
 
 function AboutPage() {
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <SkipLink />
-      <SiteHeader
-        current="about"
-        cta={
-          <AppStoreLink location="about_header">
-            <AppleLogo className="text-base" />
-            download
-          </AppStoreLink>
-        }
-        mobileCta={
-          <AppStoreLink location="about_mobile_menu">
-            <AppleLogo className="text-base" />
-            download
-          </AppStoreLink>
-        }
-      />
+    <PageShell
+      current="about"
+      cta={<AppStoreLink location="about_header" />}
+      stickyBar={<AppStoreLink location="about_sticky_bar" />}
+    >
+      <PageHero eyebrow="About Peak" title="A senior project turned surf journal." />
 
-      <main id="main-content" tabIndex={-1} className="relative">
-        <section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12">
-          <div className="flex items-center gap-3">
-            <Badge
-              variant="outline"
-              className="font-lower border-border/60 text-xs text-muted-foreground"
-            >
-              about peak
-            </Badge>
-            <Separator className="flex-1 w-auto bg-border/60" />
-          </div>
-          <div className="mt-6 max-w-3xl">
-            <h1 className="font-hero text-4xl leading-tight md:text-5xl">
-              a senior project turned surf journal.
-            </h1>
-            <p className="mt-6 text-sm text-muted-foreground">
-              peak started in 2022 as a senior project at cal poly san luis obispo.
-              enzo created it and spent his last two years at cal poly refining the work.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              while working at apple, he partnered with a program manager, product marketing
-              managers, and product designers to elevate the peak app design and concept.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              it became a web app in 2025, released the ios app in 2026, and we are excited for the
-              future of peak.
-            </p>
-          </div>
-        </section>
+      <section className="wrap" style={{ paddingBottom: 96 }} aria-label="Peak’s story">
+        <div className="prose t-intro" data-reveal>
+          <p style={{ marginTop: 0 }}>
+            <strong>Peak started in 2022 as a senior project at Cal Poly San Luis Obispo.</strong> Enzo created it and
+            spent his last two years at Cal Poly refining the work.
+          </p>
+          <p>
+            While working at Apple, he partnered with a program manager, product marketing managers, and product
+            designers to elevate the Peak app design and concept.
+          </p>
+          <p>
+            It became a web app in 2025, released the iOS app in 2026, and we are excited for the future of Peak.
+          </p>
+        </div>
 
-        <section className="mx-auto w-full max-w-6xl px-6 pb-20">
-          <Card className="border-border/60 bg-card/40">
-            <CardHeader className="space-y-2">
-              <h2 className="font-hero text-2xl font-semibold leading-none tracking-tight md:text-3xl">timeline</h2>
-            </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-3">
-              {timeline.map((item) => (
-                <Card key={item.year} className="border-border/60 bg-background/40">
-                  <CardHeader className="space-y-2 p-4">
-                    <CardTitle className="text-base font-semibold text-foreground">
-                      {item.year}
-                    </CardTitle>
-                    <CardDescription className="text-sm text-muted-foreground">
-                      {item.detail}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              ))}
-            </CardContent>
-          </Card>
-        </section>
+        <h2 className="t-title" style={{ margin: "88px 0 28px" }} data-reveal>
+          Timeline
+        </h2>
+        <ol className="timeline">
+          {timeline.map((item, index) => (
+            <li key={item.year} data-reveal={String(index + 1)}>
+              <span className="timeline-year">{item.year}</span>
+              <p className="t-body">{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        <section className="mx-auto w-full max-w-6xl px-6 pb-24">
-          <div className="flex items-center gap-3">
-            <Badge
-              variant="outline"
-              className="font-lower border-border/60 text-xs text-muted-foreground"
-            >
-              project archive
-            </Badge>
-            <Separator className="flex-1 w-auto bg-border/60" />
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projectImages.map((image) => (
-              <Card
-                key={image.src}
-                className="group overflow-hidden border-border/60 bg-card/40 shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-auto"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <CardContent className="p-4">
-                  <p className="font-lower text-xs text-muted-foreground">
-                    {image.label}
-                  </p>
-                </CardContent>
-              </Card>
+      <section className="section theme-dark" aria-labelledby="archive-title">
+        <div className="wrap">
+          <h2 id="archive-title" className="t-headline" style={{ margin: 0 }} data-reveal>
+            From the project archive.
+          </h2>
+          <ul className="archive">
+            {projectImages.map((image, index) => (
+              <li key={image.src} data-reveal={String((index % 3) + 1)}>
+                <figure>
+                  <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                  <figcaption className="t-caption">{image.label}</figcaption>
+                </figure>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </div>
+      </section>
 
-        <section className="mx-auto w-full max-w-6xl px-6 pb-28">
-          <Card className="border-border/60 bg-card/40">
-            <CardContent className="flex flex-col items-center gap-6 p-10 text-center md:p-12">
-              <h2 className="font-hero text-3xl md:text-4xl">
-                excited for the future of peak.
-              </h2>
-              <AppStoreLink location="about_footer_cta" data-download-cta className="app-badge-link ">
-                <AppStoreBadge />
-              </AppStoreLink>
-            </CardContent>
-          </Card>
-        </section>
-      </main>
-
-      <SiteFooter />
-      <MobileDownloadBar link={<AppStoreLink location="about_sticky_bar" />} />
-    </div>
+      <DownloadBlock
+        title="Excited for the future of Peak."
+        intro="Peak is free on the App Store for iPhone and iPad, with no account and no ads."
+        badge={
+          <AppStoreLink location="about_footer_cta" data-download-cta className="app-badge-link">
+            <AppStoreBadge className="h-[54px]" />
+          </AppStoreLink>
+        }
+        qr={<AppStoreQr />}
+      />
+    </PageShell>
   );
 }
 

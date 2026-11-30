@@ -1,48 +1,43 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import AppleLogo from "@/components/AppleLogo";
+import type { ReactNode } from "react";
+
 import AppStoreLink from "@/components/AppStoreLink";
-import { MobileDownloadBar } from "@/components/MobileDownloadBar";
-import { SiteFooter, SiteHeader, SkipLink } from "@/components/SiteChrome";
+import { GradientLock } from "@/components/Icons";
+import { PageShell } from "@/components/Kit";
 import { SUPPORT_EMAIL } from "@/site";
 
-const supportEmail = SUPPORT_EMAIL;
-
-const privacySections = [
+const privacySections: { title: string; body: ReactNode }[] = [
   {
-    title: "on-device data",
+    title: "On-device data",
     body: (
       <p>
-        Peak stores sessions, spots, gear, buddies, photos, videos, settings, your saved surf plan, and an unfinished draft
-        locally using on-device storage. That data stays on your device unless you
-        export a backup, share a session card, or choose an optional feature below.
+        Peak stores sessions, spots, gear, buddies, photos, videos, settings, your saved surf plan, and an unfinished
+        draft locally using on-device storage. That data stays on your device unless you export a backup, share a
+        session card, or choose an optional feature below.
       </p>
     ),
   },
   {
-    title: "auto-fill conditions",
+    title: "Auto-fill conditions",
     body: (
       <>
         <p>
-          Auto-fill Conditions sends only the session time window and the surf
-          break&apos;s pinned coordinates to the public Open-Meteo marine and
-          weather APIs over HTTPS.
+          Auto-fill Conditions sends only the session time window and the surf break&apos;s pinned coordinates to the
+          public Open-Meteo marine and weather APIs over HTTPS.
         </p>
         <p>
-          Request conditions for a pinned break or enable automatic forecast refresh in Settings. Automatic refresh is off by default. These requests exclude notes, gear, photos, buddies, and Health data. Optional station tide predictions use NOAA station information, a confirmed station ID, and a date range.
+          Request conditions for a pinned break or enable automatic forecast refresh in Settings. Automatic refresh is
+          off by default. These requests exclude notes, gear, photos, buddies, and Health data. Optional station tide
+          predictions use NOAA station information, a confirmed station ID, and a date range.
         </p>
       </>
     ),
   },
   {
-    title: "location",
+    title: "Location",
     body: (
       <p>
-        Location is optional. If you use your location or pin a spot on the map,
-        Peak uses it only to place that pin and enable conditions auto-fill for
-        it. You can always log a name-only spot.
+        Location is optional. If you use your location or pin a spot on the map, Peak uses it only to place that pin
+        and enable conditions auto-fill for it. You can always log a name-only spot.
       </p>
     ),
   },
@@ -51,62 +46,61 @@ const privacySections = [
     body: (
       <>
         <p>
-          If you enable Apple Health on iPhone, Peak can save logged surf sessions
-          as surfing workouts. It can also read Apple Watch surf workouts, heart
-          rate, active calories, and workout routes. Peak uses routes in memory for spot suggestions, ride estimates, and replay. Logbook records and backups store the workout ID. A separate setting enables local reminders for new workouts.
+          If you enable Apple Health on iPhone, Peak can save logged surf sessions as surfing workouts. It can also read
+          Apple Watch surf workouts, heart rate, active calories, and workout routes. Peak uses routes in memory for
+          spot suggestions, ride estimates, and replay. Logbook records and backups store the workout ID. A separate
+          setting enables local reminders for new workouts.
         </p>
         <p>
-          Access is controlled by iOS and can be revoked in Settings. Peak does
-          not upload Health data to a Peak server. There is no Peak server.
+          Access is controlled by iOS and can be revoked in Settings. Peak does not upload Health data to a Peak server.
+          There is no Peak server.
         </p>
       </>
     ),
   },
   {
-    title: "voice logging and search",
+    title: "Voice logging and search",
     body: (
       <p>
-        If you choose to record a surf on a supported device, Peak transcribes it on-device.
-        First use may download Apple’s speech assets. You review the transcript before saving it.
-        Peak removes temporary audio after transcription or closing the review. Session search
-        uses local records and, on supported systems, an on-device Spotlight index. Peak does
-        not send journal entries or audio to an AI service.
+        If you choose to record a surf on a supported device, Peak transcribes it on-device. First use may download
+        Apple’s speech assets. You review the transcript before saving it. Peak removes temporary audio after
+        transcription or closing the review. Session search uses local records and, on supported systems, an on-device
+        Spotlight index. Peak does not send journal entries or audio to an AI service.
       </p>
     ),
   },
   {
-    title: "photos and videos",
+    title: "Photos and videos",
     body: (
       <p>
-        Peak imports only the media you select in Photos or the supported Surf Memory picker. It stays on your device unless
-        you export a full backup or share a session yourself.
+        Peak imports only the media you select in Photos or the supported Surf Memory picker. It stays on your device
+        unless you export a full backup or share a session yourself.
       </p>
     ),
   },
   {
-    title: "backup and export",
+    title: "Backup and export",
     body: (
       <p>
-        JSON and CSV contain records. Full backups include saved photos and videos. Save your draft first, then choose a destination in Files. Peak verifies the backup and lets you preview it before restoring. Peak does not encrypt exported files. A cloud storage provider you choose may sync the file.
+        JSON and CSV contain records. Full backups include saved photos and videos. Save your draft first, then choose a
+        destination in Files. Peak verifies the backup and lets you preview it before restoring. Peak does not encrypt
+        exported files. A cloud storage provider you choose may sync the file.
       </p>
     ),
   },
   {
-    title: "this website",
+    title: "This website",
     body: (
       <>
         <p>
-          The Peak app and this marketing website are separate. The app does not
-          use analytics or tracking SDKs. This website uses anonymous, cookieless
-          Vercel Web Analytics to understand aggregate page visits and App Store
-          clicks. Analytics events do not include your journal data or other
-          personal details.
+          The Peak app and this marketing website are separate. The app does not use analytics or tracking SDKs. This
+          website uses anonymous, cookieless Vercel Web Analytics to understand aggregate page visits and App Store
+          clicks. Analytics events do not include your journal data or other personal details.
         </p>
         <p>
-          Website pages use system fonts and may request images from
-          Cloudinary and public changelog data from GitHub. Those services
-          receive standard web request information, but this website cannot
-          access your Peak journal, Apple Health data, or saved media.
+          Website pages use system fonts and may request images from Cloudinary and public changelog data from GitHub.
+          Those services receive standard web request information, but this website cannot access your Peak journal,
+          Apple Health data, or saved media.
         </p>
       </>
     ),
@@ -115,86 +109,59 @@ const privacySections = [
 
 function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <SkipLink />
-      <SiteHeader
-        current="privacy"
-        cta={
-          <AppStoreLink location="privacy_header">
-            <AppleLogo className="text-base" />
-            download
-          </AppStoreLink>
-        }
-        mobileCta={
-          <AppStoreLink location="privacy_mobile_menu">
-            <AppleLogo className="text-base" />
-            download
-          </AppStoreLink>
-        }
-      />
+    <PageShell
+      current="privacy"
+      cta={<AppStoreLink location="privacy_header" />}
+      stickyBar={<AppStoreLink location="privacy_sticky_bar" />}
+    >
+      <header className="page-hero wrap is-center">
+        <GradientLock className="privacy-glyph rise" />
+        <h1 className="t-headline rise rise-1">Your surf history stays yours.</h1>
+        <p className="t-intro rise rise-2">
+          Peak is private by default. Your surf sessions live on your device. We do not require accounts, and the Peak
+          app does not use analytics or tracking SDKs.
+        </p>
+        <p className="t-caption text-ink-2 rise rise-3" style={{ marginTop: 16 }}>
+          Last updated November 30, 2026
+        </p>
+      </header>
 
-      <main id="main-content" tabIndex={-1}>
-        <section className="mx-auto w-full max-w-6xl px-6 pb-12 pt-12">
-          <div className="flex items-center gap-3">
-            <Badge variant="outline" className="font-lower border-border/60 text-xs text-muted-foreground">
-              privacy
-            </Badge>
-            <Separator className="w-auto flex-1 bg-border/60" />
-          </div>
+      <div className="wrap" style={{ paddingBottom: 96 }}>
+        <div className="prose t-body" style={{ marginInline: "auto" }}>
+          {privacySections.map((section) => (
+            <section key={section.title} aria-labelledby={slug(section.title)} data-reveal>
+              <h2 id={slug(section.title)} className="t-card">
+                {section.title}
+              </h2>
+              {section.body}
+            </section>
+          ))}
+        </div>
+      </div>
 
-          <div className="mt-6 max-w-3xl">
-            <h1 className="font-hero text-4xl leading-tight md:text-5xl">
-              your surf history stays yours.
-            </h1>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              Peak is private by default. Your surf sessions live on your device.
-              We do not require accounts, and the Peak app does not use analytics
-              or tracking SDKs.
-            </p>
-            <p className="mt-4 font-lower text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              last updated November 30, 2026
-            </p>
-          </div>
-        </section>
-
-        <section className="mx-auto w-full max-w-6xl px-6 pb-20" aria-label="Privacy details">
-          <div className="grid gap-4 md:grid-cols-2">
-            {privacySections.map((section) => (
-              <Card key={section.title} className="border-border/60 bg-card/40">
-                <CardHeader>
-                  <h2 className="font-semibold leading-none tracking-tight font-hero text-xl">{section.title}</h2>
-                </CardHeader>
-                <CardContent className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-                  {section.body}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="mx-auto w-full max-w-6xl px-6 pb-28">
-          <Card className="border-border/60 bg-card/40">
-            <CardContent className="flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
-              <div className="max-w-2xl">
-                <h2 className="font-hero text-2xl md:text-3xl">questions about your data?</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  If you email support, we use the device details or screenshots
-                  you choose to share only to respond. Policy changes will appear
-                  here and in the app.
-                </p>
-              </div>
-              <Button asChild size="lg" className="font-cta shrink-0 rounded-full px-8 text-[13px]">
-                <a href={`mailto:${supportEmail}`}>email support</a>
-              </Button>
-            </CardContent>
-          </Card>
-        </section>
-      </main>
-
-      <SiteFooter />
-      <MobileDownloadBar link={<AppStoreLink location="privacy_sticky_bar" />} />
-    </div>
+      <section className="section bg-paper-2" aria-labelledby="data-questions">
+        <div className="wrap" style={{ textAlign: "center" }} data-reveal>
+          <h2 id="data-questions" className="t-headline" style={{ margin: 0 }}>
+            Questions about your data?
+          </h2>
+          <p className="t-intro text-ink-2" style={{ margin: "20px auto 0", maxWidth: 620 }}>
+            If you email support, we use the device details or screenshots you choose to share only to respond. Policy
+            changes will appear here and in the app.
+          </p>
+          <a className="button" style={{ marginTop: 32 }} href={`mailto:${SUPPORT_EMAIL}`}>
+            Email support
+          </a>
+        </div>
+      </section>
+    </PageShell>
   );
+}
+
+function slug(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 export default PrivacyPage;

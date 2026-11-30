@@ -67,10 +67,10 @@ export function MobileDownloadBar({ link }: { link: ReactElement }) {
         className: "download-bar-link",
         children: (
           <>
-            <img src="/apple-touch-icon.png" alt="" width="40" height="40" className="h-10 w-10 rounded-[10px]" />
+            <img src="/apple-touch-icon.png" alt="" width="44" height="44" className="h-11 w-11 rounded-[10px]" />
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block text-[15px] font-semibold text-white">Peak</span>
-              <span className="block truncate text-[13px] text-white/60">Free surf journal for iPhone and iPad</span>
+              <span className="block text-[15px] font-semibold" style={{ color: "var(--ink)" }}>Peak</span>
+              <span className="block truncate text-[13px]" style={{ color: "var(--ink-2)" }}>The private surf journal · Free</span>
             </span>
             <span className="download-bar-get">Get</span>
           </>

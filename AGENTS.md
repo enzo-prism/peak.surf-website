@@ -8,13 +8,17 @@ Peak Surf website (https://www.peaksurf.club) is a static marketing site for the
 - `client/src/seo/pages.ts`: page registry. Titles, descriptions, canonicals, Open Graph, JSON-LD, sitemap entries, and llms.txt summaries for every page.
 - `client/src/seo/routes.ts`: public URL paths (extensionless) used for all internal links.
 - `client/src/content/`: copy shared between pages, structured data, and llms files (`faq.ts`, `features.ts`, `releases.ts`, `appleWatch.ts`).
-- `client/src/components/SiteChrome.tsx`: shared sticky header (with the mobile menu sheet), footer, and skip link for every page, including home (which passes its own anchor links and `wide`).
+- `client/src/components/SiteChrome.tsx`: the Apple-style local nav (app icon, page links, blue Get pill, mobile menu sheet), the footer (footnotes, breadcrumbs, link columns, legal row), and the skip link.
+- `client/src/components/Kit.tsx`: page building blocks. `PageShell` wraps every page (skip link, nav, `main`, footer, mobile download bar, scroll reveals); also `PageHero`, `DownloadBlock`, `Device` (iPhone frame around a real screenshot), `ChevronLink`, and `AppIcon`.
+- `client/src/components/Icons.tsx`: inline SVG icons (chevrons, privacy glyphs, Control Center glyphs).
+- `client/src/content/screens.ts`: app screenshots used in device frames, with alt text.
+- `client/src/useReveal.ts`: adds the fade-up on scroll for `data-reveal` elements; skipped under reduced motion.
 - `client/src/components/MobileDownloadBar.tsx`: the download bar pinned to the bottom of the screen on phones.
 - `client/src/components/AppStoreBadge.tsx`: Apple's official App Store badge, the desktop QR code, and the Android "iPhone only" note.
 - `client/src/App.tsx`: home page layout and marketing copy.
 - Other pages: `FeaturesPage.tsx`, `AppleWatchPage.tsx`, `FaqPage.tsx`, `AboutPage.tsx`, `ChangelogPage.tsx`, `PrivacyPage.tsx`, `SupportPage.tsx`, `NotFoundPage.tsx`.
 - `client/*.html`: minimal page shells. Each has a `<!--peak:head-->` placeholder that `vite.config.ts` fills from the page registry, plus one module script.
-- `client/src/index.css`: typography, animation utilities, and global styling.
+- `client/src/index.css`: the whole design system: color tokens, type scale (`t-hero`, `t-headline`, `t-title`, `t-card`, `t-eyebrow`, `t-intro`, `t-body`, `t-caption`), layout (`wrap`, `section`), and every component class.
 - `public/`: static assets (logos, icons, screenshots, `app-store-badge.svg`, `app-store-qr.svg`) and `robots.txt`.
 - `vercel.json`: clean URLs, legacy redirects, cache and security headers.
 - `scripts/prerender.mjs`: prerenders every page and writes `sitemap.xml`, `llms.txt`, and `llms-full.txt` into `dist/`.
@@ -45,8 +49,8 @@ Facts can be checked against the live App Store listing: `curl -s "https://itune
 ## Adding a page
 1. Add an entry to `pages` in `client/src/seo/pages.ts` and a path to `client/src/seo/routes.ts`.
 2. Create `client/<file>.html` from an existing shell (keep `<!--peak:head-->` and exactly one module script).
-3. Create the entry module (`client/src/<name>.tsx`, copy `about.tsx`, mounting `<Analytics />` once) and the page component using `SiteHeader`, `SiteFooter`, and `MobileDownloadBar`.
-4. Give every `AppStoreLink` a unique static `location` (`<page>_header`, `<page>_mobile_menu`, `<page>_sticky_bar`, `<page>_footer_cta`). Mark in-page download buttons with `data-download-cta` so the mobile download bar steps aside while they are on screen.
+3. Create the entry module (`client/src/<name>.tsx`, copy `about.tsx`, mounting `<Analytics />` once) and the page component wrapped in `PageShell` (use `PageHero` and `DownloadBlock` where they fit).
+4. Give every `AppStoreLink` a unique static `location` (`<page>_header` for the nav Get pill, `<page>_sticky_bar`, `<page>_footer_cta`). Mark in-page download buttons with `data-download-cta` so the mobile download bar steps aside while they are on screen.
 5. Add it to `footerNav` in `SiteChrome.tsx` so it is linked site-wide.
 Vite inputs, prerendering, sitemap, and llms files pick it up from the registry automatically.
 
@@ -61,18 +65,19 @@ Vite inputs, prerendering, sitemap, and llms files pick it up from the registry 
 No required environment variables.
 
 ## Structure and styling
-- The site is intentionally minimal and premium: mostly black with white accents.
+- The site follows Apple's product-page conventions: white and `#f5f5f7` sections with occasional black ones, `#1d1d1f` text, `#0066cc` links with chevrons, one blue pill button per view, generous spacing, and real app screens in device frames. The Peak gradient (blue to teal to green) is the only brand accent; use it sparingly (eyebrows, big numbers).
+- Sentence case everywhere. Footnote markers (`<sup>`) in copy are numbered in reading order and explained in the `footnotes` passed to `PageShell`.
 - Typography uses native SF Pro on Apple platforms through `--font-sans` in `client/src/index.css`, with system-font fallbacks elsewhere. All typography utilities and Tailwind `font-sans` share this stack; do not reintroduce SF Pro Rounded or Inter.
-- Animation utilities live in `client/src/index.css` (`fade-up`, `fade-delay-*`).
+- Motion is CSS-only: hero elements use `rise`/`rise-1..3` on load, later content uses `data-reveal` (optionally `"2"`/`"3"` for stagger). Both are off under reduced motion, and content is visible without JavaScript.
 - Home page sections stay inside `client/src/App.tsx` to maintain a single-page flow; deeper content gets its own registered page.
 
 ## Mobile and touch rules
 - Design for a 375–390px iPhone first. No text below 12px and no tap target below 44×44px (footer links, chips, and menu rows included).
 - Every page has exactly one download button in reach on phones: the sticky header's compact button near the top, then the bottom `MobileDownloadBar` once the visitor scrolls past half a screen. The bar hides while any `data-download-cta` element is visible and adds `download-bar-on` to `<html>`, which hides the header button so the two never show together. Android visitors get no bar and see the `AndroidNote` instead.
-- Long runs of cards become horizontal scroll-snap rows below `lg` (`.swipe-row` in `index.css`) and grids on desktop. Each row is a focusable `role="region"` with an `aria-label`.
-- In-page download buttons use Apple's official badge (`AppStoreBadge`, at least 40px tall, never recolored). Header, menu, and bar buttons stay as text pills. `public/app-store-badge.svg` came from Apple's marketing toolbox (toolbox.marketingtools.apple.com). If the App Store ID changes, regenerate the QR code: `npx qrcode@1.5.4 -t svg -e M -q 2 -d 000000 -l ffffff -o public/app-store-qr.svg "https://apps.apple.com/app/id<ID>"`.
+- The home highlights gallery is a horizontal scroll-snap row at every width with previous/next paddles on pointer devices. Sticky jump-link chips (`chipnav`) scroll sideways on phones and center on desktop; keep chip labels short.
+- In-page download buttons use Apple's official badge (`AppStoreBadge`, at least 40px tall, never recolored). The nav Get pill and the bar button stay as text pills. `public/app-store-badge.svg` came from Apple's marketing toolbox (toolbox.marketingtools.apple.com). If the App Store ID changes, regenerate the QR code: `npx qrcode@1.5.4 -t svg -e M -q 2 -d 000000 -l ffffff -o public/app-store-qr.svg "https://apps.apple.com/app/id<ID>"`.
 - Tailwind's `hoverOnlyWhenSupported` is on, and hand-written hover effects in `index.css` sit inside `@media (hover: hover)`, so taps never leave cards stuck in a hover state. Give tappable elements an `:active` state instead (buttons scale down slightly by default).
-- The hero phone crossfades three real app screens with CSS only. The extra screens mount after the page's `load` event, and Pause motion or reduced motion holds the first screen.
+- The home hero shows three phones; only the center one is `priority` (eager, high fetch priority). The others and every later image load lazily.
 - The home FAQ uses `<details>` accordions. The answers stay in the DOM, so search engines still read them; the full `/faq` page stays fully expanded.
 
 ## Tests
