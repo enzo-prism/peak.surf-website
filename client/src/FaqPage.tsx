@@ -43,7 +43,7 @@ function FaqPage() {
               Questions about Peak, answered.
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              Peak is a free, private surf journal for iPhone. Here is what it
+              Peak is a free, private surf journal for iPhone and iPad. Here is what it
               costs, what it needs, where your data lives, and how it works with
               Apple Watch.
             </p>

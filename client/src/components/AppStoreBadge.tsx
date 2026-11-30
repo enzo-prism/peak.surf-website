@@ -35,13 +35,13 @@ export function AppStoreQr({ tone = "light" }: { tone?: "light" | "dark" }) {
         className="h-24 w-24 rounded-xl"
       />
       <p className={`max-w-[9rem] text-xs leading-5 ${tone === "light" ? "text-black/60" : "text-white/60"}`}>
-        On a computer? Scan with your iPhone camera to get Peak.
+        On a computer? Scan with your iPhone or iPad camera to get Peak.
       </p>
     </div>
   );
 }
 
-/** Tells Android visitors that Peak is iPhone-only. Renders nothing elsewhere. */
+/** Tells Android visitors where to download Peak. Renders nothing elsewhere. */
 export function AndroidNote({ tone = "dark" }: { tone?: "light" | "dark" }) {
   const platform = usePlatform();
   if (platform !== "android") return null;
@@ -53,8 +53,7 @@ export function AndroidNote({ tone = "dark" }: { tone?: "light" | "dark" }) {
         tone === "dark" ? "border-white/15 bg-white/[0.06] text-white/80" : "border-black/10 bg-black/[0.04] text-black/70"
       }`}
     >
-      Peak is only on iPhone for now, so it is not on Google Play. Open this
-      page on an iPhone to download it.
+      Peak is available for iPhone and iPad. Open this page on either device to download it from the App Store.
     </p>
   );
 }

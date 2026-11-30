@@ -29,7 +29,7 @@ export const faqGroups: FaqGroup[] = [
         id: "what-is-peak",
         question: "What is Peak Surf?",
         answer:
-          "Peak (listed as peak.surf on the App Store) is a free, private surf journal for iPhone. You log each surf session with the spot, time in the water, gear, who you surfed with, a star rating, notes, and photos, and Peak turns that logbook into stats, a Board Report, records, and a personal Best Window Today. No account is required.",
+          "Peak (listed as peak.surf on the App Store) is a free, private surf journal for iPhone and iPad. Start with a spot name. Add time, gear, a rating, notes, or photos whenever you like. Your saved surfs feed your stats, board comparisons, and Best Window Today. No account is required.",
         link: { href: "/features", label: "See every feature" },
         featured: true,
       },
@@ -43,18 +43,18 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "requirements",
         question: "What do I need to use Peak?",
-        answer: `An iPhone running iOS ${MIN_IOS} or later. An Apple Watch is optional: Peak can import surfing workouts it saves to Apple Health. On iPhone models that support Apple Intelligence, the monthly recap is phrased on-device; every other iPhone shows the same facts as plain stats.`,
+        answer: `An iPhone running iOS ${MIN_IOS} or later, or an iPad running iPadOS ${MIN_IOS} or later. You can log your first surf with just a spot name. Apple Health and voice logging are optional.`,
       },
       {
         id: "android",
         question: "Is Peak available on Android?",
         answer:
-          "No. Peak is built for iPhone and is available on the Apple App Store.",
+          "No. Peak is available on the App Store for iPhone and iPad.",
       },
       {
         id: "latest-version",
         question: "What is the latest version of Peak?",
-        answer: `Peak ${APP_VERSION} is the current App Store release. It makes repeat logging faster with spot and gear suggestions from your history, adds time-in-water chips, and fixes several Stats charts.`,
+        answer: `Peak ${APP_VERSION} is the current App Store release. You can resume a draft, see which sessions qualify for a board comparison, ask about recorded time, and restore a verified backup with photos and videos.`,
         link: { href: "/changelog", label: "Read the release notes" },
       },
     ],
@@ -72,7 +72,7 @@ export const faqGroups: FaqGroup[] = [
         id: "where-data-lives",
         question: "Where is my surf data stored?",
         answer:
-          "On your iPhone. There is no Peak server, and the app has no analytics, tracking, or ads. Your sessions, spots, gear, photos, and videos stay on your device unless you export a backup or share a session yourself.",
+          "On your device. There is no Peak server, and the app has no analytics, tracking, or ads. Your sessions, spots, gear, photos, and videos stay on your device unless you export a backup or share a session yourself.",
         link: { href: "/privacy", label: "Read the privacy policy" },
         featured: true,
       },
@@ -80,13 +80,13 @@ export const faqGroups: FaqGroup[] = [
         id: "export",
         question: "Can I export my surf log?",
         answer:
-          "Yes. You can export your sessions to JSON or CSV, or create a full backup that includes your photos and videos, whenever you want. Peak never sends these files anywhere on its own.",
+          "Yes. You can export your sessions to JSON or CSV, or create a full backup that includes your photos and videos, whenever you want. Save a full backup to a Files destination you choose. Peak verifies it and lets you preview it before restoring. Save any unfinished draft first.",
       },
       {
         id: "conditions-privacy",
         question: "What does Peak send when it fills in surf conditions?",
         answer:
-          "Only when you ask it to, Auto-fill Conditions sends the session's time window and the surf break's pinned coordinates to the public Open-Meteo marine and weather service over HTTPS. It never sends your name, notes, gear, buddies, or photos.",
+          "Auto-fill Conditions sends the time window and pinned break coordinates to Open-Meteo. You can request a forecast for a pinned break or enable automatic forecast refresh in Settings. Automatic refresh is off by default. It never sends your name, notes, gear, buddies, or photos.",
       },
     ],
   },
@@ -97,7 +97,7 @@ export const faqGroups: FaqGroup[] = [
         id: "apple-watch",
         question: "Does Peak work with Apple Watch?",
         answer:
-          "Yes, through Apple Health. Peak imports surfing workouts recorded on Apple Watch and, from the workout's GPS route, estimates your wave count, top speed, longest ride, and paddle distance on your iPhone. Peak itself runs on iPhone; it does not need a separate Watch app.",
+          "Yes, through Apple Health. Peak imports surfing workouts recorded on Apple Watch and, from the workout's GPS route, estimates your wave count, top speed, longest ride, and paddle distance on your iPhone. Record with a workout app on your Watch. Peak has no Watch companion, and its phone timer measures elapsed time.",
         link: { href: "/apple-watch-surf-tracking", label: "How Apple Watch surf tracking works" },
         featured: true,
       },
@@ -129,7 +129,7 @@ export const faqGroups: FaqGroup[] = [
         id: "quiver",
         question: "Can I track my surfboards and wetsuits?",
         answer:
-          "Yes. The Quiver keeps your boards, wetsuits, fins, leashes, and other gear, and Board Report shows which board actually earns its keep, broken down by wave height and swell period.",
+          "Yes. The Quiver keeps your boards, wetsuits, fins, leashes, and other gear, and Compare Boards uses rated, single-board surfs at the same spot. Filter by wave size or swell period and open the sessions behind each result. Peak withholds a recommendation when there is too little evidence.",
         featured: true,
       },
       {
@@ -153,7 +153,7 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "support",
         question: "How do I get help with Peak?",
-        answer: `Email ${SUPPORT_EMAIL}. Include your app version, iOS version, device model, and the steps that led to the issue so a real person can help quickly.`,
+        answer: `Email ${SUPPORT_EMAIL}. Include your app version, iOS or iPadOS version, device model, and the steps that led to the issue so a real person can help quickly.`,
         link: { href: "/support", label: "Visit support" },
       },
     ],

@@ -51,9 +51,7 @@ function AppleWatchPage() {
                 distance on your iPhone, and you can edit every number.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                You need an iPhone running iOS {MIN_IOS} or later. Peak runs on
-                iPhone and reads your workouts from Apple Health, so it does not
-                need a separate Watch app.
+                You need an iPhone running iOS {MIN_IOS} or later. Record with a workout app on your Watch and import the surf through Apple Health. Peak has no Watch companion. Its phone timer tracks elapsed time.
               </p>
             </div>
           </section>

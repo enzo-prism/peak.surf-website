@@ -4,15 +4,15 @@
 export const appleWatchSteps = [
   {
     title: "Record the surf on Apple Watch",
-    body: "Use a workout app on your Apple Watch that saves the session to Apple Health as a surfing workout with a GPS route. Peak reads the workout afterwards, so there is nothing extra to run in the water.",
+    body: "Use a workout app on your Apple Watch that saves the session to Apple Health as a surfing workout. A GPS route is needed for ride estimates. Peak reads the workout afterwards, so there is nothing extra to run in the water.",
   },
   {
     title: "Turn on Apple Health in Peak",
-    body: "In Peak, open Settings and turn on Apple Health, or answer yes to “Surf with an Apple Watch?” during setup. iOS then asks which workout data Peak may read and write, and you can change that at any time in iPhone Settings.",
+    body: "On your iPhone, open Peak Settings and turn on Apple Health when you want to import workouts. iOS then asks which workout data Peak may read and write, and you can change that at any time in iPhone Settings.",
   },
   {
     title: "Log the surf from the Log tab",
-    body: "When an unlogged Watch surf is waiting, the Log tab shows it under the main card. Tap Log this surf to open the editor with the workout's start and end times, the nearest spot you have pinned, route-based wave stats marked as estimates, and gear from your history.",
+    body: "Open an unlogged surfing workout in Peak. Review its start and end times, spot and suggested gear. If a GPS route is available, Peak can estimate ride figures from it.",
   },
   {
     title: "Rate it, check the numbers, and save",

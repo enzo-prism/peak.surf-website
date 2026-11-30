@@ -15,7 +15,7 @@ const privacySections = [
     title: "on-device data",
     body: (
       <p>
-        Peak stores sessions, spots, gear, buddies, photos, videos, and settings
+        Peak stores sessions, spots, gear, buddies, photos, videos, settings, your saved surf plan, and an unfinished draft
         locally using on-device storage. That data stays on your device unless you
         export a backup, share a session card, or choose an optional feature below.
       </p>
@@ -31,8 +31,7 @@ const privacySections = [
           weather APIs over HTTPS.
         </p>
         <p>
-          It runs only when you choose it. Peak does not send your name, notes,
-          gear, buddies, photos, or other identifiers.
+          Request conditions for a pinned break or enable automatic forecast refresh in Settings. Automatic refresh is off by default. These requests exclude notes, gear, photos, buddies, and Health data. Optional station tide predictions use NOAA station information, a confirmed station ID, and a date range.
         </p>
       </>
     ),
@@ -54,7 +53,7 @@ const privacySections = [
         <p>
           If you enable Apple Health on iPhone, Peak can save logged surf sessions
           as surfing workouts. It can also read Apple Watch surf workouts, heart
-          rate, and active calories to enrich sessions or offer import.
+          rate, active calories, and workout routes. Peak uses routes in memory for spot suggestions, ride estimates, and replay. Logbook records and backups store the workout ID. A separate setting enables local reminders for new workouts.
         </p>
         <p>
           Access is controlled by iOS and can be revoked in Settings. Peak does
@@ -64,10 +63,22 @@ const privacySections = [
     ),
   },
   {
+    title: "voice logging and search",
+    body: (
+      <p>
+        If you choose to record a surf on a supported device, Peak transcribes it on-device.
+        First use may download Apple’s speech assets. You review the transcript before saving it.
+        Peak removes temporary audio after transcription or closing the review. Session search
+        uses local records and, on supported systems, an on-device Spotlight index. Peak does
+        not send journal entries or audio to an AI service.
+      </p>
+    ),
+  },
+  {
     title: "photos and videos",
     body: (
       <p>
-        Media you add with the system photo picker stays on your device unless
+        Peak imports only the media you select in Photos or the supported Surf Memory picker. It stays on your device unless
         you export a full backup or share a session yourself.
       </p>
     ),
@@ -76,8 +87,7 @@ const privacySections = [
     title: "backup and export",
     body: (
       <p>
-        JSON, CSV, and .peakbackup exports are created by you and saved or shared
-        by you. Peak does not transmit them automatically.
+        JSON and CSV contain records. Full backups include saved photos and videos. Save your draft first, then choose a destination in Files. Peak verifies the backup and lets you preview it before restoring. Peak does not encrypt exported files. A cloud storage provider you choose may sync the file.
       </p>
     ),
   },
@@ -142,7 +152,7 @@ function PrivacyPage() {
               or tracking SDKs.
             </p>
             <p className="mt-4 font-lower text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              last updated August 30, 2026
+              last updated November 30, 2026
             </p>
           </div>
         </section>

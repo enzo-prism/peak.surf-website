@@ -230,7 +230,7 @@ export function SiteFooter({ wide = false }: { wide?: boolean }) {
       >
         <div className="leading-6">
           <p className="text-white/85">Peak</p>
-          <p>Private surf journal for iPhone</p>
+          <p>Private surf journal for iPhone and iPad</p>
         </div>
         <nav
           aria-label="Footer navigation"

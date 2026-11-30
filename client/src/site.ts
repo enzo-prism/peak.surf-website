@@ -18,9 +18,9 @@ export const APP_STORE_NAME = "peak.surf";
 export const APP_STORE_ID = "6757644027";
 export const APP_STORE_URL = "https://apps.apple.com/us/app/peak-surf/id6757644027";
 
-export const APP_VERSION = "3.5";
+export const APP_VERSION = "3.7";
 /** ISO date the current APP_VERSION went live on the App Store. */
-export const APP_VERSION_RELEASED = "2026-10-07";
+export const APP_VERSION_RELEASED = "2026-11-30";
 /** ISO date of Peak's first App Store release. */
 export const APP_FIRST_RELEASED = "2026-01-15";
 export const MIN_IOS = "17.0";

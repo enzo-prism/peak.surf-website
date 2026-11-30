@@ -77,7 +77,7 @@ function SupportPage() {
             </CardHeader>
             <CardContent>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                {["App version", "iOS version", "Device model", "Steps to reproduce the issue"].map((item) => (
+                {["App version", "iOS or iPadOS version", "Device model", "Steps to reproduce the issue"].map((item) => (
                   <li key={item} className="flex gap-3">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/60" />
                     <span>{item}</span>

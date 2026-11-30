@@ -12,11 +12,11 @@ import { APP_VERSION, MIN_IOS } from "@/site";
 
 const quickFacts = [
   ["Price", "Free"],
-  ["Platform", `iPhone, iOS ${MIN_IOS} or later`],
+  ["Platform", `iPhone or iPad, iOS or iPadOS ${MIN_IOS} or later`],
   ["Current version", `Peak ${APP_VERSION}`],
   ["Account", "None required"],
   ["Ads and tracking", "None"],
-  ["Where data lives", "On your iPhone"],
+  ["Where data lives", "On your device"],
 ];
 
 function FeaturesPage() {
@@ -53,7 +53,7 @@ function FeaturesPage() {
               Everything Peak does, in one place.
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              Peak is a free surf log for iPhone. It records each session in a
+              Peak is a free surf log for iPhone and iPad. It records each session in a
               few taps, fills in the conditions, keeps your quiver organized,
               and turns your logbook into stats and a personal surf window,
               with no account and your data kept on your device.

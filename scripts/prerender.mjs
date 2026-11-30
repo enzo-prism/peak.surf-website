@@ -103,12 +103,12 @@ try {
   // llms.txt ---------------------------------------------------------------
   const facts = [
     `- Name: ${site.SITE_NAME} (also called ${site.APP_NAME}; listed as "${site.APP_STORE_NAME}" on the App Store)`,
-    `- What it is: a free, private surf journal and surf session log for iPhone`,
+    `- What it is: a free, private surf journal and surf session log for iPhone and iPad`,
     `- Price: Free on the App Store, no ads`,
-    `- Requirements: iPhone with iOS ${site.MIN_IOS} or later; Apple Watch optional via Apple Health`,
+    `- Requirements: iPhone or iPad with iOS or iPadOS ${site.MIN_IOS} or later. Apple Watch workout import is optional via Apple Health on iPhone`,
     `- Current version: ${site.APP_VERSION}, released ${site.formatLongDate(site.APP_VERSION_RELEASED)}`,
     `- First released: ${site.formatLongDate(site.APP_FIRST_RELEASED)}`,
-    `- Privacy: no account, no Peak server, no analytics, tracking, or ads in the app; data stays on the iPhone`,
+    `- Privacy: no account, no Peak server, no analytics, tracking, or ads in the app; data stays on the device`,
     `- Not available on Android`,
     `- App Store: ${site.APP_STORE_URL}`,
     `- Support: ${site.SUPPORT_EMAIL}`,
@@ -123,7 +123,7 @@ try {
   const llms = [
     `# ${site.SITE_NAME}`,
     "",
-    `> ${site.SITE_NAME} is a free, private surf journal for iPhone. Surfers log each session (spot, time in the water, gear, buddies, rating, notes, photos), auto-fill the conditions, import Apple Watch surfing workouts with on-device wave estimates, and see stats, a Board Report, and a personal Best Window Today. No account is required and the logbook stays on the device.`,
+    `> ${site.SITE_NAME} is a free, private surf journal for iPhone and iPad. Start with a spot name, compare boards at the same break, revisit Surf Memories, or back up saved sessions and media to Files. Apple Health can import surfing workouts and estimate rides from available GPS routes on iPhone. No account is required and the logbook stays on the device.`,
     "",
     "## Key facts",
     "",

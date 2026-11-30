@@ -13,6 +13,38 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "3.7",
+    released: "2026-11-30",
+    summary: "Log a finished surf from the home screen, compare boards at the same break, and see which sessions count toward your totals.",
+    sections: [
+      {
+        title: "Log a finished surf",
+        items: [
+          "Start with a spot name. Board setup and Apple Health permission are optional.",
+          "Resume an unfinished entry with its notes and media, or review a voice transcript on a supported device.",
+          "Start an elapsed-time timer on your phone or import a surfing workout recorded by another app through Apple Health.",
+          "Save a surf plan and bring its spot and gear into your next entry.",
+        ],
+      },
+      {
+        title: "See the sessions behind the numbers",
+        items: [
+          "Compare rated, single-board sessions at the same spot. See which surfs qualify and why others were excluded.",
+          "Ask about board use, recent surfs, or recorded time, then open the matching sessions in History.",
+          "See where durations or conditions are missing in your summaries, and revisit photos in Surf Memories.",
+        ],
+      },
+      {
+        title: "Backups and accessibility",
+        items: [
+          "Save a verified backup with photos and videos to Files and preview it before restoring. As your library grows, the Log screen shows your backup status.",
+          "History and Quiver use the extra width on iPad. Gear, rating, and save controls are easier to read at larger text sizes.",
+          "Notes stay visible above the keyboard, and library recovery includes safeguards for separately stored media.",
+        ],
+      },
+    ],
+  },
+  {
     version: "3.5",
     released: "2026-10-07",
     summary: "Peak 3.5 speeds up logging and cleans up Stats. Private by default. No accounts.",

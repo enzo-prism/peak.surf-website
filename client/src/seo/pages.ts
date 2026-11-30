@@ -67,15 +67,15 @@ export const pages: SitePage[] = [
     path: routes.home,
     file: "index.html",
     module: "/src/App.tsx",
-    title: "Peak Surf — Private Surf Log & Journal App for iPhone",
+    title: "Peak Surf — Private Surf Journal for iPhone and iPad",
     description:
-      "Log surf sessions in seconds, track your boards, and learn when your spot works. Peak is a free, private surf journal for iPhone: no account, no ads.",
+      "Keep a private surf journal on iPhone and iPad. Log a spot, compare boards at the same break, and revisit your photos. Free to download, with no account.",
     socialDescription:
-      "Log surf sessions, track your boards, and keep your surf history private. Free on iPhone.",
+      "Log surf sessions, track your boards, and keep your surf history private. Free on iPhone and iPad.",
     label: "Home",
     llmsSummary:
       "Overview of Peak: session logging, Best Window Today, Apple Health wave estimates, privacy, and a short FAQ.",
-    updated: "2026-11-24",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "weekly",
     priority: 1,
@@ -88,12 +88,12 @@ export const pages: SitePage[] = [
     module: "/src/FeaturesPage.tsx",
     title: "Peak Surf Features — Surf Log, Stats, Quiver & Conditions",
     description:
-      "Everything Peak does: fast surf session logging, conditions auto-fill, Best Window Today, Board Report, stats, Apple Watch wave estimates, widgets, and export.",
+      "Explore surf logging on iPhone and iPad, same-spot board comparisons, on-device voice entry, Apple Health workout imports, and verified media backups.",
     socialDescription:
-      "Session logging, conditions, Best Window Today, Board Report, stats, Apple Watch wave estimates, and private export.",
+      "Session logging, conditions, Best Window Today, board comparisons, stats, Apple Watch wave estimates, and private export.",
     label: "Features",
     llmsSummary: `Complete list of features in Peak ${APP_VERSION}, grouped by logging, stats, conditions, gear, Apple Health, widgets, privacy, and design.`,
-    updated: "2026-11-24",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "monthly",
     priority: 0.9,
@@ -112,7 +112,7 @@ export const pages: SitePage[] = [
     label: "Apple Watch surf tracking",
     llmsSummary:
       "How Peak imports Apple Watch surfing workouts from Apple Health and estimates wave count, top speed, longest ride, and paddle distance on-device.",
-    updated: "2026-11-24",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -124,11 +124,11 @@ export const pages: SitePage[] = [
     module: "/src/FaqPage.tsx",
     title: "Peak Surf FAQ — Price, Privacy, Apple Watch & Your Data",
     description:
-      "Answers about Peak, the private surf journal for iPhone: price, accounts, where your data lives, Apple Watch wave counts, surf conditions, and export.",
+      "Answers about Peak, the private surf journal for iPhone and iPad: price, accounts, where your data lives, Apple Watch wave counts, surf conditions, and export.",
     label: "FAQ",
     llmsSummary:
       "Direct answers to common questions: price, requirements, accounts, data storage, export, Apple Watch, wave counting, forecasts, and support.",
-    updated: "2026-11-24",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -158,10 +158,10 @@ export const pages: SitePage[] = [
     file: "changelog.html",
     module: "/src/ChangelogPage.tsx",
     title: "Peak Surf Changelog — Release Notes & What's New",
-    description: `What's new in Peak, the private surf journal for iPhone: release notes for Peak ${APP_VERSION} and a live log of recent development work.`,
+    description: `What's new in Peak, the private surf journal for iPhone and iPad: release notes for Peak ${APP_VERSION} and a live log of recent development work.`,
     label: "Changelog",
     llmsSummary: `Release notes for Peak ${APP_VERSION} and a live feed of recent development commits.`,
-    updated: "2026-11-24",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "weekly",
     priority: 0.7,
@@ -173,13 +173,13 @@ export const pages: SitePage[] = [
     module: "/src/PrivacyPage.tsx",
     title: "Peak Surf Privacy Policy — Your Surf History Stays Yours",
     description:
-      "How the Peak Surf iPhone app keeps your surf sessions on-device, what optional features send, and how this website uses cookieless analytics.",
+      "How the Peak Surf app keeps your surf sessions on-device, what optional features send, and how this website uses cookieless analytics.",
     socialDescription:
-      "Peak is private by default. Learn how the iPhone app stores your surf history and handles optional features.",
+      "Peak is private by default. Learn how the app stores your surf history and handles optional features.",
     label: "Privacy",
     llmsSummary:
       "Privacy policy: on-device storage, no Peak server, optional Open-Meteo conditions, Apple Health, exports, and website analytics.",
-    updated: "2026-08-30",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "yearly",
     priority: 0.5,
@@ -191,11 +191,11 @@ export const pages: SitePage[] = [
     module: "/src/SupportPage.tsx",
     title: "Peak Surf Support — Help and Feedback",
     description:
-      "Get help with the Peak Surf iPhone app from a real person, and learn which details to include in your email so we can solve the issue quickly.",
+      "Get help with the Peak Surf app from a real person, and learn which details to include in your email so we can solve the issue quickly.",
     socialDescription: "Get help with Peak Surf or share feedback with the team.",
     label: "Support",
     llmsSummary: "How to contact Peak support by email and what details to include.",
-    updated: "2026-11-24",
+    updated: "2026-11-30",
     indexable: true,
     changefreq: "yearly",
     priority: 0.5,
@@ -239,11 +239,9 @@ const ids = {
 const screenshots = [
   "log",
   "history",
-  "session-detail",
   "stats",
   "quiver",
-  "year-in-review",
-].map((name) => `${SITE_URL}/app-screens/${name}.png`);
+].map((name) => `${SITE_URL}/app-screens/3.7/${name}.png`);
 
 function organizationNode() {
   return {
@@ -293,10 +291,10 @@ export function appNode() {
     name: SITE_NAME,
     alternateName: [APP_NAME, APP_STORE_NAME],
     description:
-      "A free, private surf journal for iPhone. Log surf sessions, track your boards and gear, record surf conditions, import Apple Watch surfing workouts, and see when your spot works, with no account and your data kept on your device.",
+      "A free, private surf journal for iPhone and iPad. Log surf sessions, track your boards and gear, record surf conditions, import Apple Watch surfing workouts, and see when your spot works, with no account and your data kept on your device.",
     applicationCategory: "SportsApplication",
     applicationSubCategory: "Surfing",
-    operatingSystem: `iOS ${MIN_IOS} or later`,
+    operatingSystem: `iOS ${MIN_IOS} or later, iPadOS ${MIN_IOS} or later`,
     softwareVersion: APP_VERSION,
     datePublished: APP_FIRST_RELEASED,
     dateModified: APP_VERSION_RELEASED,
@@ -311,15 +309,16 @@ export function appNode() {
     screenshot: screenshots,
     featureList: [
       "Log a surf session in seconds with spot, time in the water, gear, buddies, rating, notes, photos, and videos",
-      "Session timer with a Live Activity on the Lock Screen and in the Dynamic Island",
+      "Elapsed-time timer with a Live Activity on the Lock Screen and in the Dynamic Island",
       "One-tap conditions auto-fill for wind, waves, swell, water temperature, and tide",
       "Best Window Today scores the next 24 hours against your own rated sessions",
       "Stats, streaks, monthly goals, wave records, On This Day, and Year in Review",
-      "Quiver tracking for boards, wetsuits, fins, and leashes, with Board Report",
+      "Quiver tracking for boards, wetsuits, fins, and leashes, with board comparisons",
       "Apple Watch and Apple Health import with on-device wave count, top speed, longest ride, and paddle distance estimates",
       "Home Screen and Lock Screen widgets, Control Center, Siri, and Shortcuts",
-      "No account, no ads, no analytics; data stays on device",
-      "Export to JSON or CSV and full backups with photos and videos",
+      "No account, no ads, no analytics. Data stays on device",
+      "Recovered drafts, on-device voice entry on supported devices, saved surf plans, and Surf Memories",
+      "JSON or CSV exports and verified Files backups with photos and videos",
     ],
     offers: {
       "@type": "Offer",

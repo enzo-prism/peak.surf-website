@@ -192,8 +192,7 @@ function ChangelogPage() {
               What's new in Peak.
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              Release notes for every Peak version on the App Store, followed by
-              a live, transparent log of what we are building next.
+              Release notes for recent App Store versions, followed by the latest development activity.
             </p>
           </div>
         </section>

@@ -47,7 +47,7 @@ const journey = [
     eyebrow: "during",
     title: "start without stopping.",
     description:
-      "Begin a session from Peak, Siri, Control Center, or the Lock Screen. Follow it with a Live Activity on iPhone and Dynamic Island.",
+      "Start an elapsed-time timer from Peak, Siri, or Control Center. Check the time on your Lock Screen or in the Dynamic Island on supported iPhones.",
     detail: "Siri · Control Center · Live Activity",
   },
   {
@@ -55,7 +55,7 @@ const journey = [
     eyebrow: "after",
     title: "keep the session yours.",
     description:
-      "Review your route, conditions, board, notes, and editable wave estimates. Then find any session again in seconds.",
+      "Log a finished surf with just a spot name. Add gear, conditions, notes, or photos and find it again in History.",
     detail: "Editable insights · Searchable history",
   },
 ];
@@ -93,87 +93,59 @@ type ProductScreen = {
 const productImageSources = (name: string): ProductScreenSource[] => [
   {
     type: "image/webp",
-    srcSet: `/app-screens/${name}-660.webp 660w, /app-screens/${name}-990.webp 990w`,
+    srcSet: `/app-screens/3.7/${name}-660.webp 660w, /app-screens/3.7/${name}-990.webp 990w`,
   },
 ];
 
 const productScreens: Record<string, ProductScreen> = {
   log: {
-    src: "/app-screens/log.png",
-    alt: "Peak Log screen with Log Session and Start Session buttons, a Best window today spot selector, and recent sessions",
-    label: "best window",
-    caption: "Check a personal surf window, then start tracking in one tap.",
+    src: "/app-screens/3.7/log.png",
+    alt: "Peak Log screen with Log a finished surf, Start a timer, and recent sessions at Old Man’s and Trestles",
+    label: "log",
+    caption: "Log a finished surf or start an elapsed-time timer.",
     responsiveSources: productImageSources("log"),
   },
   history: {
-    src: "/app-screens/history.png",
+    src: "/app-screens/3.7/history.png",
     alt: "Peak History screen listing dated surf sessions with spots, ratings, wave heights, gear, buddies, photos, and notes",
     label: "history",
     caption: "Every session, rating, spot, and note in one place.",
     responsiveSources: productImageSources("history"),
   },
-  sessionDetail: {
-    src: "/app-screens/session-detail.png",
-    alt: "Peak Session screen for a five-star Trestles surf showing photos, wave height, duration, time, wave count, and a detailed surf report",
-    label: "session detail",
-    caption: "Review the photos, conditions, timing, and waves that made the session memorable.",
-    responsiveSources: productImageSources("session-detail"),
-  },
   stats: {
-    src: "/app-screens/stats.png",
-    alt: "Peak Stats screen showing time in the water, average session length, surf days, streaks, a monthly goal, and a July recap",
+    src: "/app-screens/3.7/stats.png",
+    alt: "Peak Stats screen showing surf days, session counts, streaks, and a November recap identifying missing durations",
     label: "stats",
     caption: "Turn a growing logbook into useful patterns about spots, conditions, and boards.",
     responsiveSources: productImageSources("stats"),
   },
   quiver: {
-    src: "/app-screens/quiver.png",
+    src: "/app-screens/3.7/quiver.png",
     alt: "Peak Quiver screen showing saved surfboards, wetsuits, and fins with their session history",
     label: "quiver",
     caption: "Keep boards, wetsuits, and fins organized in one place.",
     responsiveSources: productImageSources("quiver"),
-  },
-  yearInReview: {
-    src: "/app-screens/year-in-review.png",
-    alt: "Peak Year in Review screen summarizing fictional sample sessions, surf days, hours, ratings, and wave heights",
-    label: "year in review",
-    caption: "Look back on a year of days, spots, boards, and memories.",
-    responsiveSources: productImageSources("year-in-review"),
   },
 };
 
 const featuredProductScreens = [
   {
     screen: productScreens.log,
-    eyebrow: "best window",
-    title: "Know when your spot lines up.",
-    description:
-      "Peak compares the forecast with your own five-star sessions, then keeps logging one tap away.",
-    detail: "Personal history · Spot forecasts · One-tap tracking",
+    eyebrow: "log",
+    title: "Start with the spot.",
+    description: "Tap Log a finished surf and enter a spot name. Add gear, a rating, or photos now, or return to an unfinished draft later.",
+    detail: "Optional gear suggestions · Draft recovery",
   },
   {
-    screen: productScreens.sessionDetail,
-    eyebrow: "session detail",
-    title: "Remember the whole day.",
-    description:
-      "Bring the rating, photos, timing, wave count, and detailed surf report together in one editable record.",
-    detail: "Editable details · Surf report · Photos and wave stats",
-  },
-  {
-    screen: productScreens.stats,
-    eyebrow: "personal stats",
-    title: "See your rhythm take shape.",
-    description:
-      "Follow your time in the water, surf days, streaks, monthly goal, and recent pace without turning surfing into homework.",
-    detail: "Time in water · Streaks · Monthly goals",
+    screen: productScreens.quiver,
+    eyebrow: "quiver",
+    title: "Which board works here?",
+    description: "Compare boards using rated, single-board surfs at the same break. Open the sessions behind a comparison or see what is still missing.",
+    detail: "Board usage · Same-spot comparisons",
   },
 ];
 
-const supportingProductScreens = [
-  productScreens.history,
-  productScreens.quiver,
-  productScreens.yearInReview,
-];
+const supportingProductScreens = [productScreens.history, productScreens.stats];
 
 const lifestyleImages = [
   {
@@ -222,7 +194,7 @@ function App() {
             <div className="hero-copy">
               <Badge className="fade-up border border-white/20 bg-black/20 px-3 py-2 font-normal text-white/80 hover:bg-black/20">
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#b6d7c7]" />
-                Peak {APP_VERSION} · the private surf journal for iPhone
+                Peak {APP_VERSION} · the private surf journal for iPhone and iPad
               </Badge>
               <h1 id="hero-title" className="hero-title mt-8">
                 <span className="hero-line"><span>Every wave.</span></span>
@@ -238,7 +210,7 @@ function App() {
                 </AppStoreLink>
                 <a href="#how-it-works" className="hero-explore">Explore the journal <span aria-hidden="true">↓</span></a>
               </div>
-              <p className="fade-up fade-delay-4 mt-5 text-[13px] text-white/65">Free on iPhone · No account · iOS {MIN_IOS} or later</p>
+              <p className="fade-up fade-delay-4 mt-5 text-[13px] text-white/65">No account · iOS or iPadOS {MIN_IOS} or later</p>
               <div className="mt-5 max-w-md"><AndroidNote /></div>
             </div>
             <div className="hero-device fade-up fade-delay-2">
@@ -264,7 +236,7 @@ function App() {
             <SectionIntro
               eyebrow="before · during · after"
               title="Your whole session, connected."
-              description="Peak is a free surf log for iPhone that fits around the surf instead of pulling you away from it."
+              description="Peak is a free surf log for iPhone and iPad that fits around the surf instead of pulling you away from it."
             />
             <div className="swipe-row swipe-row-wide mt-12 lg:grid lg:grid-cols-3 lg:gap-4" role="region" aria-label="Before, during and after a session" tabIndex={0}>
               {journey.map((item) => (
@@ -428,9 +400,7 @@ function App() {
             <p className="section-eyebrow">private intelligence</p>
             <h2 className="section-title mt-5">Built from your history. Kept as yours.</h2>
             <p className="section-copy mt-6">
-              Peak learns from the sessions you choose to save. Board Report,
-              personal records, goals, On This Day, and yearly recaps help turn a
-              logbook into something useful.
+              Ask how much time you recorded this month or how often you rode a board. Open the sessions behind each answer, or browse your photos in Surf Memories.
             </p>
           </div>
           <div className="grid gap-px overflow-hidden rounded-[2rem] border border-white/10 bg-white/10">
@@ -440,11 +410,11 @@ function App() {
               ["No app analytics", "Your surf history is not a marketing dataset."],
               [
                 "On-device by design",
-                "Optional Apple Intelligence phrasing happens on supported devices; Peak computes the numbers.",
+                "Review an on-device voice transcript before adding it to a draft on supported devices.",
               ],
               [
-                "Portable, not trapped",
-                "Export and backup tools keep you in control of the archive.",
+                "Back up to Files",
+                "Save a verified copy of your sessions, photos, and videos to a Files destination you choose.",
               ],
             ].map(([title, description], index) => (
               <div
@@ -476,7 +446,7 @@ function App() {
               Screens show fictional sample surf data for demonstration.
             </p>
 
-            <div className="product-feature-list swipe-row mt-10 lg:mt-16" role="region" aria-label="Peak screens: best window, session detail, and stats" tabIndex={0}>
+            <div className="product-feature-list swipe-row mt-10 lg:mt-16" role="region" aria-label="Peak Log and Quiver screens" tabIndex={0}>
               {featuredProductScreens.map((feature, index) => (
                 <article
                   key={feature.eyebrow}
@@ -518,10 +488,10 @@ function App() {
               <div className="max-w-2xl">
                 <p className="section-eyebrow">the rest of your journal</p>
                 <h3 className="mt-4 font-hero text-3xl tracking-[-0.035em] md:text-5xl">
-                  History, gear, and the year behind you.
+                  Your sessions and the stats behind them.
                 </h3>
               </div>
-              <div className="supporting-list swipe-row mt-10 md:mt-12" role="region" aria-label="Peak screens: history, quiver, and year in review" tabIndex={0}>
+              <div className="supporting-list swipe-row mt-10 md:mt-12" role="region" aria-label="Peak History and Stats screens" tabIndex={0}>
                 {supportingProductScreens.map((screen) => (
                   <figure key={screen.src} data-reveal className="supporting-screen group">
                     <ProductPhone screen={screen} sizes="(min-width: 1024px) 330px, 220px" />
@@ -579,7 +549,7 @@ function App() {
               <h2 id="faq-title" className="section-title mt-5">Good to know before you paddle out.</h2>
               <p className="section-copy mt-6">
                 Peak is free, needs no account, and keeps your surf history on
-                your iPhone.
+                your device.
               </p>
               <a
                 href={hrefFor("faq")}
@@ -617,14 +587,14 @@ function App() {
             <div className="grid gap-10 p-8 sm:p-12 md:p-16 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <p className="text-xs uppercase tracking-[0.22em] text-black/65">
-                  available now on iPhone
+                  available on iPhone and iPad
                 </p>
                 <h2 className="mt-5 max-w-3xl font-hero text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.05em]">
                   Start your private surf history.
                 </h2>
                 <p className="mt-6 max-w-xl text-[15px] leading-6 text-black/65">
                   Download Peak {APP_VERSION} today. Free, no account, and your
-                  history stays on your devices. Requires iOS {MIN_IOS} or later.
+                  history stays on your devices. Requires iOS or iPadOS {MIN_IOS} or later.
                 </p>
                 <div className="mt-5 max-w-md"><AndroidNote tone="light" /></div>
               </div>
@@ -645,7 +615,7 @@ function App() {
   );
 }
 
-const heroScreens = [productScreens.log, productScreens.sessionDetail, productScreens.stats];
+const heroScreens = [productScreens.log, productScreens.quiver, productScreens.stats];
 
 /**
  * The hero phone cycles through three real Peak screens with a slow
@@ -674,7 +644,7 @@ function HeroScreens() {
               ))}
               <img
                 src={screen.src}
-                alt={index === 0 ? "Peak app screens: the Log screen, a session detail, and personal stats" : ""}
+                alt={index === 0 ? "Peak app screens: Log, Quiver, and Stats" : ""}
                 width="1320"
                 height="2868"
                 sizes="(min-width: 1024px) 278px, 230px"
