@@ -2,20 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 
 import { AndroidNote, AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
-import {
-  Chevron,
-  ChevronLeft,
-  ChevronRight,
-  FolderCheck,
-  GradientLock,
-  Megaphone,
-  PersonOff,
-  PhoneLock,
-  Timer,
-  Flashlight,
-  Camera,
-} from "@/components/Icons";
-import { AppIcon, ChevronLink, Device, DownloadBlock, PageShell } from "@/components/Kit";
+import { Chevron, ChevronLeft, ChevronRight, FolderCheck, Megaphone, PersonOff, PhoneLock } from "@/components/Icons";
+import { ChevronLink, Device, DownloadBlock, PageShell } from "@/components/Kit";
 import { featuredFaqItems } from "@/content/faq";
 import type { ScreenKey } from "@/content/screens";
 import { hrefFor } from "@/seo/routes";
@@ -78,8 +66,16 @@ const highlights: Highlight[] = [
 const privacyPoints = [
   { icon: PersonOff, title: "No account", body: "Start logging right away. There is no sign-up and no profile." },
   { icon: Megaphone, title: "No ads or tracking", body: "The app has no ads, no analytics, and no tracking SDKs." },
-  { icon: PhoneLock, title: "On your device", body: "Sessions, spots, gear, photos, and videos stay on your iPhone or iPad." },
-  { icon: FolderCheck, title: "Backups you control", body: "Export to JSON or CSV, or save a verified backup to Files." },
+  {
+    icon: PhoneLock,
+    title: "On your device",
+    body: "Sessions, spots, gear, photos, and videos stay on your iPhone or iPad.",
+  },
+  {
+    icon: FolderCheck,
+    title: "Backups you control",
+    body: "Export to JSON or CSV, or save a verified backup to Files.",
+  },
 ];
 
 const sunset =
@@ -106,51 +102,54 @@ function App() {
       stickyBar={<AppStoreLink location="home_sticky_bar" />}
       footnotes={footnotes}
     >
-      {/* Hero ---------------------------------------------------------- */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <AppIcon className="hero-icon rise" size={84} />
-          <p className="hero-eyebrow t-eyebrow rise">Peak</p>
-          <h1 id="hero-title" className="hero-title t-hero rise rise-1">
-            Every wave. Worth keeping.
+        <img className="hero-wave" src="/journal-swell.webp" width="1120" height="746" alt="" />
+        <div className="hero-copy">
+          <p className="hero-eyebrow rise">
+            <svg width="34" height="18" viewBox="0 0 34 18" fill="none" aria-hidden="true">
+              {[5, 12].map((y) => (
+                <path
+                  key={y}
+                  d={`M1 ${y} q4 -4 8 0 t8 0 t8 0 t8 0`}
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              ))}
+            </svg>
+            Private surf journal
+          </p>
+          <h1 id="hero-title" className="hero-title rise rise-1">
+            Every wave.
+            <br />
+            Worth keeping.
           </h1>
-          <p className="hero-sub t-intro rise rise-2">
-            The private surf journal for iPhone and iPad. Log a session with just a spot name, learn when your break
-            tends to work, and keep your history entirely yours.
+          <p className="hero-sub rise rise-2">
+            Log your sessions, compare boards, and learn when your favorite break works best.
           </p>
           <div className="hero-actions rise rise-3">
             <AppStoreLink location="home_hero" data-download-cta className="app-badge-link">
-              <AppStoreBadge className="h-[48px]" />
+              <AppStoreBadge className="h-[50px]" />
             </AppStoreLink>
-            <ChevronLink href={hrefFor("features")}>See all features</ChevronLink>
+            <a href="#highlights" className="explore">
+              Explore Peak
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2v15m-6-6 6 6 6-6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
           </div>
-          <p className="hero-meta t-caption rise rise-3">
-            Free · No account · Requires iOS or iPadOS {MIN_IOS} or later
-          </p>
-          <AndroidNote />
+          <p className="hero-meta rise rise-3">Free · iPhone and iPad only · No account needed</p>
         </div>
-
-        <div className="hero-stage" aria-hidden="false">
-          <div className="hero-phone is-side is-left">
-            <Device screen="history" sizes="(max-width: 734px) 42vw, 262px" decorative />
-          </div>
-          <div className="hero-phone is-center">
-            <Device screen="log" sizes="(max-width: 734px) 52vw, 300px" priority />
-          </div>
-          <div className="hero-phone is-side is-right">
-            <Device screen="stats" sizes="(max-width: 734px) 42vw, 262px" decorative />
-          </div>
-          <div className="hero-fade" />
-        </div>
+        <ScreenPreview />
       </section>
 
-      {/* Highlights gallery ------------------------------------------- */}
-      <section className="section bg-paper-2" aria-labelledby="highlights-title" style={{ paddingBottom: 96 }}>
-        <div className="wrap" data-reveal>
-          <h2 id="highlights-title" className="t-headline" style={{ margin: 0 }}>
-            Get to know Peak.<sup>1</sup>
-          </h2>
-        </div>
+      <section id="highlights" className="highlights" aria-labelledby="highlights-title">
         <Gallery label="Peak highlights">
           {highlights.map((item) => (
             <li key={item.eyebrow}>
@@ -180,297 +179,126 @@ function App() {
         </Gallery>
       </section>
 
-      {/* Apple Watch + Apple Health ------------------------------------ */}
-      <section className="section theme-dark" aria-labelledby="health-title">
-        <div className="wrap">
-          <div className="section-head is-center" data-reveal>
-            <p className="t-eyebrow text-gradient" style={{ margin: "0 0 14px", display: "inline-block" }}>
-              Apple Watch and Apple Health
-            </p>
-            <h2 id="health-title" className="t-headline" style={{ margin: 0 }}>
-              The numbers help.
-              <br />
-              You get the final word.<sup>3</sup>
-            </h2>
-            <p className="t-lead">
-              With your permission, Peak reads surfing workouts from Apple Health, including ones recorded on Apple
-              Watch. From the GPS route it estimates{" "}
-              <strong>wave count, top speed, longest ride, and paddle distance</strong>, right on your iPhone. Every
-              number is labelled, and your correction always wins.
-            </p>
-          </div>
-
-          <div className="health-stage">
-            <dl className="health-stats is-left" data-reveal>
-              <HealthStat label="Waves" value="18" detail="Counted from the route" />
-              <HealthStat label="Top speed" value="19" unit="mph" detail="Your fastest wave" />
-            </dl>
-            <div className="health-phone" data-reveal="2">
-              <Device screen="session" sizes="(max-width: 734px) 62vw, 320px" />
-            </div>
-            <dl className="health-stats" data-reveal="3">
-              <HealthStat label="Longest ride" value="34" unit="s" detail="The longest single ride" />
-              <HealthStat label="In the water" value="1:35" unit="h" detail="From the workout" />
-            </dl>
-          </div>
-
-          <p className="t-caption" style={{ margin: "56px auto 0", textAlign: "center", color: "var(--night-ink-2)" }}>
-            Sample session with fictional data.
-          </p>
-          <div style={{ textAlign: "center", marginTop: 8 }}>
-            <ChevronLink href={hrefFor("appleWatch")} large>
-              How Apple Watch surf tracking works
-            </ChevronLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Built into iPhone --------------------------------------------- */}
-      <section className="section bg-paper-2" aria-labelledby="system-title">
-        <div className="wrap-wide wrap">
-          <div className="section-head" data-reveal>
-            <h2 id="system-title" className="t-headline" style={{ margin: 0 }}>
-              Built right into iPhone.
-            </h2>
-            <p className="t-lead">
-              Start a session from Control Center, follow it in the Dynamic Island, and check your streak at a glance.{" "}
-              <strong>Peak is ready before you unlock.</strong>
-            </p>
-          </div>
-
-          <div className="bento">
-            <article className="tile tile-4 is-ocean" data-reveal>
-              <h3 className="t-card" style={{ margin: 0 }}>
-                Live Activity and the Dynamic Island.<sup>4</sup>
-              </h3>
-              <p className="tile-copy t-body">
-                Start the elapsed-time timer and follow the session on the Lock Screen and in the Dynamic Island,
-                without opening the app.
-              </p>
-              <div className="tile-visual" style={{ flexDirection: "column" }} aria-hidden="true">
-                <div className="island">
-                  <img src="/apple-touch-icon.png" alt="" width="32" height="32" />
-                  <span className="island-time">1:12:08</span>
-                </div>
-                <div className="live-activity">
-                  <div className="live-activity-row">
-                    <img src="/apple-touch-icon.png" alt="" width="38" height="38" />
-                    <div>
-                      <div className="live-activity-name">Trestles</div>
-                      <div className="live-activity-sub">Session in progress</div>
-                    </div>
-                    <div className="live-activity-time">1:12:08</div>
-                  </div>
-                  <div className="live-activity-bar" />
-                </div>
-              </div>
-            </article>
-
-            <article className="tile tile-2" data-reveal="2">
-              <h3 className="t-card" style={{ margin: 0 }}>
-                Siri and Shortcuts.
-              </h3>
-              <p className="tile-copy t-body">Log a session, start or end one, or ask when you last surfed.</p>
-              <div className="tile-visual" style={{ flexDirection: "column" }} aria-hidden="true">
-                <div className="siri-orb" />
-                <div className="siri-bubble">“When did I last surf?”</div>
-              </div>
-            </article>
-
-            <article className="tile tile-2" data-reveal>
-              <h3 className="t-card" style={{ margin: 0 }}>
-                Widgets.
-              </h3>
-              <p className="tile-copy t-body">Your week streak and last session, right on the Home Screen.</p>
-              <div className="tile-visual" aria-hidden="true">
-                <div className="widget-stack">
-                  <div className="widget">
-                    <span className="widget-label">Streak</span>
-                    <span>
-                      <span className="widget-value">3</span>
-                      <span className="widget-small" style={{ display: "block", marginTop: 4 }}>
-                        weeks in a row
-                      </span>
-                    </span>
-                  </div>
-                  <div className="widget is-dark">
-                    <span className="widget-label">Last surf</span>
-                    <span>
-                      <span style={{ display: "block", fontSize: 19, fontWeight: 600, lineHeight: 1.15 }}>Trestles</span>
-                      <span className="widget-small" style={{ display: "block", marginTop: 4 }}>
-                        Mon · ★★★★★
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article className="tile tile-2" data-reveal="2">
-              <h3 className="t-card" style={{ margin: 0 }}>
-                Control Center.
-              </h3>
-              <p className="tile-copy t-body">Start a session with one tap, without opening the app.</p>
-              <div className="tile-visual" aria-hidden="true">
-                <div className="control-grid">
-                  <span className="control">
-                    <Flashlight />
-                  </span>
-                  <span className="control">
-                    <Timer />
-                  </span>
-                  <span className="control is-on">
-                    <img src="/apple-touch-icon.png" alt="" width="36" height="36" />
-                  </span>
-                  <span className="control">
-                    <Camera />
-                  </span>
-                </div>
-              </div>
-            </article>
-
-            <article className="tile tile-2 is-dark" data-reveal="3">
-              <h3 className="t-card" style={{ margin: 0 }}>
-                Lock Screen.
-              </h3>
-              <p className="tile-copy t-body">See your streak and last session the moment you pick up your phone.</p>
-              <div className="tile-visual" style={{ flexDirection: "column", gap: 14 }} aria-hidden="true">
-                <span className="lock-time">9:41</span>
-                <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-                  <span className="lock-ring">
-                    <svg viewBox="0 0 112 112">
-                      <circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="8" />
-                      <circle
-                        cx="56"
-                        cy="56"
-                        r="48"
-                        fill="none"
-                        stroke="url(#ring-gradient)"
-                        strokeWidth="8"
-                        strokeLinecap="round"
-                        strokeDasharray="301.6"
-                        strokeDashoffset="90"
-                      />
-                      <defs>
-                        <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0" stopColor="#2f8bff" />
-                          <stop offset="1" stopColor="#38d39f" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <span>
-                      <span className="lock-ring-value">3</span>
-                      <span className="lock-ring-unit">WEEKS</span>
-                    </span>
-                  </span>
-                  <span style={{ textAlign: "left" }}>
-                    <span style={{ display: "block", fontSize: 12, fontWeight: 600, color: "var(--night-ink-2)" }}>LAST SURF</span>
-                    <span style={{ display: "block", marginTop: 2, fontSize: 17, fontWeight: 600 }}>Trestles</span>
-                    <span style={{ display: "block", fontSize: 13, color: "var(--night-ink-2)" }}>Monday · 1h 35m</span>
-                  </span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Privacy ------------------------------------------------------- */}
-      <section className="section" aria-labelledby="privacy-title">
-        <div className="wrap">
-          <div className="section-head is-center" data-reveal>
-            <GradientLock className="privacy-glyph" />
-            <h2 id="privacy-title" className="t-headline" style={{ margin: 0 }}>
-              Your surf history.
-              <br />
-              Kept entirely yours.
-            </h2>
-            <p className="t-lead">
-              Peak is private by design. There’s{" "}
-              <strong>no account to create, no Peak server, and no tracking in the app.</strong> Your journal lives
-              on your device, and only you decide when it leaves.
-            </p>
-          </div>
-          <div className="privacy-grid">
-            {privacyPoints.map((point, index) => (
-              <div key={point.title} className="privacy-point" data-reveal={String(index + 1)}>
-                <point.icon />
-                <h3 className="t-label">{point.title}</h3>
-                <p className="t-body">{point.body}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ textAlign: "center", marginTop: 48 }} data-reveal>
-            <ChevronLink href={hrefFor("privacy")} large>
-              Read the privacy policy
-            </ChevronLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Cinematic photo ----------------------------------------------- */}
-      <section className="cinema" aria-labelledby="sea-title">
+      <section className="session-story theme-dark" aria-labelledby="health-title">
         <img
           src={sunset}
           srcSet={[800, 1200, 1600, 2000].map((w) => `${sunset.replace("w_2000", `w_${w}`)} ${w}w`).join(", ")}
           sizes="100vw"
-          alt="A surfer sitting on a board in the ocean at sunset, with hills on the horizon"
+          alt=""
           width="2000"
           height="1600"
           loading="lazy"
           decoding="async"
         />
-        <div className="cinema-copy wrap" data-reveal>
-          <h2 id="sea-title" className="t-headline" style={{ margin: 0 }}>
-            Less screen.
-            <br />
-            More sea.
+        <div className="story-copy" data-reveal>
+          <p className="section-label">Apple Watch and Apple Health</p>
+          <h2 id="health-title" className="t-headline">
+            How long was that ride?<sup>3</sup>
           </h2>
           <p className="t-intro">
-            Logging takes seconds, so you can put your phone away and get back in the water.
+            Save a surfing workout with GPS on Apple Watch. With your permission, Peak reads the route from Apple Health
+            and estimates your rides on iPhone. You can edit every estimate.
           </p>
+          <ChevronLink href={hrefFor("appleWatch")}>How surf tracking works</ChevronLink>
+        </div>
+        <div className="sample" data-reveal>
+          <p>Trestles · Sample session</p>
+          <dl>
+            <HealthStat label="Waves" value="18" />
+            <HealthStat label="Top speed" value="19" unit="mph" />
+            <HealthStat label="Longest ride" value="34" unit="s" />
+            <HealthStat label="In the water" value="1:35" unit="h" />
+          </dl>
         </div>
       </section>
 
-      {/* FAQ ----------------------------------------------------------- */}
-      <section id="faq" className="section bg-paper-2" aria-labelledby="faq-title">
-        <div className="wrap">
-          <div className="section-head-row" data-reveal>
-            <h2 id="faq-title" className="t-headline" style={{ margin: 0, maxWidth: 640 }}>
-              Good to know before you paddle out.
-            </h2>
+      <section className="home-pair system-story" aria-labelledby="system-title">
+        <div data-reveal>
+          <p className="section-label">On iPhone</p>
+          <h2 id="system-title" className="t-headline">
+            Time in the water.
+            <br />
+            At a glance.
+          </h2>
+          <p className="t-intro">
+            Start your timer from Control Center or ask Siri. Check it on the Lock Screen or in the Dynamic Island.
+            <sup>4</sup> Back on shore, a widget shows your streak and last surf.
+          </p>
+          <ChevronLink href={`${hrefFor("features")}#system`}>Explore iPhone features</ChevronLink>
+        </div>
+        <div className="activity-demo" aria-hidden="true" data-reveal>
+          <div className="island">
+            <img src="/apple-touch-icon.png" alt="" width="32" height="32" />
+            <span className="island-time">1:12:08</span>
           </div>
-          <div className="faq-list" data-reveal>
-            {featuredFaqItems.map((item, index) => (
-              <details key={item.id} className="faq-item" open={index === 0}>
-                <summary className="faq-summary">
-                  <h3 className="t-eyebrow">{item.question}</h3>
-                  <span className="faq-toggle" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer t-body">
-                  <p>{item.answer}</p>
-                  {item.link && (
-                    <ChevronLink href={item.link.href} className="mt-1">
-                      {item.link.label}
-                    </ChevronLink>
-                  )}
-                </div>
-              </details>
-            ))}
+          <div className="live-activity">
+            <div className="live-activity-row">
+              <img src="/apple-touch-icon.png" alt="" width="38" height="38" />
+              <div>
+                <div className="live-activity-name">Trestles</div>
+                <div className="live-activity-sub">Session in progress</div>
+              </div>
+              <div className="live-activity-time">1:12:08</div>
+            </div>
+            <div className="live-activity-bar" />
           </div>
-          <div style={{ marginTop: 28 }}>
-            <ChevronLink href={hrefFor("faq")} large>
-              Read all questions
-            </ChevronLink>
-          </div>
+        </div>
+      </section>
+
+      <section className="home-pair privacy-story" aria-labelledby="privacy-title">
+        <div data-reveal>
+          <p className="section-label">Privacy</p>
+          <h2 id="privacy-title" className="t-headline">
+            Your spots stay yours.
+          </h2>
+          <p className="t-intro">Your journal lives on your device. There’s no Peak server and no public feed.</p>
+          <ChevronLink href={hrefFor("privacy")}>Read the privacy policy</ChevronLink>
+        </div>
+        <div className="privacy-grid">
+          {privacyPoints.map((point, index) => (
+            <div key={point.title} className="privacy-point" data-reveal={String(index + 1)}>
+              <point.icon />
+              <h3 className="t-label">{point.title}</h3>
+              <p className="t-body">{point.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="faq" className="home-pair home-faq" aria-labelledby="faq-title">
+        <div data-reveal>
+          <p className="section-label">FAQ</p>
+          <h2 id="faq-title" className="t-headline">
+            Before you paddle out.
+          </h2>
+          <ChevronLink href={hrefFor("faq")}>Read all questions</ChevronLink>
+        </div>
+        <div className="faq-list" data-reveal>
+          {featuredFaqItems.map((item, index) => (
+            <details key={item.id} className="faq-item" open={index === 0}>
+              <summary className="faq-summary">
+                <h3 className="t-eyebrow">{item.question}</h3>
+                <span className="faq-toggle" aria-hidden="true" />
+              </summary>
+              <div className="faq-answer t-body">
+                <p>{item.answer}</p>
+                {item.link && (
+                  <ChevronLink href={item.link.href} className="mt-1">
+                    {item.link.label}
+                  </ChevronLink>
+                )}
+              </div>
+            </details>
+          ))}
         </div>
       </section>
 
       <DownloadBlock
-        title="Start your surf history today."
+        title="Log your next surf."
         intro={
           <>
-            Peak {APP_VERSION} is free on the App Store. No account, no ads, and your history stays on your devices.
+            Peak {APP_VERSION} is free for iPhone and iPad.
+            <br />
             Requires iOS or iPadOS {MIN_IOS} or later.
           </>
         }
@@ -486,16 +314,41 @@ function App() {
   );
 }
 
-function HealthStat({ label, value, unit, detail }: { label: string; value: string; unit?: string; detail: string }) {
+const previews = [
+  { screen: "session", label: "Session" },
+  { screen: "history", label: "History" },
+  { screen: "stats", label: "Stats" },
+] as const;
+
+function ScreenPreview() {
+  const [selected, select] = useState<ScreenKey>("session");
   return (
-    <div className="health-stat">
+    <div className="hero-preview rise">
+      <div className="hero-stage" aria-live="polite">
+        {previews.map(({ screen }) => (
+          <div className="hero-phone" key={screen} aria-hidden={selected !== screen}>
+            <Device screen={screen} sizes="(max-width: 734px) 224px, 288px" priority={screen === "session"} />
+          </div>
+        ))}
+      </div>
+      <div className="preview-picker" role="group" aria-label="Preview an app screen">
+        {previews.map(({ screen, label }) => (
+          <button key={screen} type="button" aria-pressed={selected === screen} onClick={() => select(screen)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HealthStat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+  return (
+    <div>
       <dt>{label}</dt>
       <dd>
-        <span className="health-number text-gradient">
-          {value}
-          {unit && <small>{unit}</small>}
-        </span>
-        <span className="health-detail">{detail}</span>
+        {value}
+        {unit && <small>{unit}</small>}
       </dd>
     </div>
   );
@@ -536,16 +389,33 @@ function Gallery({ label, children }: { label: string; children: ReactNode }) {
 
   return (
     <>
+      <div className="gallery-head">
+        <div data-reveal>
+          <p className="section-label">Inside Peak</p>
+          <h2 id="highlights-title" className="t-headline">
+            From one surf to the next.<sup>1</sup>
+          </h2>
+        </div>
+        <div className="gallery-paddles">
+          <button
+            type="button"
+            className="paddle"
+            onClick={() => page(-1)}
+            disabled={edges.start}
+            aria-label="Previous"
+          >
+            <ChevronLeft />
+          </button>
+          <button type="button" className="paddle" onClick={() => page(1)} disabled={edges.end} aria-label="Next">
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
       <ul ref={scroller} className="gallery" aria-label={label} tabIndex={0} role="list">
         {children}
       </ul>
-      <div className="gallery-paddles">
-        <button type="button" className="paddle" onClick={() => page(-1)} disabled={edges.start} aria-label="Previous">
-          <ChevronLeft />
-        </button>
-        <button type="button" className="paddle" onClick={() => page(1)} disabled={edges.end} aria-label="Next">
-          <ChevronRight />
-        </button>
+      <div className="gallery-all">
+        <ChevronLink href={hrefFor("features")}>See all features</ChevronLink>
       </div>
     </>
   );
@@ -576,10 +446,7 @@ function WindowChart() {
           <path key={x} d={`M${x} 0V150`} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
         ))}
         <rect x="88" y="0" width="22" height="150" rx="6" fill="url(#window-band)" />
-        <path
-          d="M0 96C30 70 52 40 90 40s62 62 100 74 60-40 90-60 30-10 40-8V150H0Z"
-          fill="url(#tide-fill)"
-        />
+        <path d="M0 96C30 70 52 40 90 40s62 62 100 74 60-40 90-60 30-10 40-8V150H0Z" fill="url(#tide-fill)" />
         <path
           d="M0 96C30 70 52 40 90 40s62 62 100 74 60-40 90-60 30-10 40-8"
           fill="none"

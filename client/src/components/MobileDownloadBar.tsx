@@ -25,20 +25,24 @@ export function MobileDownloadBar({ link }: { link: ReactElement }) {
     let scrolled = false;
 
     const update = () => {
-      const show = scrolled && onScreen.size === 0;
+      const show = platform !== "android" && scrolled && onScreen.size === 0;
+      root.classList.toggle("inline-download", onScreen.size > 0);
       setVisible(show);
       root.classList.toggle("download-bar-on", show);
     };
 
     let observer: IntersectionObserver | undefined;
     if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) onScreen.add(entry.target);
-          else onScreen.delete(entry.target);
-        });
-        update();
-      });
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.intersectionRatio >= 0.6) onScreen.add(entry.target);
+            else onScreen.delete(entry.target);
+          });
+          update();
+        },
+        { threshold: 0.6, rootMargin: "-60px 0px 0px" },
+      );
       document.querySelectorAll("[data-download-cta]").forEach((cta) => observer?.observe(cta));
     }
 
@@ -55,9 +59,9 @@ export function MobileDownloadBar({ link }: { link: ReactElement }) {
     return () => {
       observer?.disconnect();
       window.removeEventListener("scroll", onScroll);
-      root.classList.remove("download-bar-on");
+      root.classList.remove("download-bar-on", "inline-download");
     };
-  }, []);
+  }, [platform]);
 
   if (platform === "android") return null;
 
@@ -69,8 +73,12 @@ export function MobileDownloadBar({ link }: { link: ReactElement }) {
           <>
             <img src="/apple-touch-icon.png" alt="" width="44" height="44" className="h-11 w-11 rounded-[10px]" />
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block text-[15px] font-semibold" style={{ color: "var(--ink)" }}>Peak</span>
-              <span className="block truncate text-[13px]" style={{ color: "var(--ink-2)" }}>The private surf journal · Free</span>
+              <span className="block text-[15px] font-semibold" style={{ color: "var(--ink)" }}>
+                Peak
+              </span>
+              <span className="block truncate text-[13px]" style={{ color: "var(--ink-2)" }}>
+                The private surf journal · Free
+              </span>
             </span>
             <span className="download-bar-get">Get</span>
           </>

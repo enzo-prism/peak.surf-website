@@ -1,14 +1,14 @@
 # AGENTS.md
 
 ## Project overview
-Peak Surf website (https://www.peaksurf.club) is a static marketing site for the Peak iOS app. It is a Vite + React + Tailwind multi-page build with no backend services, deployed on Vercel (project `peak-site`). Every push to `main` deploys production.
+Peak Surf website (https://www.peaksurf.club) is a static marketing site for the Peak iOS app. It is a Vite + React + Tailwind multi-page build with no backend services, deployed on Vercel (project `peak-site`). Vercel deploys production from `main`. The `prod` branch records the same release commit.
 
 ## Key paths
 - `client/src/site.ts`: single source of truth for app facts (current version, release dates, App Store URL, minimum iOS, support email).
 - `client/src/seo/pages.ts`: page registry. Titles, descriptions, canonicals, Open Graph, JSON-LD, sitemap entries, and llms.txt summaries for every page.
 - `client/src/seo/routes.ts`: public URL paths (extensionless) used for all internal links.
 - `client/src/content/`: copy shared between pages, structured data, and llms files (`faq.ts`, `features.ts`, `releases.ts`, `appleWatch.ts`).
-- `client/src/components/SiteChrome.tsx`: the Apple-style local nav (app icon, page links, blue Get pill, mobile menu sheet), the footer (footnotes, breadcrumbs, link columns, legal row), and the skip link.
+- `client/src/components/SiteChrome.tsx`: the sticky navigation (Peak mark, page links, Get Peak button, mobile menu sheet), the footer (footnotes, breadcrumbs, link columns, legal row), and the skip link.
 - `client/src/components/Kit.tsx`: page building blocks. `PageShell` wraps every page (skip link, nav, `main`, footer, mobile download bar, scroll reveals); also `PageHero`, `DownloadBlock`, `Device` (iPhone frame around a real screenshot), `ChevronLink`, and `AppIcon`.
 - `client/src/components/Icons.tsx`: inline SVG icons (chevrons, privacy glyphs, Control Center glyphs).
 - `client/src/content/screens.ts`: app screenshots used in device frames, with alt text.
@@ -65,7 +65,7 @@ Vite inputs, prerendering, sitemap, and llms files pick it up from the registry 
 No required environment variables.
 
 ## Structure and styling
-- The site follows Apple's product-page conventions: white and `#f5f5f7` sections with occasional black ones, `#1d1d1f` text, `#0066cc` links with chevrons, one blue pill button per view, generous spacing, and real app screens in device frames. The Peak gradient (blue to teal to green) is the only brand accent; use it sparingly (eyebrows, big numbers).
+- The site pairs real app screens with Peak’s journal wave, white and light gray sections, dark teal labels and blue links. Keep the navigation transparent over the top of the home cover and light on scroll or when the phone menu opens.
 - Sentence case everywhere. Footnote markers (`<sup>`) in copy are numbered in reading order and explained in the `footnotes` passed to `PageShell`.
 - Typography uses native SF Pro on Apple platforms through `--font-sans` in `client/src/index.css`, with system-font fallbacks elsewhere. All typography utilities and Tailwind `font-sans` share this stack; do not reintroduce SF Pro Rounded or Inter.
 - Motion is CSS-only: hero elements use `rise`/`rise-1..3` on load, later content uses `data-reveal` (optionally `"2"`/`"3"` for stagger). Both are off under reduced motion, and content is visible without JavaScript.
@@ -73,12 +73,12 @@ No required environment variables.
 
 ## Mobile and touch rules
 - Design for a 375–390px iPhone first. No text below 12px and no tap target below 44×44px (footer links, chips, and menu rows included).
-- Every page has exactly one download button in reach on phones: the sticky header's compact button near the top, then the bottom `MobileDownloadBar` once the visitor scrolls past half a screen. The bar hides while any `data-download-cta` element is visible and adds `download-bar-on` to `<html>`, which hides the header button so the two never show together. Android visitors get no bar and see the `AndroidNote` instead.
+- Keep one download action in reach on phones. An in-page badge takes priority when at least 60% is visible below the sticky header. Otherwise the compact header button appears until half a screen of scrolling, then the bottom bar takes over. The root classes are `inline-download` and `download-bar-on`. Android visitors get no bottom bar.
 - The home highlights gallery is a horizontal scroll-snap row at every width with previous/next paddles on pointer devices. Sticky jump-link chips (`chipnav`) scroll sideways on phones and center on desktop; keep chip labels short.
 - In-page download buttons use Apple's official badge (`AppStoreBadge`, at least 40px tall, never recolored). The nav Get pill and the bar button stay as text pills. `public/app-store-badge.svg` came from Apple's marketing toolbox (toolbox.marketingtools.apple.com). If the App Store ID changes, regenerate the QR code: `npx qrcode@1.5.4 -t svg -e M -q 2 -d 000000 -l ffffff -o public/app-store-qr.svg "https://apps.apple.com/app/id<ID>"`.
 - Tailwind's `hoverOnlyWhenSupported` is on, and hand-written hover effects in `index.css` sit inside `@media (hover: hover)`, so taps never leave cards stuck in a hover state. Give tappable elements an `:active` state instead (buttons scale down slightly by default).
-- The home hero shows three phones; only the center one is `priority` (eager, high fetch priority). The others and every later image load lazily.
-- The home FAQ uses `<details>` accordions. The answers stay in the DOM, so search engines still read them; the full `/faq` page stays fully expanded.
+- The hero switches between Session, History and Stats in one phone frame. Only Session gets priority. The WebP cover comes from the Peak iOS JournalSwell asset. Preload it only on the homepage, Features and Apple Watch. It is decorative and depicts no identified surf break.
+- Home uses native `<details>` for selected questions. The full FAQ prerenders all answers and filters them in memory by topic, question and answer. Verify that Show all restores every answer and returns focus to search.
 
 ## Tests
-No unit tests. `npm run build` runs the analytics and SEO validators; `npm run check` runs the typecheck. Last Lighthouse pass (2026-11-25, local build, mobile): accessibility 100 on every page, performance 97–99, CLS 0. Last mobile audit (2026-11-25, emulated iPhone at 375 and 390px): no horizontal overflow, no text under 12px, no tap target under 44px, no hydration errors; the home page is about 10,500px tall (was 18,700px).
+Run `npm run check` and `npm run build` for types, analytics, prerendering and SEO. Inspect the gallery, screen picker, mobile menu and download handoff, sticky topic links and FAQ filtering in a browser. The 2026-12-12 local check covered all nine pages at widths from 320 to 1440px. Mobile Lighthouse scored 100 for accessibility and SEO on Home, FAQ, Features and Apple Watch. Performance ranged from 99 to 100 on these four pages. These are lab measurements.

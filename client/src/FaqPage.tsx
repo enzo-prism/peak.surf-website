@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
 import { ChevronLink, DownloadBlock, PageHero, PageShell } from "@/components/Kit";
@@ -5,40 +6,78 @@ import { faqGroups } from "@/content/faq";
 import { SUPPORT_EMAIL } from "@/site";
 
 function FaqPage() {
+  const field = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const groups = faqGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(({ question, answer }) => {
+        const text = [group.title, question, answer].join(" ").toLowerCase();
+        return terms.every((term) => text.includes(term));
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
+  const count = groups.reduce((total, group) => total + group.items.length, 0);
+
   return (
     <PageShell
       current="faq"
       cta={<AppStoreLink location="faq_header" />}
       stickyBar={<AppStoreLink location="faq_sticky_bar" />}
     >
-      <PageHero
-        center
-        eyebrow="Questions and Answers"
-        title="Questions about Peak, answered."
-        intro="Peak is a free, private surf journal for iPhone and iPad. Here is what it costs, what it needs, where your data lives, and how it works with Apple Watch."
-      />
+      <PageHero center eyebrow="FAQ" title="Questions about Peak?">
+        <div className="faq-search" role="search">
+          <input
+            ref={field}
+            type="search"
+            aria-label="Search questions and answers"
+            placeholder="Search for Apple Watch, backups, boards…"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <p role="status">
+            {terms.length > 0 && (
+              <>
+                {count === 0 ? "No matching questions." : `${count} ${count === 1 ? "answer" : "answers"}`}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    field.current?.focus();
+                  }}
+                >
+                  Show all
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+      </PageHero>
 
-      <nav className="chipnav" aria-label="FAQ topics">
-        <ul>
-          {faqGroups.map((group) => (
-            <li key={group.title}>
-              <a href={`#${slug(group.title)}`} className="chip">
-                {group.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {count > 0 && (
+        <nav className="chipnav" aria-label="FAQ topics">
+          <ul>
+            {groups.map((group) => (
+              <li key={group.title}>
+                <a href={`#${slug(group.title)}`} className="chip">
+                  {group.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div className="wrap" style={{ paddingBottom: 48 }}>
-        {faqGroups.map((group) => (
+        {groups.map((group) => (
           <section
             key={group.title}
             id={slug(group.title)}
             className="spec"
             aria-labelledby={`${slug(group.title)}-title`}
           >
-            <div className="spec-head" data-reveal>
+            <div className="spec-head">
               <h2 id={`${slug(group.title)}-title`} className="t-card">
                 {group.title}
               </h2>
@@ -48,7 +87,6 @@ function FaqPage() {
                 <article
                   key={item.id}
                   id={item.id}
-                  data-reveal
                   style={{
                     paddingBlock: index === 0 ? "0 28px" : "28px",
                     borderBottom: index === group.items.length - 1 ? 0 : "1px solid #e8e8ed",

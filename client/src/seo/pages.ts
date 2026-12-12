@@ -75,7 +75,7 @@ export const pages: SitePage[] = [
     label: "Home",
     llmsSummary:
       "Overview of Peak: session logging, Best Window Today, Apple Health wave estimates, privacy, and a short FAQ.",
-    updated: "2026-11-30",
+    updated: "2026-12-12",
     indexable: true,
     changefreq: "weekly",
     priority: 1,
@@ -93,7 +93,7 @@ export const pages: SitePage[] = [
       "Session logging, conditions, Best Window Today, board comparisons, stats, Apple Watch wave estimates, and private export.",
     label: "Features",
     llmsSummary: `Complete list of features in Peak ${APP_VERSION}, grouped by logging, stats, conditions, gear, Apple Health, widgets, privacy, and design.`,
-    updated: "2026-11-30",
+    updated: "2026-12-12",
     indexable: true,
     changefreq: "monthly",
     priority: 0.9,
@@ -112,7 +112,7 @@ export const pages: SitePage[] = [
     label: "Apple Watch surf tracking",
     llmsSummary:
       "How Peak imports Apple Watch surfing workouts from Apple Health and estimates wave count, top speed, longest ride, and paddle distance on-device.",
-    updated: "2026-11-30",
+    updated: "2026-12-12",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -128,7 +128,7 @@ export const pages: SitePage[] = [
     label: "FAQ",
     llmsSummary:
       "Direct answers to common questions: price, requirements, accounts, data storage, export, Apple Watch, wave counting, forecasts, and support.",
-    updated: "2026-11-30",
+    updated: "2026-12-12",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -443,6 +443,10 @@ export function renderHead(page: SitePage) {
         : "noindex, follow",
     ),
   ];
+
+  if (["home", "features", "appleWatch"].includes(page.key)) {
+    tags.push(`<link rel="preload" as="image" href="/journal-swell.webp" fetchpriority="high" />`);
+  }
 
   if (page.indexable) tags.push(`<link rel="canonical" href="${url}" />`);
 

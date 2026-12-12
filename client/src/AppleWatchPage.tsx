@@ -18,31 +18,27 @@ function AppleWatchPage() {
     >
       <article>
         <section className="theme-dark" aria-labelledby="watch-title">
-          <header className="page-hero wrap is-center" style={{ paddingBottom: 0 }}>
-            <p className="page-hero-eyebrow t-eyebrow text-gradient rise" style={{ display: "inline-block" }}>
-              Apple Watch Surf Tracking
-            </p>
-            <h1 id="watch-title" className="t-headline rise rise-1">
-              Track surfing with Apple Watch. Keep the log private.
-            </h1>
-            <p className="t-intro rise rise-2" style={{ color: "var(--night-ink-2)" }}>
-              Peak turns the surfing workouts your Apple Watch saves to Apple Health into a full surf log. From each
-              workout's GPS route, Peak estimates your wave count, top speed, longest ride, and paddle distance on your
-              iPhone, and you can edit every number.
-            </p>
-            <p className="t-body rise rise-3" style={{ margin: "16px auto 0", maxWidth: 640, color: "var(--night-ink-2)" }}>
-              You need an iPhone running iOS {MIN_IOS} or later. Record with a workout app on your Watch and import the
-              surf through Apple Health. Peak has no Watch companion. Its phone timer tracks elapsed time.<sup>1</sup>
-            </p>
-          </header>
-
-          <div className="wrap" style={{ paddingTop: 64 }}>
-            <div style={{ width: "min(68vw, 320px)", margin: "0 auto" }} className="rise rise-3">
-              <Device screen="session" sizes="(max-width: 734px) 68vw, 320px" priority />
-            </div>
-            <p className="t-caption" style={{ textAlign: "center", margin: "28px 0 0", color: "var(--night-ink-2)" }}>
-              Estimates appear on the session, labelled and editable.<sup>2</sup>
-            </p>
+          <div className="product-intro watch-intro wrap">
+            <header className="page-hero">
+              <p className="section-label rise">Apple Watch and Apple Health</p>
+              <h1 id="watch-title" className="t-headline rise rise-1">
+                From your wrist to your journal.
+              </h1>
+              <p className="t-intro rise rise-2">
+                Record a surfing workout with GPS on Apple Watch. Import it from Apple Health to see your estimated wave
+                count, top speed, longest ride and paddle distance. Peak calculates them on iPhone.
+              </p>
+              <p className="t-body rise rise-3">
+                Use a workout app on your Watch and an iPhone with iOS {MIN_IOS} or later. Peak has no Watch app of its
+                own. Its phone timer records elapsed time.<sup>1</sup>
+              </p>
+            </header>
+            <figure className="rise">
+              <Device screen="session" sizes="(max-width: 734px) 68vw, 260px" priority />
+              <figcaption className="t-caption">
+                You can edit every estimate in the session.<sup>2</sup>
+              </figcaption>
+            </figure>
           </div>
 
           <div className="wrap section" aria-labelledby="estimates-title">
@@ -93,16 +89,12 @@ function AppleWatchPage() {
                   ))}
                 </ul>
                 <p className="t-body text-ink-2" style={{ marginTop: 24 }}>
-                  Peak can also save the sessions you log as surfing workouts in Apple Health. See the{" "}
-                  <a className="link" href={hrefFor("privacy")}>
-                    privacy policy
-                  </a>{" "}
-                  for exactly what Peak reads and writes, or the{" "}
-                  <a className="link" href={`${hrefFor("faq")}#apple-watch`}>
-                    Apple Watch FAQ
-                  </a>
-                  .
+                  Peak can also save sessions from your journal as surfing workouts in Apple Health.
                 </p>
+                <div className="flex flex-wrap gap-x-6">
+                  <ChevronLink href={hrefFor("privacy")}>What Peak reads and writes</ChevronLink>
+                  <ChevronLink href={`${hrefFor("faq")}#apple-watch`}>Apple Watch FAQ</ChevronLink>
+                </div>
               </div>
             </div>
           </div>

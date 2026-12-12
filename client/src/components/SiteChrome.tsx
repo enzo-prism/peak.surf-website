@@ -19,7 +19,11 @@ const navItems: NavItem[] = [
   { key: "about", label: "About" },
 ];
 
-const menuItems: NavItem[] = [...navItems, { key: "changelog", label: "What’s New" }, { key: "support", label: "Support" }];
+const menuItems: NavItem[] = [
+  ...navItems,
+  { key: "changelog", label: "What’s New" },
+  { key: "support", label: "Support" },
+];
 
 /** Footer directory. Every page is linked from here, site-wide. */
 export const footerNav: { title: string; items: NavItem[] }[] = [
@@ -76,6 +80,15 @@ export function SiteHeader({
   cta: ReactElement;
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    if (current !== "home") return;
+    const update = () => setAtTop(window.scrollY < 16);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [current]);
+
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -121,10 +134,16 @@ export function SiteHeader({
   }, [isMenuOpen]);
 
   return (
-    <nav ref={navRef} className="localnav" aria-label="Peak" data-menu-open={isMenuOpen}>
+    <nav
+      ref={navRef}
+      className="localnav"
+      aria-label="Peak"
+      data-menu-open={isMenuOpen}
+      data-over-wave={current === "home" && atTop && !isMenuOpen}
+    >
       <div className="localnav-inner">
         <a href={hrefFor("home")} className="localnav-title" aria-current={current === "home" ? "page" : undefined}>
-          <img src="/apple-touch-icon.png" alt="" width="28" height="28" />
+          <img src="/Transparent.png" alt="" width="46" height="46" />
           Peak
         </a>
 
@@ -143,6 +162,25 @@ export function SiteHeader({
             ))}
           </ul>
 
+          {cloneElement(cta, {
+            className: "localnav-cta",
+            "aria-label": "Get Peak on the App Store",
+            children: (
+              <span className="localnav-cta-pill">
+                Get Peak
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 13 13 3M4 3h9v9"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            ),
+          })}
+
           <button
             ref={toggleRef}
             type="button"
@@ -154,12 +192,6 @@ export function SiteHeader({
           >
             <ChevronDown />
           </button>
-
-          {cloneElement(cta, {
-            className: "localnav-cta",
-            "aria-label": "Get Peak on the App Store",
-            children: <span className="localnav-cta-pill">Get</span>,
-          })}
         </div>
       </div>
 

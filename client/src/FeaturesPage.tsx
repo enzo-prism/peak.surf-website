@@ -1,6 +1,6 @@
 import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
-import { ChevronLink, DownloadBlock, PageHero, PageShell } from "@/components/Kit";
+import { ChevronLink, Device, DownloadBlock, PageShell } from "@/components/Kit";
 import { featureGroups } from "@/content/features";
 import { hrefFor } from "@/seo/routes";
 import { APP_VERSION, MIN_IOS } from "@/site";
@@ -33,12 +33,22 @@ function FeaturesPage() {
       stickyBar={<AppStoreLink location="features_sticky_bar" />}
       footnotes={[`Features listed are those in Peak ${APP_VERSION}, the version currently on the App Store.`]}
     >
-      <PageHero
-        center
-        eyebrow="Features"
-        title="Everything Peak does."
-        intro="Peak is a free surf log for iPhone and iPad. It records each session in a few taps, fills in the conditions, keeps your quiver organized, and turns your logbook into stats and a personal surf window, with no account and your data kept on your device."
-      />
+      <section className="product-intro section-tight wrap" aria-labelledby="features-title">
+        <header className="page-hero">
+          <p className="section-label rise">Features</p>
+          <h1 className="t-headline rise rise-1" id="features-title">
+            What worked last time?
+          </h1>
+          <p className="t-intro rise rise-2">
+            Start with a spot name. Add the board you rode, the conditions and a rating. As you log more surfs, compare
+            boards at the same break and see when you tend to catch it at its best.
+          </p>
+          <ChevronLink href="#logging">How to log a surf</ChevronLink>
+        </header>
+        <div className="feature-visual rise">
+          <Device screen="log" sizes="(max-width: 734px) 65vw, 278px" priority />
+        </div>
+      </section>
 
       <div className="wrap" style={{ paddingBottom: 56 }} data-reveal>
         <dl className="facts">
