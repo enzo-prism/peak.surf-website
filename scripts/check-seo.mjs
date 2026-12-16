@@ -70,6 +70,10 @@ try {
   const site = await vite.ssrLoadModule("/src/site.ts");
   const { allFaqItems } = await vite.ssrLoadModule("/src/content/faq.ts");
 
+  const { guides } = await vite.ssrLoadModule("/src/content/guides.ts");
+  const { logFields, templatePath } = await vite.ssrLoadModule("/src/content/logTemplate.ts");
+  const idsByPath = new Map();
+  const fragments = [];
   const distFiles = new Set();
   async function walk(directory) {
     for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
@@ -115,10 +119,7 @@ try {
     if (!description) fail(where, "missing meta description");
     else {
       if (description.length < LIMITS.description[0] || description.length > LIMITS.description[1]) {
-        fail(
-          where,
-          `description is ${description.length} chars (want ${LIMITS.description.join("–")})`,
-        );
+        fail(where, `description is ${description.length} chars (want ${LIMITS.description.join("–")})`);
       }
       if (descriptions.has(description)) fail(where, `description duplicates ${descriptions.get(description)}`);
       descriptions.set(description, where);
@@ -149,6 +150,22 @@ try {
     if (h1s.length !== 1) fail(where, `expected one <h1>, found ${h1s.length}`);
     else if (!h1s[0]) fail(where, "<h1> is empty");
 
+    const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    if (new Set(ids).size !== ids.length) fail(where, "duplicate element IDs");
+    idsByPath.set(page.path, new Set(ids));
+    const guide = guides.find((item) => item.key === page.key);
+    if (guide) {
+      if (!text.includes(guide.answer)) fail(where, "missing guide answer in prerendered HTML");
+      for (const section of guide.sections) {
+        if (
+          !ids.includes(section.id) ||
+          !text.includes(section.question) ||
+          section.paragraphs.some((paragraph) => !text.includes(paragraph))
+        ) {
+          fail(where, `missing section or answer for ${section.id}`);
+        }
+      }
+    }
     for (const img of body.match(/<img\b[^>]*>/g) ?? []) {
       if (!/\salt="/.test(img)) fail(where, `image without alt: ${img.slice(0, 90)}`);
     }
@@ -156,7 +173,8 @@ try {
     for (const match of html.matchAll(/\shref="([^"]+)"/g)) {
       const href = decode(match[1]);
       if (!href.startsWith("/") || href.startsWith("//")) continue;
-      const [pathname] = href.split(/[?#]/);
+      const { pathname, hash } = new URL(href, site.SITE_URL);
+      if (hash) fragments.push({ where, pathname, hash });
       if (/\.html$/.test(pathname)) {
         fail(where, `internal link uses a .html URL: ${href}`);
         continue;
@@ -185,12 +203,47 @@ try {
       const graph = data["@graph"] ?? [data];
       const types = graph.flatMap((node) => [].concat(node["@type"]));
 
-      if (!types.includes("BreadcrumbList")) fail(where, "JSON-LD has no BreadcrumbList");
+      const crumbs = graph.find((node) => node["@type"] === "BreadcrumbList")?.itemListElement;
+      if (page.key === "home") {
+        if (crumbs) fail(where, "homepage must not have a single-item breadcrumb trail");
+      } else if (
+        !crumbs ||
+        crumbs.length < 2 ||
+        crumbs.at(-1).item !== expectedUrl ||
+        crumbs[0].item !== site.absoluteUrl("/") ||
+        crumbs.some((item, i) => item.position !== i + 1)
+      ) {
+        fail(where, "breadcrumb must lead from the homepage to this canonical URL");
+      }
+      if (page.indexable && !types.includes("MobileApplication")) fail(where, "missing app identity");
+      if (page.key === "faq" && !types.includes("FAQPage")) fail(where, "missing FAQPage");
       const webPage = graph.find((node) => [].concat(node["@type"]).includes("WebPage"));
       if (!webPage) fail(where, "JSON-LD has no WebPage");
       else if (webPage.url !== expectedUrl) fail(where, `WebPage url is ${webPage.url}`);
 
+      if (guide || page.key === "appleWatch" || page.article) {
+        const article = graph.find((node) => node["@type"] === "TechArticle");
+        if (
+          !article ||
+          article.headline !== h1s[0] ||
+          article.url !== expectedUrl ||
+          article.datePublished > page.updated ||
+          metaContent(html, "property", "og:type") !== "article" ||
+          metaContent(html, "property", "article:published_time") !== article.datePublished ||
+          metaContent(html, "property", "article:modified_time") !== page.updated ||
+          webPage?.mainEntity?.["@id"] !== article["@id"] ||
+          article.dateModified !== page.updated
+        ) {
+          fail(where, "article and visible heading or page identity disagree");
+        }
+      }
       for (const node of graph.filter((candidate) => candidate["@type"] === "MobileApplication")) {
+        if (node["@id"] !== site.absoluteUrl("/") + "#app" || !node.sameAs?.includes(site.APP_STORE_URL)) {
+          fail(where, "wrong app identity or store URL");
+        }
+        for (const image of node.screenshot ?? []) {
+          if (!distFiles.has(new URL(image).pathname)) fail(where, `missing screenshot ${image}`);
+        }
         if (node.softwareVersion !== site.APP_VERSION) {
           fail(where, `softwareVersion ${node.softwareVersion} != APP_VERSION ${site.APP_VERSION}`);
         }
@@ -204,6 +257,16 @@ try {
           fail(where, `FAQPage has ${questions.length} questions, content has ${allFaqItems.length}`);
         }
         for (const question of questions) {
+          const item = allFaqItems.find((candidate) => candidate.question === question.name);
+          const target = item && `${expectedUrl}#${item.id}`;
+          if (
+            !item ||
+            !ids.includes(item.id) ||
+            question.url !== target ||
+            question["@id"] !== target ||
+            question.acceptedAnswer?.text !== item.answer
+          )
+            fail(where, `FAQ citation mismatch: ${question.name}`);
           if (!text.includes(question.name)) fail(where, `FAQ question not visible: ${question.name}`);
           if (!text.includes(question.acceptedAnswer.text)) {
             fail(where, `FAQ answer not visible word for word: ${question.name}`);
@@ -215,6 +278,15 @@ try {
     if (/\b3\.2\b/.test(text) && !/\b3\.2\b/.test(site.APP_VERSION)) {
       warnings.push(`${where}: visible text mentions 3.2; check for a stale version`);
     }
+  }
+
+  for (const { where, pathname, hash } of fragments) {
+    if (!idsByPath.get(pathname)?.has(hash.slice(1))) fail(where, `broken link to ${pathname}${hash}`);
+  }
+
+  const csv = await fs.readFile(path.join(distDir, templatePath), "utf8").catch(() => "");
+  if (csv.trim() !== logFields.map(([label]) => `"${label.replaceAll('"', '""')}"`).join(",")) {
+    fail(templatePath, "template must contain just the column headings from the visible example");
   }
 
   // Site files -------------------------------------------------------------
@@ -238,9 +310,26 @@ try {
 
   const llmsFull = await fs.readFile(path.join(distDir, "llms-full.txt"), "utf8").catch(() => "");
   for (const item of allFaqItems) {
+    const source = site.absoluteUrl(registry.pageByKey("faq").path) + "#" + item.id;
+    if (!llmsFull.includes(`[${item.question}](${source})`)) fail("llms-full.txt", `missing source for ${item.id}`);
     if (!llmsFull.includes(item.answer)) fail("llms-full.txt", `missing FAQ answer: ${item.question}`);
   }
 
+  for (const guide of guides) {
+    const canonical = site.absoluteUrl(registry.pageByKey(guide.key).path);
+    if (!llmsFull.includes(guide.answer)) fail("llms-full.txt", `missing answer for ${guide.key}`);
+    for (const section of guide.sections) {
+      if (!llmsFull.includes(`](${canonical}#${section.id})`))
+        fail("llms-full.txt", `missing source for ${section.id}`);
+    }
+  }
+  for (const match of llmsFull.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+    const { origin, pathname, hash } = new URL(match[1]);
+    if (origin !== site.SITE_URL) continue;
+    if (hash ? !idsByPath.get(pathname)?.has(hash.slice(1)) : !(pagePaths.has(pathname) || distFiles.has(pathname))) {
+      fail("llms-full.txt", `broken source link ${match[1]}`);
+    }
+  }
   const vercel = JSON.parse(await fs.readFile(path.join(projectRoot, "vercel.json"), "utf8"));
   if (vercel.cleanUrls !== true) fail("vercel.json", "cleanUrls must be true (canonicals are extensionless)");
   if (vercel.trailingSlash !== false) fail("vercel.json", "trailingSlash must be false");

@@ -21,6 +21,7 @@ const navItems: NavItem[] = [
 
 const menuItems: NavItem[] = [
   ...navItems,
+  { key: "journal", label: "Surf journal template" },
   { key: "changelog", label: "What’s New" },
   { key: "support", label: "Support" },
 ];
@@ -37,6 +38,14 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   },
   {
     title: "Learn",
+    items: [
+      { key: "journal", label: "Surf journal template" },
+      { key: "boards", label: "Compare surfboards" },
+      { key: "windows", label: "Find a surf window" },
+    ],
+  },
+  {
+    title: "About",
     items: [
       { key: "faq", label: "Questions and Answers" },
       { key: "changelog", label: "What’s New" },
@@ -55,6 +64,9 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
 const pageLabels: Partial<Record<PageKey, string>> = {
   features: "Features",
   appleWatch: "Apple Watch",
+  journal: "Surf journal template",
+  boards: "Compare surfboards",
+  windows: "Find a surf window",
   faq: "FAQ",
   about: "About",
   changelog: "What’s New",

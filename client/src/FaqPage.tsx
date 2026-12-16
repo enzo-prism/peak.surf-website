@@ -93,7 +93,7 @@ function FaqPage() {
                   }}
                 >
                   <h3 className="t-eyebrow" style={{ margin: 0 }}>
-                    {item.question}
+                    <a className="answer-link" href={`#${item.id}`}>{item.question}<span aria-hidden="true">#</span></a>
                   </h3>
                   <p className="t-body text-ink-2" style={{ margin: "10px 0 0" }}>
                     {item.answer}

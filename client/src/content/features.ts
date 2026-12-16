@@ -1,6 +1,8 @@
 // The complete feature reference for /features and llms-full.txt.
 // Mirrors the current App Store description; keep it to shipped features only.
 
+import { hrefFor } from "../seo/routes";
+
 export type FeatureGroup = {
   id: string;
   title: string;
@@ -12,6 +14,7 @@ export type FeatureGroup = {
 export const featureGroups: FeatureGroup[] = [
   {
     id: "logging",
+    link: { href: hrefFor("journal"), label: "Download a surf journal template" },
     title: "Log a surf session in seconds",
     summary:
       "A spot name is enough to save a finished surf. Add a rating, time in the water, and gear if you want to remember them.",
@@ -45,12 +48,13 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: "conditions",
+    link: { href: hrefFor("windows"), label: "How to read your surf window" },
     title: "Conditions and Best Window Today",
     summary:
       "Record what the ocean was doing, then let your own rated sessions tell you when your spot tends to work.",
     items: [
       "One-tap auto-fill for wind, waves, swell, water temperature, and tide",
-      "Best Window Today scores the next 24 hours at your most-logged breaks against the sessions you rated there",
+      "Best Window Today compares forecast hours with rated sessions at the same break. It can look ahead to tomorrow when today is nearly over",
       "Peak shows a surf window only when your rated history supports it",
       "Save a plan and carry its spot and setup into a new log. Automatic forecast refresh is off by default",
       "Readings in your local units: ft, mph, and °F or m, km/h, and °C",
@@ -58,12 +62,13 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: "quiver",
+    link: { href: hrefFor("boards"), label: "Compare two boards in a sample log" },
     title: "Quiver and board comparisons",
     summary: "Keep every board and wetsuit in one place and learn which one earns its keep.",
     items: [
       "Track boards, wetsuits, fins, leashes, and other gear",
       "See the session history for each piece of gear",
-      "Compare rated, single-board surfs at the same spot, optionally filtered by wave size or swell period",
+      "Compare at least three rated, single-board sessions per board at the same spot, optionally filtered by wave size or swell period",
       "See comparison progress, excluded surfs, and supporting records. Small or uncertain samples yield no suggested winner",
     ],
   },
@@ -78,7 +83,7 @@ export const featureGroups: FeatureGroup[] = [
       "Estimate wave count, top speed, longest ride, and paddle distance from a workout's GPS route, on your iPhone",
       "Every estimate is labelled and editable, and your correction always wins",
     ],
-    link: { href: "/apple-watch-surf-tracking", label: "How Apple Watch surf tracking works" },
+    link: { href: hrefFor("appleWatch"), label: "How Apple Watch surf tracking works" },
   },
   {
     id: "system",
@@ -94,14 +99,14 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: "privacy",
     title: "Private by default",
-    summary: "Your surf history is yours. Peak is designed so there is nothing to sign up for and nothing to leak.",
+    summary: "Your journal lives on your device. You choose when to export records or request conditions.",
     items: [
       "No accounts and no social features",
       "No analytics, no tracking, and no ads in the app",
-      "Your data stays on your device",
+      "Optional conditions requests send the pinned coordinates and time window to Open-Meteo",
       "Export records to JSON or CSV, or save a verified media backup to Files and preview it before restoring",
     ],
-    link: { href: "/privacy", label: "Read the privacy policy" },
+    link: { href: hrefFor("privacy"), label: "Read the privacy policy" },
   },
   {
     id: "design",

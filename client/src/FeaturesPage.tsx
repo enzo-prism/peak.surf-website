@@ -37,7 +37,7 @@ function FeaturesPage() {
         <header className="page-hero">
           <p className="section-label rise">Features</p>
           <h1 className="t-headline rise rise-1" id="features-title">
-            What worked last time?
+            What can you track in Peak?
           </h1>
           <p className="t-intro rise rise-2">
             Start with a spot name. Add the board you rode, the conditions and a rating. As you log more surfs, compare

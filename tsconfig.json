@@ -1,16 +1,5 @@
 {
-  "include": [
-    "client/src/App.tsx",
-    "client/src/main.tsx",
-    "client/src/AboutPage.tsx",
-    "client/src/about.tsx",
-    "client/src/ChangelogPage.tsx",
-    "client/src/changelog.tsx",
-    "client/src/PrivacyPage.tsx",
-    "client/src/privacy.tsx",
-    "client/src/SupportPage.tsx",
-    "client/src/support.tsx"
-  ],
+  "include": ["client/src/*.tsx", "client/src/seo/*.ts"],
   "exclude": ["node_modules", "build", "dist", "**/*.test.ts"],
   "compilerOptions": {
     "incremental": true,

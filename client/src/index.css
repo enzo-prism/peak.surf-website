@@ -762,7 +762,7 @@ html.menu-open {
 
 .footer-directory {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 24px;
   padding-block: 24px 20px;
 }
@@ -2300,3 +2300,19 @@ details[open] > .faq-summary .faq-toggle::after {
   margin-top: 6px;
   color: var(--ink-2);
 }
+
+/* Stable links to individual answers and practical guides. */
+.answer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.answer-link span { color: var(--coast); font-size: 17px; }
+.spec article:target h3 { color: var(--coast); }
+.guide-links { display: grid; justify-items: start; margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.guide-links .link-chevron { margin: 0; }
+.route-help { margin: 56px auto 0; max-width: 780px; scroll-margin-top: 28px; }
+.route-help p { color: var(--ink-2); line-height: 1.6; margin: 12px 0; }
+@media (hover:hover) { .answer-link:hover { color: var(--coast); } }

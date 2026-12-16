@@ -69,6 +69,8 @@ function SupportPage() {
           style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 32px", marginTop: 16 }}
           data-reveal
         >
+          <ChevronLink href={hrefFor("appleWatch") + "#missing-route"}>Missing wave count</ChevronLink>
+          <ChevronLink href={hrefFor("faq") + "#export"}>Backups and exports</ChevronLink>
           <ChevronLink href={hrefFor("faq")} large>
             Read the FAQ
           </ChevronLink>

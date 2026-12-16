@@ -1,3 +1,4 @@
+import { APP_DEVELOPER } from "@/site";
 import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
 import { DownloadBlock, PageHero, PageShell } from "@/components/Kit";
@@ -50,10 +51,10 @@ function AboutPage() {
     >
       <PageHero eyebrow="About Peak" title="A senior project turned surf journal." />
 
-      <section className="wrap" style={{ paddingBottom: 96 }} aria-label="Peak’s story">
+      <section id="developer" className="wrap" style={{ paddingBottom: 96 }} aria-label="Peak’s story">
         <div className="prose t-intro" data-reveal>
           <p style={{ marginTop: 0 }}>
-            <strong>Peak started in 2022 as a senior project at Cal Poly San Luis Obispo.</strong> Enzo created it and
+            <strong>Peak started in 2022 as a senior project at Cal Poly San Luis Obispo.</strong> Enzo Sison created it and
             spent his last two years at Cal Poly refining the work.
           </p>
           <p>
@@ -61,7 +62,7 @@ function AboutPage() {
             designers to elevate the Peak app design and concept.
           </p>
           <p>
-            It became a web app in 2025, released the iOS app in 2026, and we are excited for the future of Peak.
+            Peak became a web app in 2025. The iPhone app launched in January 2026. You can find it on the App Store as peak.surf under {APP_DEVELOPER}.
           </p>
         </div>
 

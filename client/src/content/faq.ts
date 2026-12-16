@@ -5,7 +5,8 @@
 // Keep every answer true for the version currently on the App Store
 // (APP_VERSION in site.ts). Do not describe unreleased features.
 
-import { APP_VERSION, MIN_IOS, SUPPORT_EMAIL } from "../site";
+import { hrefFor } from "../seo/routes";
+import { APP_DEVELOPER, APP_VERSION, MIN_IOS, SUPPORT_EMAIL } from "../site";
 
 export type FaqItem = {
   id: string;
@@ -29,8 +30,8 @@ export const faqGroups: FaqGroup[] = [
         id: "what-is-peak",
         question: "What is Peak Surf?",
         answer:
-          "Peak (listed as peak.surf on the App Store) is a free, private surf journal for iPhone and iPad. Start with a spot name. Add time, gear, a rating, notes, or photos whenever you like. Your saved surfs feed your stats, board comparisons, and Best Window Today. No account is required.",
-        link: { href: "/features", label: "See every feature" },
+          "Peak Surf is a free, private surf journal for iPhone and iPad, listed as peak.surf on the App Store. Start with a spot name. Add time, gear, a rating, notes, or photos whenever you like. Your saved surfs feed your stats, board comparisons, and Best Window Today. No account is required.",
+        link: { href: hrefFor("features"), label: "See every feature" },
         featured: true,
       },
       {
@@ -39,6 +40,12 @@ export const faqGroups: FaqGroup[] = [
         answer:
           "Yes. Peak is free to download on the App Store, with no ads and no account to create.",
         featured: true,
+      },
+      {
+        id: "manual-log",
+        question: "How do I log a surf without a watch or GPS?",
+        answer: "In Peak, tap Log a finished surf, enter the spot name and save. You can add a duration, board, conditions and rating later. A GPS pin and Apple Health are optional.",
+        link: { href: hrefFor("journal"), label: "See a sample entry and get the free CSV template" },
       },
       {
         id: "requirements",
@@ -55,7 +62,7 @@ export const faqGroups: FaqGroup[] = [
         id: "latest-version",
         question: "What is the latest version of Peak?",
         answer: `Peak ${APP_VERSION} is the current App Store release. You can resume a draft, see which sessions qualify for a board comparison, ask about recorded time, and restore a verified backup with photos and videos.`,
-        link: { href: "/changelog", label: "Read the release notes" },
+        link: { href: hrefFor("changelog"), label: "Read the release notes" },
       },
     ],
   },
@@ -72,8 +79,8 @@ export const faqGroups: FaqGroup[] = [
         id: "where-data-lives",
         question: "Where is my surf data stored?",
         answer:
-          "On your device. There is no Peak server, and the app has no analytics, tracking, or ads. Your sessions, spots, gear, photos, and videos stay on your device unless you export a backup or share a session yourself.",
-        link: { href: "/privacy", label: "Read the privacy policy" },
+          "Peak stores your journal on your iPhone or iPad. There is no Peak server. You control backups and sharing. Optional features such as weather requests and Apple Health access use specific data described in the privacy policy.",
+        link: { href: hrefFor("privacy"), label: "Read the privacy policy" },
         featured: true,
       },
       {
@@ -98,7 +105,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Does Peak work with Apple Watch?",
         answer:
           "Yes, through Apple Health. Peak imports surfing workouts recorded on Apple Watch and, from the workout's GPS route, estimates your wave count, top speed, longest ride, and paddle distance on your iPhone. Record with a workout app on your Watch. Peak has no Watch companion, and its phone timer measures elapsed time.",
-        link: { href: "/apple-watch-surf-tracking", label: "How Apple Watch surf tracking works" },
+        link: { href: hrefFor("appleWatch"), label: "How Apple Watch surf tracking works" },
         featured: true,
       },
       {
@@ -106,6 +113,12 @@ export const faqGroups: FaqGroup[] = [
         question: "How does Peak count waves?",
         answer:
           "Peak estimates waves from the GPS route of a surfing workout imported from Apple Health. The math runs on your iPhone and nothing is sent anywhere. Every figure is labelled as an estimate and can be edited, your correction always wins, and a later import never overwrites it.",
+      },
+      {
+        id: "missing-ride-estimates",
+        question: "Why does my imported surfing workout have no wave count?",
+        answer: "A workout can include a start time and duration without a usable GPS route. Peak needs route data to estimate waves. Check whether the recording app saved a route to Apple Health and whether Peak has permission to read it. You can still log the surf without estimates.",
+        link: { href: hrefFor("appleWatch") + "#missing-route", label: "Troubleshoot a missing GPS route" },
       },
       {
         id: "health-write",
@@ -122,7 +135,8 @@ export const faqGroups: FaqGroup[] = [
         id: "forecast",
         question: "Does Peak include a surf forecast?",
         answer:
-          "Peak is a surf journal rather than a forecast app. With one tap it records the wind, waves, swell, water temperature, and tide for a session. Best Window Today then scores the next 24 hours at the breaks you log most against the sessions you rated there, and says so when your logbook does not yet carry enough signal.",
+          "Peak can fetch a forecast for a pinned break. Best Window Today compares forecast hours with your rated surfs at that spot. It may look ahead to tomorrow or show conditions without a suggested time when there is too little evidence.",
+        link: { href: hrefFor("windows"), label: "How Peak finds a surf window" },
         featured: true,
       },
       {
@@ -131,6 +145,12 @@ export const faqGroups: FaqGroup[] = [
         answer:
           "Yes. The Quiver keeps your boards, wetsuits, fins, leashes, and other gear, and Compare Boards uses rated, single-board surfs at the same spot. Filter by wave size or swell period and open the sessions behind each result. Peak withholds a recommendation when there is too little evidence.",
         featured: true,
+      },
+      {
+        id: "board-minimum",
+        question: "How many sessions do I need to compare two boards in Peak?",
+        answer: "You need at least three rated, single-board surfs per board at the same spot. That means at least six sessions for two boards. Each session must also match your selected wave size and swell period filters. A close result may show no clear preference.",
+        link: { href: hrefFor("boards"), label: "Try a comparison with sample sessions" },
       },
       {
         id: "widgets-siri",
@@ -147,14 +167,14 @@ export const faqGroups: FaqGroup[] = [
         id: "who-makes-peak",
         question: "Who makes Peak?",
         answer:
-          "Peak started in 2022 as a senior project at Cal Poly San Luis Obispo, became a web app in 2025, and launched on the App Store in January 2026. It is built by a surfer and made with Prism.",
-        link: { href: "/about", label: "Read the story" },
+          `Enzo Sison started Peak as a senior project at Cal Poly San Luis Obispo in 2022. The app is made with Prism and listed on the App Store under ${APP_DEVELOPER}. It launched on iPhone in January 2026.`,
+        link: { href: hrefFor("about"), label: "Read the story" },
       },
       {
         id: "support",
         question: "How do I get help with Peak?",
         answer: `Email ${SUPPORT_EMAIL}. Include your app version, iOS or iPadOS version, device model, and the steps that led to the issue so a real person can help quickly.`,
-        link: { href: "/support", label: "Visit support" },
+        link: { href: hrefFor("support"), label: "Visit support" },
       },
     ],
   },

@@ -47,6 +47,10 @@ try {
   const { allFaqItems, faqGroups } = await vite.ssrLoadModule("/src/content/faq.ts");
   const { featureGroups } = await vite.ssrLoadModule("/src/content/features.ts");
   const { releases } = await vite.ssrLoadModule("/src/content/releases.ts");
+  const { guides } = await vite.ssrLoadModule("/src/content/guides.ts");
+  const { logFields, templatePath } = await vite.ssrLoadModule("/src/content/logTemplate.ts");
+  const csvColumns = logFields.map(([label]) => `"${label.replaceAll('"', '""')}"`);
+  await fs.writeFile(path.join(distDir, templatePath), csvColumns.join(",") + "\r\n", "utf8");
   const appleWatch = await vite.ssrLoadModule("/src/content/appleWatch.ts");
 
   for (const page of registry.pages) {
@@ -68,11 +72,7 @@ try {
       continue;
     }
 
-    await fs.writeFile(
-      htmlPath,
-      html.replace(ROOT_DIV, `<div id="root">${markup}</div>`),
-      "utf8",
-    );
+    await fs.writeFile(htmlPath, html.replace(ROOT_DIV, `<div id="root">${markup}</div>`), "utf8");
     console.log(`prerender: ${page.file} <- ${page.module} (${markup.length} bytes)`);
   }
 
@@ -104,26 +104,28 @@ try {
   const facts = [
     `- Name: ${site.SITE_NAME} (also called ${site.APP_NAME}; listed as "${site.APP_STORE_NAME}" on the App Store)`,
     `- What it is: a free, private surf journal and surf session log for iPhone and iPad`,
+    `- App Store developer: ${site.APP_DEVELOPER}`,
     `- Price: Free on the App Store, no ads`,
     `- Requirements: iPhone or iPad with iOS or iPadOS ${site.MIN_IOS} or later. Apple Watch workout import is optional via Apple Health on iPhone`,
     `- Current version: ${site.APP_VERSION}, released ${site.formatLongDate(site.APP_VERSION_RELEASED)}`,
     `- First released: ${site.formatLongDate(site.APP_FIRST_RELEASED)}`,
-    `- Privacy: no account, no Peak server, no analytics, tracking, or ads in the app; data stays on the device`,
+    "- Journal storage: on device. No account, advertising or tracking in the app.",
+    "- Conditions requests send pinned coordinates and time to Open-Meteo. Automatic refresh starts off.",
+    "- Apple Watch: use a separate workout app. Ride estimates require a GPS route. The Peak phone timer measures elapsed time.",
     `- Not available on Android`,
     `- App Store: ${site.APP_STORE_URL}`,
     `- Support: ${site.SUPPORT_EMAIL}`,
   ];
 
   const pageLinks = (filter) =>
-    registry.indexablePages
-      .filter(filter)
-      .map((page) => `- [${page.label}](${url(page.path)}): ${page.llmsSummary}`);
+    registry.indexablePages.filter(filter).map((page) => `- [${page.label}](${url(page.path)}): ${page.llmsSummary}`);
 
+  const guideKeys = new Set(guides.map((guide) => guide.key));
   const primaryKeys = new Set(["home", "features", "appleWatch", "faq"]);
   const llms = [
     `# ${site.SITE_NAME}`,
     "",
-    `> ${site.SITE_NAME} is a free, private surf journal for iPhone and iPad. Start with a spot name, compare boards at the same break, revisit Surf Memories, or back up saved sessions and media to Files. Apple Health can import surfing workouts and estimate rides from available GPS routes on iPhone. No account is required and the logbook stays on the device.`,
+    `> ${site.SITE_NAME} is a free, private surf journal for iPhone and iPad. Start with a spot name, compare boards at the same break, revisit Surf Memories, or back up saved sessions and media to Files. Peak can import surfing workouts from Apple Health and estimate rides from GPS routes on iPhone. No account is required and the logbook stays on the device.`,
     "",
     "## Key facts",
     "",
@@ -133,9 +135,13 @@ try {
     "",
     ...pageLinks((page) => primaryKeys.has(page.key)),
     "",
+    "## Surf guides",
+    "",
+    ...pageLinks((page) => guideKeys.has(page.key)),
+    "",
     "## Optional",
     "",
-    ...pageLinks((page) => !primaryKeys.has(page.key)),
+    ...pageLinks((page) => !primaryKeys.has(page.key) && !guideKeys.has(page.key)),
     `- [Full product reference](${site.SITE_URL}/llms-full.txt): every feature and FAQ answer in one Markdown file`,
     "",
   ].join("\n");
@@ -157,11 +163,35 @@ try {
     ...featureGroups.flatMap((group) => [
       `### ${group.title}`,
       "",
+      `[Feature details](${url(registry.pageByKey("features").path)}#${group.id})`,
+      "",
       group.summary,
       "",
       ...group.items.map((item) => `- ${item}`),
       "",
     ]),
+    "## Surf guides",
+    "",
+    ...guides.flatMap((guide) => {
+      const source = url(registry.pageByKey(guide.key).path);
+      return [
+        `### [${guide.heading}](${source})`,
+        "",
+        guide.answer,
+        "",
+        ...guide.sections.flatMap((section) => [
+          `#### [${section.question}](${source}#${section.id})`,
+          "",
+          ...section.paragraphs,
+          "",
+        ]),
+      ];
+    }),
+    `[Free surf journal CSV](${url(templatePath)})`,
+    "",
+    "Fictional example session",
+    ...logFields.map(([label, value]) => `- ${label}: ${value}`),
+    "",
     "## Apple Watch surf tracking",
     "",
     `More: ${url(registry.pageByKey("appleWatch").path)}`,
@@ -181,9 +211,16 @@ try {
     ...faqGroups.flatMap((group) => [
       `### ${group.title}`,
       "",
-      ...group.items.flatMap((item) => [`**${item.question}**`, "", item.answer, ""]),
+      ...group.items.flatMap((item) => [
+        `[${item.question}](${url(registry.pageByKey("faq").path)}#${item.id})`,
+        "",
+        item.answer,
+        "",
+      ]),
     ]),
     `## Latest release: Peak ${latest.version} (${site.formatLongDate(latest.released)})`,
+    "",
+    `[Release notes](${url(registry.pageByKey("changelog").path)})`,
     "",
     latest.summary,
     "",

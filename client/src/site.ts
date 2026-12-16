@@ -15,6 +15,7 @@ export const SITE_NAME = "Peak Surf";
 export const APP_NAME = "Peak";
 /** The app's name on the App Store listing. */
 export const APP_STORE_NAME = "peak.surf";
+export const APP_DEVELOPER = "Lorenzo Quaid Sison";
 export const APP_STORE_ID = "6757644027";
 export const APP_STORE_URL = "https://apps.apple.com/us/app/peak-surf/id6757644027";
 

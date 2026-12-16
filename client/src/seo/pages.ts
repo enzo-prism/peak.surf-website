@@ -12,11 +12,14 @@
 //
 // Imported by vite.config.ts, so keep imports relative.
 
+import { guides } from "../content/guides";
+import { screens } from "../content/screens";
 import { allFaqItems } from "../content/faq";
 import { hrefFor, routes, type PageKey } from "./routes";
 
 export type { PageKey };
 import {
+  APP_DEVELOPER,
   APP_FIRST_RELEASED,
   APP_NAME,
   APP_STORE_ID,
@@ -24,16 +27,12 @@ import {
   APP_STORE_URL,
   APP_VERSION,
   APP_VERSION_RELEASED,
-  MAKER_NAME,
-  MAKER_URL,
   MIN_IOS,
   OG_IMAGE,
   SITE_NAME,
   SITE_URL,
-  SUPPORT_EMAIL,
   absoluteUrl,
 } from "../site";
-
 
 export type SitePage = {
   key: PageKey;
@@ -59,6 +58,7 @@ export type SitePage = {
   /** Page uses Cloudinary images; adds a preconnect hint. */
   usesCloudinary?: boolean;
   webPageType?: string;
+  article?: { headline: string; published: string };
 };
 
 export const pages: SitePage[] = [
@@ -67,7 +67,7 @@ export const pages: SitePage[] = [
     path: routes.home,
     file: "index.html",
     module: "/src/App.tsx",
-    title: "Peak Surf — Private Surf Journal for iPhone and iPad",
+    title: "Peak Surf — Free Private Surf Journal for iPhone & iPad",
     description:
       "Keep a private surf journal on iPhone and iPad. Log a spot, compare boards at the same break, and revisit your photos. Free to download, with no account.",
     socialDescription:
@@ -75,7 +75,7 @@ export const pages: SitePage[] = [
     label: "Home",
     llmsSummary:
       "Overview of Peak: session logging, Best Window Today, Apple Health wave estimates, privacy, and a short FAQ.",
-    updated: "2026-12-12",
+    updated: "2026-12-15",
     indexable: true,
     changefreq: "weekly",
     priority: 1,
@@ -93,7 +93,7 @@ export const pages: SitePage[] = [
       "Session logging, conditions, Best Window Today, board comparisons, stats, Apple Watch wave estimates, and private export.",
     label: "Features",
     llmsSummary: `Complete list of features in Peak ${APP_VERSION}, grouped by logging, stats, conditions, gear, Apple Health, widgets, privacy, and design.`,
-    updated: "2026-12-12",
+    updated: "2026-12-15",
     indexable: true,
     changefreq: "monthly",
     priority: 0.9,
@@ -101,22 +101,38 @@ export const pages: SitePage[] = [
   },
   {
     key: "appleWatch",
+    article: { headline: "How to track surfing with Apple Watch", published: "2026-11-24" },
     path: routes.appleWatch,
     file: "apple-watch-surf-tracking.html",
     module: "/src/AppleWatchPage.tsx",
-    title: "Apple Watch Surf Tracking — Waves, Speed & Rides | Peak",
+    title: "How to Track Surfing with Apple Watch & Apple Health | Peak",
     description:
-      "Turn Apple Watch surf workouts into a private surf log. Peak estimates wave count, top speed, longest ride, and paddle distance on your iPhone.",
+      "Import a surfing workout from Apple Health into Peak on iPhone. Learn what GPS data you need for wave counts and how to troubleshoot missing rides.",
     socialDescription:
       "Peak turns Apple Watch surf workouts into a private surf log, with wave count, top speed, and longest ride estimated on your iPhone.",
     label: "Apple Watch surf tracking",
     llmsSummary:
       "How Peak imports Apple Watch surfing workouts from Apple Health and estimates wave count, top speed, longest ride, and paddle distance on-device.",
-    updated: "2026-12-12",
+    updated: "2026-12-15",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
   },
+  ...guides.map(
+    (guide): SitePage => ({
+      key: guide.key,
+      path: hrefFor(guide.key),
+      file: hrefFor(guide.key).slice(1) + ".html",
+      module: guide.module,
+      article: { headline: guide.heading, published: guide.published },
+      title: guide.title,
+      description: guide.description,
+      label: guide.label,
+      llmsSummary: guide.answer,
+      updated: guide.updated,
+      indexable: true,
+    }),
+  ),
   {
     key: "faq",
     path: routes.faq,
@@ -128,7 +144,7 @@ export const pages: SitePage[] = [
     label: "FAQ",
     llmsSummary:
       "Direct answers to common questions: price, requirements, accounts, data storage, export, Apple Watch, wave counting, forecasts, and support.",
-    updated: "2026-12-12",
+    updated: "2026-12-15",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -145,7 +161,7 @@ export const pages: SitePage[] = [
     socialDescription: "The story behind Peak, the private iPhone surf journal built by a surfer.",
     label: "About",
     llmsSummary: "The story of Peak, from a 2022 Cal Poly senior project to a 2026 iPhone app.",
-    updated: "2026-11-24",
+    updated: "2026-12-15",
     indexable: true,
     changefreq: "yearly",
     priority: 0.6,
@@ -195,7 +211,7 @@ export const pages: SitePage[] = [
     socialDescription: "Get help with Peak Surf or share feedback with the team.",
     label: "Support",
     llmsSummary: "How to contact Peak support by email and what details to include.",
-    updated: "2026-11-30",
+    updated: "2026-12-15",
     indexable: true,
     changefreq: "yearly",
     priority: 0.5,
@@ -232,43 +248,21 @@ export function pageByFile(file: string): SitePage | undefined {
 
 const ids = {
   website: `${SITE_URL}/#website`,
-  organization: `${SITE_URL}/#organization`,
+  developer: `${SITE_URL}/about#developer`,
   app: `${SITE_URL}/#app`,
 };
 
-const screenshots = [
-  "log",
-  "history",
-  "stats",
-  "quiver",
-].map((name) => `${SITE_URL}/app-screens/3.7/${name}.png`);
+const screenshots = [screens.log, screens.history, screens.stats, screens.quiver].map((screen) =>
+  absoluteUrl(screen.base + ".png"),
+);
 
-function organizationNode() {
+function developerNode() {
   return {
-    "@type": "Organization",
-    "@id": ids.organization,
-    name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    logo: {
-      "@type": "ImageObject",
-      url: `${SITE_URL}/favicon-256x256.png`,
-      width: 256,
-      height: 256,
-    },
-    email: SUPPORT_EMAIL,
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      email: SUPPORT_EMAIL,
-      url: absoluteUrl(hrefFor("support")),
-      availableLanguage: "en",
-    },
-    sameAs: [APP_STORE_URL],
-    parentOrganization: {
-      "@type": "Organization",
-      name: MAKER_NAME,
-      url: MAKER_URL,
-    },
+    "@type": "Person",
+    "@id": ids.developer,
+    name: APP_DEVELOPER,
+    alternateName: "Enzo Sison",
+    url: absoluteUrl(hrefFor("about")),
   };
 }
 
@@ -280,7 +274,7 @@ function websiteNode() {
     alternateName: [APP_NAME, APP_STORE_NAME],
     url: `${SITE_URL}/`,
     inLanguage: "en-US",
-    publisher: { "@id": ids.organization },
+    publisher: { "@id": ids.developer },
   };
 }
 
@@ -289,9 +283,10 @@ export function appNode() {
     "@type": "MobileApplication",
     "@id": ids.app,
     name: SITE_NAME,
+    identifier: APP_STORE_ID,
     alternateName: [APP_NAME, APP_STORE_NAME],
     description:
-      "A free, private surf journal for iPhone and iPad. Log surf sessions, track your boards and gear, record surf conditions, import Apple Watch surfing workouts, and see when your spot works, with no account and your data kept on your device.",
+      "A free, private surf journal for iPhone and iPad. Log surf sessions, track your boards and gear, record surf conditions, import Apple Watch surfing workouts, and see when your spot works, with no account and your journal kept on your device.",
     applicationCategory: "SportsApplication",
     applicationSubCategory: "Surfing",
     operatingSystem: `iOS ${MIN_IOS} or later, iPadOS ${MIN_IOS} or later`,
@@ -311,12 +306,12 @@ export function appNode() {
       "Log a surf session in seconds with spot, time in the water, gear, buddies, rating, notes, photos, and videos",
       "Elapsed-time timer with a Live Activity on the Lock Screen and in the Dynamic Island",
       "One-tap conditions auto-fill for wind, waves, swell, water temperature, and tide",
-      "Best Window Today scores the next 24 hours against your own rated sessions",
+      "Best Window Today compares forecast hours with rated sessions at the same spot",
       "Stats, streaks, monthly goals, wave records, On This Day, and Year in Review",
       "Quiver tracking for boards, wetsuits, fins, and leashes, with board comparisons",
       "Apple Watch and Apple Health import with on-device wave count, top speed, longest ride, and paddle distance estimates",
       "Home Screen and Lock Screen widgets, Control Center, Siri, and Shortcuts",
-      "No account, no ads, no analytics. Data stays on device",
+      "On-device journal with no account, no ads and no in-app analytics",
       "Recovered drafts, on-device voice entry on supported devices, saved surf plans, and Surf Memories",
       "JSON or CSV exports and verified Files backups with photos and videos",
     ],
@@ -328,8 +323,8 @@ export function appNode() {
       url: APP_STORE_URL,
     },
     sameAs: [APP_STORE_URL],
-    publisher: { "@id": ids.organization },
-    author: { "@id": ids.organization },
+    publisher: { "@id": ids.developer },
+    author: { "@id": ids.developer },
   };
 }
 
@@ -359,19 +354,21 @@ function webPageNode(page: SitePage) {
     inLanguage: "en-US",
     isPartOf: { "@id": ids.website },
     dateModified: page.updated,
-    breadcrumb: { "@id": `${url}#breadcrumb` },
+    ...(page.key === "home" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
   };
 
-  if (["home", "features", "appleWatch", "faq", "changelog"].includes(page.key)) {
-    node.about = { "@id": ids.app };
-  }
-  if (page.key === "home") {
-    node.mainEntity = { "@id": ids.app };
+  if (page.indexable) node.about = { "@id": ids.app };
+  if (page.key === "home" || page.key === "features") node.mainEntity = { "@id": ids.app };
+  if (page.key === "about") node.mainEntity = { "@id": ids.developer };
+  if (page.article) {
+    node.mainEntity = { "@id": `${url}#article` };
   }
   if (page.key === "faq") {
     node.mainEntity = allFaqItems.map((item) => ({
       "@type": "Question",
+      "@id": `${url}#${item.id}`,
+      url: `${url}#${item.id}`,
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     }));
@@ -379,45 +376,53 @@ function webPageNode(page: SitePage) {
   return node;
 }
 
-function articleNode(page: SitePage) {
+function articleNode(page: SitePage, headline: string, published: string) {
   const url = absoluteUrl(page.path);
   return {
     "@type": "TechArticle",
     "@id": `${url}#article`,
-    headline: "How to track surfing with Apple Watch in Peak",
+    headline,
     description: page.description,
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    image: OG_IMAGE,
-    datePublished: "2026-11-24",
+    ...(page.key === "appleWatch" ? { image: absoluteUrl(screens.session.base + ".png") } : {}),
+    datePublished: published,
     dateModified: page.updated,
-    author: { "@id": ids.organization },
-    publisher: { "@id": ids.organization },
+    publisher: { "@id": ids.developer },
     about: { "@id": ids.app },
-    proficiencyLevel: "Beginner",
+    inLanguage: "en-US",
   };
 }
 
 export function structuredDataFor(page: SitePage) {
-  const graph: Record<string, unknown>[] = [
-    webPageNode(page),
-    breadcrumbNode(page),
-    websiteNode(),
-    organizationNode(),
-  ];
-  if (["home", "features", "appleWatch", "faq"].includes(page.key)) graph.push(appNode());
-  if (page.key === "appleWatch") graph.push(articleNode(page));
+  const graph: Record<string, unknown>[] = [webPageNode(page), websiteNode(), developerNode()];
+  if (page.key !== "home") graph.push(breadcrumbNode(page));
+  if (page.indexable) {
+    // Only repeat the full feature list on product pages. Other pages identify
+    // the same app by its stable ID and official store listing.
+    const app = appNode();
+    if (["home", "features", "appleWatch", "faq"].includes(page.key)) graph.push(app);
+    else
+      graph.push({
+        "@type": "MobileApplication",
+        "@id": ids.app,
+        name: SITE_NAME,
+        url: absoluteUrl("/"),
+        sameAs: [APP_STORE_URL],
+        softwareVersion: APP_VERSION,
+        operatingSystem: app.operatingSystem,
+        applicationCategory: "SportsApplication",
+        offers: app.offers,
+      });
+  }
+  if (page.article) graph.push(articleNode(page, page.article.headline, page.article.published));
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
 // --- <head> ---------------------------------------------------------------
 
 function escapeAttribute(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function escapeText(value: string) {
@@ -455,7 +460,13 @@ export function renderHead(page: SitePage) {
     meta("property", "og:site_name", SITE_NAME),
     meta("property", "og:title", page.title),
     meta("property", "og:description", social),
-    meta("property", "og:type", "website"),
+    meta("property", "og:type", page.article ? "article" : "website"),
+    ...(page.article
+      ? [
+          meta("property", "article:published_time", page.article.published),
+          meta("property", "article:modified_time", page.updated),
+        ]
+      : []),
     meta("property", "og:locale", "en_US"),
     meta("property", "og:url", url),
     meta("property", "og:image", OG_IMAGE),
@@ -473,7 +484,7 @@ export function renderHead(page: SitePage) {
     `<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />`,
     `<link rel="shortcut icon" href="/favicon.ico" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`,
-    `<link rel="alternate" type="text/plain" title="Peak Surf for AI assistants" href="/llms.txt" />`,
+    `<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256x256.png" />`,
     meta("name", "theme-color", "#ffffff"),
     meta("name", "color-scheme", "light"),
   );
@@ -482,7 +493,7 @@ export function renderHead(page: SitePage) {
     tags.push(`<link rel="preconnect" href="https://res.cloudinary.com" />`);
   }
 
-  const json = JSON.stringify(structuredDataFor(page), null, 2).replace(/</g, "\\u003c");
+  const json = JSON.stringify(structuredDataFor(page)).replace(/</g, "\\u003c");
   tags.push(`<script type="application/ld+json">\n${json}\n</script>`);
 
   return tags.join("\n    ");

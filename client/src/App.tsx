@@ -22,7 +22,7 @@ const highlights: Highlight[] = [
   {
     eyebrow: "Log",
     title: "Save a surf with just a spot name.",
-    href: `${hrefFor("features")}#logging`,
+    href: hrefFor("journal"),
     screen: "log",
   },
   {
@@ -32,7 +32,7 @@ const highlights: Highlight[] = [
         Know when your break tends to work.<sup>2</sup>
       </>
     ),
-    href: `${hrefFor("features")}#conditions`,
+    href: hrefFor("windows"),
     theme: "ocean",
     visual: <WindowChart />,
   },
@@ -45,7 +45,7 @@ const highlights: Highlight[] = [
   {
     eyebrow: "Quiver",
     title: "See which board works where.",
-    href: `${hrefFor("features")}#quiver`,
+    href: hrefFor("boards"),
     screen: "quiver",
   },
   {
@@ -125,7 +125,7 @@ function App() {
             Worth keeping.
           </h1>
           <p className="hero-sub rise rise-2">
-            Log your sessions, compare boards, and learn when your favorite break works best.
+            Peak is a free surf journal for iPhone and iPad. Log sessions, compare boards and learn when your break works best.
           </p>
           <div className="hero-actions rise rise-3">
             <AppStoreLink location="home_hero" data-download-cta className="app-badge-link">
@@ -144,7 +144,7 @@ function App() {
               </svg>
             </a>
           </div>
-          <p className="hero-meta rise rise-3">Free · iPhone and iPad only · No account needed</p>
+          <p className="hero-meta rise rise-3">No account · No ads · Stored on your device</p>
         </div>
         <ScreenPreview />
       </section>
@@ -272,6 +272,11 @@ function App() {
             Before you paddle out.
           </h2>
           <ChevronLink href={hrefFor("faq")}>Read all questions</ChevronLink>
+          <nav className="guide-links" aria-label="Surf guides">
+            <ChevronLink href={hrefFor("journal")}>Free surf journal template</ChevronLink>
+            <ChevronLink href={hrefFor("boards")}>How to compare surfboards</ChevronLink>
+            <ChevronLink href={hrefFor("windows")}>How to find your best time to surf</ChevronLink>
+          </nav>
         </div>
         <div className="faq-list" data-reveal>
           {featuredFaqItems.map((item, index) => (

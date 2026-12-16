@@ -22,7 +22,7 @@ function AppleWatchPage() {
             <header className="page-hero">
               <p className="section-label rise">Apple Watch and Apple Health</p>
               <h1 id="watch-title" className="t-headline rise rise-1">
-                From your wrist to your journal.
+                How to track surfing with Apple Watch
               </h1>
               <p className="t-intro rise rise-2">
                 Record a surfing workout with GPS on Apple Watch. Import it from Apple Health to see your estimated wave
@@ -71,6 +71,12 @@ function AppleWatchPage() {
                 </li>
               ))}
             </ol>
+            <section id="missing-route" className="route-help">
+              <h2 className="t-card">Why did the workout import without a wave count?</h2>
+              <p>A duration tells Peak how long you were in the water. To estimate rides, Peak also needs a usable GPS route. Check whether your recording app saved one with the surfing workout and allowed Apple Health to share it with Peak.</p>
+              <p>If you only used Peak’s phone timer, you have elapsed time. You can finish the log with your own observations and leave the estimates blank.</p>
+              <ChevronLink href={hrefFor("journal")}>How to log a surf without a Watch</ChevronLink>
+            </section>
           </div>
         </section>
 
