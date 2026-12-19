@@ -1,7 +1,8 @@
+import { GuideSources } from "@/components/GuideSources";
 import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
 import { ChevronLink, Device, DownloadBlock, PageShell } from "@/components/Kit";
-import { appleWatchMetrics, appleWatchPrinciples, appleWatchSteps } from "@/content/appleWatch";
+import { appleWatchMetrics, appleWatchPrinciples, appleWatchSteps, watchAnswers } from "@/content/appleWatch";
 import { hrefFor } from "@/seo/routes";
 import { MIN_IOS } from "@/site";
 
@@ -71,12 +72,15 @@ function AppleWatchPage() {
                 </li>
               ))}
             </ol>
-            <section id="missing-route" className="route-help">
-              <h2 className="t-card">Why did the workout import without a wave count?</h2>
-              <p>A duration tells Peak how long you were in the water. To estimate rides, Peak also needs a usable GPS route. Check whether your recording app saved one with the surfing workout and allowed Apple Health to share it with Peak.</p>
-              <p>If you only used Peak’s phone timer, you have elapsed time. You can finish the log with your own observations and leave the estimates blank.</p>
-              <ChevronLink href={hrefFor("journal")}>How to log a surf without a Watch</ChevronLink>
-            </section>
+            {watchAnswers.map(({ id, question, paragraphs }) => (
+              <section key={id} id={id} className="route-help" aria-labelledby={id + "-title"}>
+                <h2 id={id + "-title"} className="t-card">{question}</h2>
+                {paragraphs.map((text) => <p key={text}>{text}</p>)}
+                {id === "missing-route" && (
+                  <ChevronLink href={hrefFor("features") + "#tracking"}>Compare ways to log a surf without a Watch</ChevronLink>
+                )}
+              </section>
+            ))}
           </div>
         </section>
 
@@ -101,6 +105,7 @@ function AppleWatchPage() {
                   <ChevronLink href={hrefFor("privacy")}>What Peak reads and writes</ChevronLink>
                   <ChevronLink href={`${hrefFor("faq")}#apple-watch`}>Apple Watch FAQ</ChevronLink>
                 </div>
+                <GuideSources page="appleWatch" />
               </div>
             </div>
           </div>

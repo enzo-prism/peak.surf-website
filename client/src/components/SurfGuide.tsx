@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
+import { GuideSources } from "./GuideSources";
 import { AppStoreQr } from "./AppStoreBadge";
 import { ChevronLink, DownloadBlock, PageShell } from "./Kit";
 import { guides, type Guide } from "@/content/guides";
@@ -50,6 +51,7 @@ export function SurfGuide({ guide, cta, stickyBar, badge, children }: Props) {
               </section>
             ))}
             <ChevronLink href={`${hrefFor("features")}#${guide.feature}`}>{guide.featureLabel}</ChevronLink>
+            <GuideSources page={guide.key} />
             <aside className="guide-related" aria-label="More surf guides">
               <h2 className="t-card">More surf guides</h2>
               {guides

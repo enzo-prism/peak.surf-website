@@ -1,6 +1,7 @@
 import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
 import { ChevronLink, Device, DownloadBlock, PageShell } from "@/components/Kit";
+import { tracking } from "@/content/tracking";
 import { featureGroups } from "@/content/features";
 import { hrefFor } from "@/seo/routes";
 import { APP_VERSION, MIN_IOS } from "@/site";
@@ -37,13 +38,13 @@ function FeaturesPage() {
         <header className="page-hero">
           <p className="section-label rise">Features</p>
           <h1 className="t-headline rise rise-1" id="features-title">
-            What can you track in Peak?
+            What can you track in Peak Surf?
           </h1>
           <p className="t-intro rise rise-2">
             Start with a spot name. Add the board you rode, the conditions and a rating. As you log more surfs, compare
             boards at the same break and see when you tend to catch it at its best.
           </p>
-          <ChevronLink href="#logging">How to log a surf</ChevronLink>
+          <ChevronLink href="#tracking">Compare three ways to log a surf</ChevronLink>
         </header>
         <div className="feature-visual rise">
           <Device screen="log" sizes="(max-width: 734px) 65vw, 278px" priority />
@@ -60,6 +61,26 @@ function FeaturesPage() {
           ))}
         </dl>
       </div>
+
+      <section className="wrap tracking" id="tracking" aria-labelledby="tracking-title">
+        <h2 id="tracking-title" className="t-title">{tracking.question}</h2>
+        <p className="t-body">{tracking.answer}</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">What you get</th><th scope="col">What you need</th></tr>
+          </thead>
+          <tbody>
+            {tracking.options.map(({ method, records, needs }) => (
+              <tr key={method}>
+                <th scope="row">{method}</th>
+                <td>{records}</td>
+                <td>{needs}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ChevronLink href={hrefFor("appleWatch") + "#wave-detection"}>How Peak estimates waves from GPS</ChevronLink>
+      </section>
 
       <nav className="chipnav" aria-label="Feature sections">
         <ul>

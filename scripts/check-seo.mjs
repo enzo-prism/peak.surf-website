@@ -72,7 +72,15 @@ try {
 
   const { guides } = await vite.ssrLoadModule("/src/content/guides.ts");
   const { logFields, templatePath } = await vite.ssrLoadModule("/src/content/logTemplate.ts");
+  const { watchAnswers } = await vite.ssrLoadModule("/src/content/appleWatch.ts");
+  const { tracking } = await vite.ssrLoadModule("/src/content/tracking.ts");
+  const { sourcesFor, reviewedVersion } = await vite.ssrLoadModule("/src/content/sources.ts");
+  if (reviewedVersion !== site.APP_VERSION) {
+    fail("sources.ts", "check guide claims and pin sources to the public iOS release");
+  }
   const idsByPath = new Map();
+  const fullText = await fs.readFile(path.join(distDir, "llms-full.txt"), "utf8");
+  const contextualLinks = new Set();
   const fragments = [];
   const distFiles = new Set();
   async function walk(directory) {
@@ -133,6 +141,14 @@ try {
       if (!metaContent(html, "name", key)) fail(where, `missing ${key}`);
     }
 
+    const image = metaContent(html, "property", "og:image");
+    if (!image?.startsWith(site.SITE_URL + "/") || !distFiles.has(new URL(image).pathname) ||
+        image !== metaContent(html, "name", "twitter:image") ||
+        image !== metaContent(html, "property", "og:image:secure_url") ||
+        !metaContent(html, "property", "og:image:alt")) {
+      fail(where, "social preview missing or inconsistent");
+    }
+
     if (page.indexable) {
       if (!robots?.startsWith("index, follow")) fail(where, `robots is "${robots}"`);
       if (canonical !== expectedUrl) fail(where, `canonical is ${canonical}, expected ${expectedUrl}`);
@@ -153,10 +169,33 @@ try {
     const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     if (new Set(ids).size !== ids.length) fail(where, "duplicate element IDs");
     idsByPath.set(page.path, new Set(ids));
+    const main = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    let previousHeading = 0;
+    for (const [, level] of main.matchAll(/<h([1-6])\b/g)) {
+      if (Number(level) > previousHeading + 1) fail(where, `heading jumps from h${previousHeading} to h${level}`);
+      previousHeading = Number(level);
+    }
+    if (page.indexable) {
+      for (const [, href] of main.matchAll(/href="(\/[^"]*)"/g)) {
+        const target = new URL(href, site.SITE_URL).pathname;
+        if (target !== page.path) contextualLinks.add(target);
+      }
+    }
+    if (page.key === "features") {
+      const facts = [tracking.answer, ...tracking.options.flatMap((row) => Object.values(row))];
+      for (const fact of facts) {
+        if (!text.includes(fact) || !fullText.includes(fact)) fail(where, `missing tracking fact: ${fact}`);
+      }
+    }
     const guide = guides.find((item) => item.key === page.key);
-    if (guide) {
-      if (!text.includes(guide.answer)) fail(where, "missing guide answer in prerendered HTML");
-      for (const section of guide.sections) {
+    const sections = page.key === "appleWatch" ? watchAnswers : guide?.sections;
+    if (sections) {
+      if (guide && !text.includes(guide.answer)) fail(where, "missing guide answer in prerendered HTML");
+      for (const section of sections) {
+        const anchor = `[${section.question}](${expectedUrl}#${section.id})`;
+        if (!fullText.includes(anchor) || !section.paragraphs.every((p) => fullText.includes(p))) {
+          fail(where, `missing text reference for ${section.id}`);
+        }
         if (
           !ids.includes(section.id) ||
           !text.includes(section.question) ||
@@ -223,9 +262,19 @@ try {
 
       if (guide || page.key === "appleWatch" || page.article) {
         const article = graph.find((node) => node["@type"] === "TechArticle");
+        const citations = sourcesFor(page.key);
+        if (!citations.length || citations.some(({ url }) =>
+          !article?.citation?.includes(url) || !main.includes(`href="${url}"`) || !fullText.includes(`](${url})`)
+        )) fail(where, "release source missing in article, structured data or text reference");
+        if (!sections || article?.hasPart?.length !== sections.length ||
+          sections.some(({ id, question }, i) => {
+            const part = article?.hasPart?.[i];
+            return part?.name !== question || part.url !== expectedUrl + "#" + id || part["@id"] !== part.url;
+          })) fail(where, "article section URLs and headings disagree");
         if (
           !article ||
           article.headline !== h1s[0] ||
+          article.image !== image ||
           article.url !== expectedUrl ||
           article.datePublished > page.updated ||
           metaContent(html, "property", "og:type") !== "article" ||
@@ -284,6 +333,11 @@ try {
     if (!idsByPath.get(pathname)?.has(hash.slice(1))) fail(where, `broken link to ${pathname}${hash}`);
   }
 
+  for (const page of registry.indexablePages) {
+    if (page.key !== "home" && !contextualLinks.has(page.path)) {
+      fail(page.file, "no link from the main content of another indexable page");
+    }
+  }
   const csv = await fs.readFile(path.join(distDir, templatePath), "utf8").catch(() => "");
   if (csv.trim() !== logFields.map(([label]) => `"${label.replaceAll('"', '""')}"`).join(",")) {
     fail(templatePath, "template must contain just the column headings from the visible example");
@@ -308,22 +362,16 @@ try {
   }
   if (!llms.includes(`Current version: ${site.APP_VERSION}`)) fail("llms.txt", "stale version");
 
-  const llmsFull = await fs.readFile(path.join(distDir, "llms-full.txt"), "utf8").catch(() => "");
   for (const item of allFaqItems) {
     const source = site.absoluteUrl(registry.pageByKey("faq").path) + "#" + item.id;
-    if (!llmsFull.includes(`[${item.question}](${source})`)) fail("llms-full.txt", `missing source for ${item.id}`);
-    if (!llmsFull.includes(item.answer)) fail("llms-full.txt", `missing FAQ answer: ${item.question}`);
+    if (!fullText.includes(`[${item.question}](${source})`)) fail("llms-full.txt", `missing source for ${item.id}`);
+    if (!fullText.includes(item.answer)) fail("llms-full.txt", `missing FAQ answer: ${item.question}`);
   }
 
   for (const guide of guides) {
-    const canonical = site.absoluteUrl(registry.pageByKey(guide.key).path);
-    if (!llmsFull.includes(guide.answer)) fail("llms-full.txt", `missing answer for ${guide.key}`);
-    for (const section of guide.sections) {
-      if (!llmsFull.includes(`](${canonical}#${section.id})`))
-        fail("llms-full.txt", `missing source for ${section.id}`);
-    }
+    if (!fullText.includes(guide.answer)) fail("llms-full.txt", `missing answer for ${guide.key}`);
   }
-  for (const match of llmsFull.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+  for (const match of fullText.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
     const { origin, pathname, hash } = new URL(match[1]);
     if (origin !== site.SITE_URL) continue;
     if (hash ? !idsByPath.get(pathname)?.has(hash.slice(1)) : !(pagePaths.has(pathname) || distFiles.has(pathname))) {

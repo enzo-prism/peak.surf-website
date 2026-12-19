@@ -88,6 +88,19 @@ export const faqGroups: FaqGroup[] = [
         question: "Can I export my surf log?",
         answer:
           "Yes. You can export your sessions to JSON or CSV, or create a full backup that includes your photos and videos, whenever you want. Save a full backup to a Files destination you choose. Peak verifies it and lets you preview it before restoring. Save any unfinished draft first.",
+        link: { href: hrefFor("backup") + "#csv", label: "Choose an export format" },
+      },
+      {
+        id: "transfer",
+        question: "How do I transfer Peak to a new iPhone?",
+        answer: "On the old phone, save your draft, then choose Back Up Everything in Peak Settings. Keep the verified .peakbackup file somewhere the new phone can access. On the new phone, back up any existing log first, then choose Restore from Backup and review the preview before confirming.",
+        link: { href: hrefFor("backup"), label: "Check what Merge and Replace All Data do" },
+      },
+      {
+        id: "sync",
+        question: "Does Peak automatically sync my iPhone and iPad?",
+        answer: "No. Each device has its own local journal. You can move a snapshot of your library with a full backup in Files. Saving that file in a cloud folder does not keep the two journals in sync.",
+        link: { href: hrefFor("backup") + "#save", label: "Verify a backup in Files" },
       },
       {
         id: "conditions-privacy",
@@ -112,7 +125,8 @@ export const faqGroups: FaqGroup[] = [
         id: "wave-count",
         question: "How does Peak count waves?",
         answer:
-          "Peak estimates waves from the GPS route of a surfing workout imported from Apple Health. The math runs on your iPhone and nothing is sent anywhere. Every figure is labelled as an estimate and can be edited, your correction always wins, and a later import never overwrites it.",
+          "Peak estimates waves from the GPS route of a surfing workout imported from Apple Health. Peak checks for sustained speed and a consistent direction on your iPhone. You can edit the estimate, and a later import preserves your correction.",
+        link: { href: hrefFor("appleWatch") + "#wave-detection", label: "How gaps in GPS affect a wave count" },
       },
       {
         id: "missing-ride-estimates",
@@ -125,6 +139,35 @@ export const faqGroups: FaqGroup[] = [
         question: "Can Peak save my surf sessions to Apple Health?",
         answer:
           "Yes, if you turn it on. Peak can save the sessions you log as surfing workouts in Apple Health. Apple Health is entirely optional, and access can be changed at any time in iPhone Settings.",
+      },
+    ],
+  },
+  {
+    title: "Time and surf stats",
+    items: [
+      {
+        id: "phone-timer",
+        question: "Can my iPhone count waves with the Peak timer?",
+        answer: "No. The timer measures elapsed time, including paddling and waiting. To estimate wave count and speed, Peak needs a surfing workout with a GPS route from Apple Health.",
+        link: { href: hrefFor("features") + "#tracking", label: "Compare manual logs, timers and workouts" },
+      },
+      {
+        id: "surf-days",
+        question: "Why do I have more sessions than surf days?",
+        answer: "Peak counts each surf as a session and each distinct calendar date as one surf day. Two surfs on Saturday and one on Sunday give you three sessions across two surf days.",
+        link: { href: hrefFor("stats") + "#weekly-streak", label: "How weekly streaks work" },
+      },
+      {
+        id: "average-duration",
+        question: "Does a surf without a duration count as zero minutes?",
+        answer: "No. Peak only averages sessions with recorded time. A 75-minute surf, a 45-minute surf and an untimed surf give you two recorded hours and a 60-minute average across the two timed sessions.",
+        link: { href: hrefFor("stats"), label: "Try the surf stats calculator" },
+      },
+      {
+        id: "ask-peak",
+        question: "Does Ask Peak send my surf journal to an AI service?",
+        answer: "No. Peak calculates session counts, board usage and recorded time from your saved records on the device. You can check the matching entries in History. Your journal stays out of cloud AI services.",
+        link: { href: hrefFor("stats") + "#ask-peak", label: "See example questions for Ask Peak" },
       },
     ],
   },

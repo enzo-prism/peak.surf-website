@@ -10,6 +10,8 @@ export const routes = {
   journal: "/surf-journal-template",
   boards: "/compare-surfboards",
   windows: "/best-time-to-surf",
+  stats: "/surf-stats-calculator",
+  backup: "/surf-log-backup",
   faq: "/faq",
   about: "/about",
   changelog: "/changelog",

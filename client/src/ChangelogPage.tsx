@@ -204,13 +204,13 @@ function ChangelogPage() {
         </p>
       </section>
 
-      <section aria-labelledby="development-log-title" className="section bg-paper-2">
+      <section data-nosnippet="" aria-labelledby="development-log-title" className="section bg-paper-2">
         <div className="wrap">
           <h2 id="development-log-title" className="t-headline" style={{ margin: 0 }} data-reveal>
             Development log.
           </h2>
           <p className="t-intro text-ink-2" style={{ margin: "16px 0 0", maxWidth: 680 }} data-reveal>
-            Latest public commits to main. Items can include work still in testing and are not release notes.
+            These commits can include work still in testing. Check the release notes above for features available on the App Store.
           </p>
           <div style={{ marginTop: 12 }} data-reveal>
             <ChevronLink href={repoUrl} external>

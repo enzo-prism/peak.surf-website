@@ -51,7 +51,7 @@ const highlights: Highlight[] = [
   {
     eyebrow: "Stats",
     title: "Streaks, goals, and your surf in numbers.",
-    href: `${hrefFor("features")}#history`,
+    href: hrefFor("stats"),
     screen: "stats",
   },
   {
@@ -117,15 +117,15 @@ function App() {
                 />
               ))}
             </svg>
-            Private surf journal
+            Peak Surf
           </p>
           <h1 id="hero-title" className="hero-title rise rise-1">
-            Every wave.
+            Your private{" "}
             <br />
-            Worth keeping.
+            surf journal.
           </h1>
           <p className="hero-sub rise rise-2">
-            Peak is a free surf journal for iPhone and iPad. Log sessions, compare boards and learn when your break works best.
+            Peak is a free surf log app for iPhone and iPad. Start with a spot name, then compare boards and conditions at your favorite break.
           </p>
           <div className="hero-actions rise rise-3">
             <AppStoreLink location="home_hero" data-download-cta className="app-badge-link">
@@ -196,10 +196,10 @@ function App() {
             How long was that ride?<sup>3</sup>
           </h2>
           <p className="t-intro">
-            Save a surfing workout with GPS on Apple Watch. With your permission, Peak reads the route from Apple Health
+            Record a GPS surfing workout with a separate app on Apple Watch. With your permission, Peak reads the route from Apple Health
             and estimates your rides on iPhone. You can edit every estimate.
           </p>
-          <ChevronLink href={hrefFor("appleWatch")}>How surf tracking works</ChevronLink>
+          <ChevronLink href={hrefFor("appleWatch")}>How Apple Watch surf tracking works</ChevronLink>
         </div>
         <div className="sample" data-reveal>
           <p>Trestles · Sample session</p>
@@ -216,15 +216,13 @@ function App() {
         <div data-reveal>
           <p className="section-label">On iPhone</p>
           <h2 id="system-title" className="t-headline">
-            Time in the water.
-            <br />
-            At a glance.
+            Time your surf on iPhone.
           </h2>
           <p className="t-intro">
-            Start your timer from Control Center or ask Siri. Check it on the Lock Screen or in the Dynamic Island.
+            No Watch needed. Start an elapsed-time timer from Control Center or ask Siri. Check it on the Lock Screen or in the Dynamic Island.
             <sup>4</sup> Back on shore, a widget shows your streak and last surf.
           </p>
-          <ChevronLink href={`${hrefFor("features")}#system`}>Explore iPhone features</ChevronLink>
+          <ChevronLink href={hrefFor("features") + "#tracking"}>Compare ways to log a surf</ChevronLink>
         </div>
         <div className="activity-demo" aria-hidden="true" data-reveal>
           <div className="island">
@@ -252,7 +250,10 @@ function App() {
             Your spots stay yours.
           </h2>
           <p className="t-intro">Your journal lives on your device. There’s no Peak server and no public feed.</p>
-          <ChevronLink href={hrefFor("privacy")}>Read the privacy policy</ChevronLink>
+          <nav className="grid justify-items-start" aria-label="Your data">
+            <ChevronLink href={hrefFor("backup")}>Back up your surf log</ChevronLink>
+            <ChevronLink href={hrefFor("privacy")}>Read the privacy policy</ChevronLink>
+          </nav>
         </div>
         <div className="privacy-grid">
           {privacyPoints.map((point, index) => (
@@ -269,11 +270,12 @@ function App() {
         <div data-reveal>
           <p className="section-label">FAQ</p>
           <h2 id="faq-title" className="t-headline">
-            Before you paddle out.
+            Questions about Peak Surf
           </h2>
           <ChevronLink href={hrefFor("faq")}>Read all questions</ChevronLink>
           <nav className="guide-links" aria-label="Surf guides">
             <ChevronLink href={hrefFor("journal")}>Free surf journal template</ChevronLink>
+            <ChevronLink href={hrefFor("stats")}>Surf stats calculator</ChevronLink>
             <ChevronLink href={hrefFor("boards")}>How to compare surfboards</ChevronLink>
             <ChevronLink href={hrefFor("windows")}>How to find your best time to surf</ChevronLink>
           </nav>
@@ -398,7 +400,7 @@ function Gallery({ label, children }: { label: string; children: ReactNode }) {
         <div data-reveal>
           <p className="section-label">Inside Peak</p>
           <h2 id="highlights-title" className="t-headline">
-            From one surf to the next.<sup>1</sup>
+            What’s in a surf log?<sup>1</sup>
           </h2>
         </div>
         <div className="gallery-paddles">

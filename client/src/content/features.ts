@@ -32,9 +32,10 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: "history",
+    link: { href: hrefFor("stats"), label: "Calculate time in the water and surf days" },
     title: "Your surf history at a glance",
     summary:
-      "The logbook gives something back: patterns about spots, boards, and how often you actually get in the water.",
+      "See how often you surf each break, how long you stay out and which boards you use most.",
     items: [
       "Timeline with search and filters by spot, gear, buddy, rating, and date",
       "Stats for time in the water, week streaks, a consistency heatmap, monthly charts, and top spots and gear",
@@ -106,7 +107,7 @@ export const featureGroups: FeatureGroup[] = [
       "Optional conditions requests send the pinned coordinates and time window to Open-Meteo",
       "Export records to JSON or CSV, or save a verified media backup to Files and preview it before restoring",
     ],
-    link: { href: hrefFor("privacy"), label: "Read the privacy policy" },
+    link: { href: hrefFor("backup"), label: "Compare CSV, JSON and full backups" },
   },
   {
     id: "design",

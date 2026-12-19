@@ -1,7 +1,8 @@
+import { hrefFor } from "@/seo/routes";
 import { APP_DEVELOPER } from "@/site";
 import { AppStoreBadge, AppStoreQr } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
-import { DownloadBlock, PageHero, PageShell } from "@/components/Kit";
+import { ChevronLink, DownloadBlock, PageHero, PageShell } from "@/components/Kit";
 
 const timeline = [
   { year: "2022", detail: "Started as a senior project at Cal Poly San Luis Obispo." },
@@ -49,7 +50,7 @@ function AboutPage() {
       cta={<AppStoreLink location="about_header" />}
       stickyBar={<AppStoreLink location="about_sticky_bar" />}
     >
-      <PageHero eyebrow="About Peak" title="A senior project turned surf journal." />
+      <PageHero eyebrow="About Peak" title="How Peak Surf began." />
 
       <section id="developer" className="wrap" style={{ paddingBottom: 96 }} aria-label="Peak’s story">
         <div className="prose t-intro" data-reveal>
@@ -64,6 +65,11 @@ function AboutPage() {
           <p>
             Peak became a web app in 2025. The iPhone app launched in January 2026. You can find it on the App Store as peak.surf under {APP_DEVELOPER}.
           </p>
+          <p>
+            Peak is now a private surf journal for iPhone and iPad. You can keep a spot name to yourself, rate a surf,
+            and look back at the board you rode the last time the waves were that size.
+          </p>
+          <ChevronLink href={hrefFor("features")}>Explore Peak Surf features</ChevronLink>
         </div>
 
         <h2 className="t-title" style={{ margin: "88px 0 28px" }} data-reveal>

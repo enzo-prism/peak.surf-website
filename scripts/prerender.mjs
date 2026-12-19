@@ -51,6 +51,8 @@ try {
   const { logFields, templatePath } = await vite.ssrLoadModule("/src/content/logTemplate.ts");
   const csvColumns = logFields.map(([label]) => `"${label.replaceAll('"', '""')}"`);
   await fs.writeFile(path.join(distDir, templatePath), csvColumns.join(",") + "\r\n", "utf8");
+  const { sourcesFor } = await vite.ssrLoadModule("/src/content/sources.ts");
+  const { tracking } = await vite.ssrLoadModule("/src/content/tracking.ts");
   const appleWatch = await vite.ssrLoadModule("/src/content/appleWatch.ts");
 
   for (const page of registry.pages) {
@@ -149,6 +151,16 @@ try {
 
   // llms-full.txt ----------------------------------------------------------
   const latest = releases[0];
+  const watchUrl = url(registry.pageByKey("appleWatch").path);
+  const featureUrl = url(registry.pageByKey("features").path);
+  const sourceLinks = (key) => sourcesFor(key).map(({ label, url }) => `- [${label}](${url})`);
+  const sectionAnswers = (source, sections) =>
+    sections.flatMap(({ question, id, paragraphs }) => [
+      `#### [${question}](${source}#${id})`,
+      "",
+      ...paragraphs,
+      "",
+    ]);
   const full = [
     `# ${site.SITE_NAME}: full product reference`,
     "",
@@ -160,10 +172,16 @@ try {
     "",
     "## Features",
     "",
+    `### [${tracking.question}](${featureUrl}#tracking)`,
+    "",
+    tracking.answer,
+    "",
+    ...tracking.options.map(({ method, records, needs }) => `- ${method}. ${records} ${needs}`),
+    "",
     ...featureGroups.flatMap((group) => [
       `### ${group.title}`,
       "",
-      `[Feature details](${url(registry.pageByKey("features").path)}#${group.id})`,
+      `[Feature details](${featureUrl}#${group.id})`,
       "",
       group.summary,
       "",
@@ -179,22 +197,21 @@ try {
         "",
         guide.answer,
         "",
-        ...guide.sections.flatMap((section) => [
-          `#### [${section.question}](${source}#${section.id})`,
+        ...(guide.key === "journal" ? [
+          `[Free surf journal CSV](${url(templatePath)})`,
           "",
-          ...section.paragraphs,
+          "Fictional example session",
+          ...logFields.map(([label, value]) => `- ${label}: ${value}`),
           "",
-        ]),
+        ] : []),
+        ...sectionAnswers(source, guide.sections),
+        ...sourceLinks(guide.key),
+        "",
       ];
     }),
-    `[Free surf journal CSV](${url(templatePath)})`,
-    "",
-    "Fictional example session",
-    ...logFields.map(([label, value]) => `- ${label}: ${value}`),
-    "",
     "## Apple Watch surf tracking",
     "",
-    `More: ${url(registry.pageByKey("appleWatch").path)}`,
+    `[Apple Watch import steps](${watchUrl}#steps-title)`,
     "",
     "What Peak estimates from an Apple Watch surfing workout's GPS route:",
     "",
@@ -205,6 +222,9 @@ try {
     ...appleWatch.appleWatchSteps.map((step, index) => `${index + 1}. ${step.title}. ${step.body}`),
     "",
     ...appleWatch.appleWatchPrinciples.map((principle) => `- ${principle}`),
+    "",
+    ...sectionAnswers(watchUrl, appleWatch.watchAnswers),
+    ...sourceLinks("appleWatch"),
     "",
     "## Frequently asked questions",
     "",

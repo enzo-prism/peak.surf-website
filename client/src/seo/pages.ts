@@ -12,6 +12,9 @@
 //
 // Imported by vite.config.ts, so keep imports relative.
 
+import { cards } from "./social";
+import { sourcesFor } from "../content/sources";
+import { watchAnswers } from "../content/appleWatch";
 import { guides } from "../content/guides";
 import { screens } from "../content/screens";
 import { allFaqItems } from "../content/faq";
@@ -67,7 +70,7 @@ export const pages: SitePage[] = [
     path: routes.home,
     file: "index.html",
     module: "/src/App.tsx",
-    title: "Peak Surf — Free Private Surf Journal for iPhone & iPad",
+    title: "Peak Surf — Free Surf Journal App for iPhone & iPad",
     description:
       "Keep a private surf journal on iPhone and iPad. Log a spot, compare boards at the same break, and revisit your photos. Free to download, with no account.",
     socialDescription:
@@ -75,7 +78,7 @@ export const pages: SitePage[] = [
     label: "Home",
     llmsSummary:
       "Overview of Peak: session logging, Best Window Today, Apple Health wave estimates, privacy, and a short FAQ.",
-    updated: "2026-12-15",
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "weekly",
     priority: 1,
@@ -86,14 +89,14 @@ export const pages: SitePage[] = [
     path: routes.features,
     file: "features.html",
     module: "/src/FeaturesPage.tsx",
-    title: "Peak Surf Features — Surf Log, Stats, Quiver & Conditions",
+    title: "Surf Tracking on iPhone With or Without a Watch | Peak Surf",
     description:
-      "Explore surf logging on iPhone and iPad, same-spot board comparisons, on-device voice entry, Apple Health workout imports, and verified media backups.",
+      "Compare manual surf logs, the iPhone timer and Apple Health imports. See what Peak tracks without a Watch and when you need GPS for wave estimates.",
     socialDescription:
       "Session logging, conditions, Best Window Today, board comparisons, stats, Apple Watch wave estimates, and private export.",
     label: "Features",
-    llmsSummary: `Complete list of features in Peak ${APP_VERSION}, grouped by logging, stats, conditions, gear, Apple Health, widgets, privacy, and design.`,
-    updated: "2026-12-15",
+    llmsSummary: `What Peak ${APP_VERSION} tracks with just an iPhone, what requires a GPS workout, and how to log gear, conditions and time.`,
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "monthly",
     priority: 0.9,
@@ -109,11 +112,11 @@ export const pages: SitePage[] = [
     description:
       "Import a surfing workout from Apple Health into Peak on iPhone. Learn what GPS data you need for wave counts and how to troubleshoot missing rides.",
     socialDescription:
-      "Peak turns Apple Watch surf workouts into a private surf log, with wave count, top speed, and longest ride estimated on your iPhone.",
+      "Record a surf with a separate Watch app. Import it through Apple Health to estimate wave count, speed and longest ride from GPS on iPhone.",
     label: "Apple Watch surf tracking",
     llmsSummary:
       "How Peak imports Apple Watch surfing workouts from Apple Health and estimates wave count, top speed, longest ride, and paddle distance on-device.",
-    updated: "2026-12-15",
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -144,7 +147,7 @@ export const pages: SitePage[] = [
     label: "FAQ",
     llmsSummary:
       "Direct answers to common questions: price, requirements, accounts, data storage, export, Apple Watch, wave counting, forecasts, and support.",
-    updated: "2026-12-15",
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "monthly",
     priority: 0.8,
@@ -161,7 +164,7 @@ export const pages: SitePage[] = [
     socialDescription: "The story behind Peak, the private iPhone surf journal built by a surfer.",
     label: "About",
     llmsSummary: "The story of Peak, from a 2022 Cal Poly senior project to a 2026 iPhone app.",
-    updated: "2026-12-15",
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "yearly",
     priority: 0.6,
@@ -177,7 +180,7 @@ export const pages: SitePage[] = [
     description: `What's new in Peak, the private surf journal for iPhone and iPad: release notes for Peak ${APP_VERSION} and a live log of recent development work.`,
     label: "Changelog",
     llmsSummary: `Release notes for Peak ${APP_VERSION} and a live feed of recent development commits.`,
-    updated: "2026-11-30",
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "weekly",
     priority: 0.7,
@@ -205,13 +208,13 @@ export const pages: SitePage[] = [
     path: routes.support,
     file: "support.html",
     module: "/src/SupportPage.tsx",
-    title: "Peak Surf Support — Help and Feedback",
+    title: "Peak Surf Support — Backups, Surf Stats & Watch Imports",
     description:
-      "Get help with the Peak Surf app from a real person, and learn which details to include in your email so we can solve the issue quickly.",
+      "Get help with missing Apple Watch wave counts, moving your surf log to a new phone, board comparisons or surf windows. Contact Peak Surf support.",
     socialDescription: "Get help with Peak Surf or share feedback with the team.",
     label: "Support",
-    llmsSummary: "How to contact Peak support by email and what details to include.",
-    updated: "2026-12-15",
+    llmsSummary: "Troubleshooting guides for surf stats, Apple Watch, board comparisons, surf windows and backups, plus email support.",
+    updated: "2026-12-19",
     indexable: true,
     changefreq: "yearly",
     priority: 0.5,
@@ -255,6 +258,10 @@ const ids = {
 const screenshots = [screens.log, screens.history, screens.stats, screens.quiver].map((screen) =>
   absoluteUrl(screen.base + ".png"),
 );
+
+function socialImage(page: SitePage) {
+  return cards[page.key] ? absoluteUrl(`/social/${page.key}.jpg`) : OG_IMAGE;
+}
 
 function developerNode() {
   return {
@@ -300,7 +307,7 @@ export function appNode() {
     url: `${SITE_URL}/`,
     downloadUrl: APP_STORE_URL,
     installUrl: APP_STORE_URL,
-    image: OG_IMAGE,
+    image: absoluteUrl("/favicon-256x256.png"),
     screenshot: screenshots,
     featureList: [
       "Log a surf session in seconds with spot, time in the water, gear, buddies, rating, notes, photos, and videos",
@@ -355,9 +362,15 @@ function webPageNode(page: SitePage) {
     isPartOf: { "@id": ids.website },
     dateModified: page.updated,
     ...(page.key === "home" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
-    primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
+
   };
 
+  if (page.key === "home" || page.key === "features" || page.key === "appleWatch") {
+    node.primaryImageOfPage = {
+      "@type": "ImageObject",
+      url: absoluteUrl((page.key === "features" ? screens.log : screens.session).base + ".png"),
+    };
+  }
   if (page.indexable) node.about = { "@id": ids.app };
   if (page.key === "home" || page.key === "features") node.mainEntity = { "@id": ids.app };
   if (page.key === "about") node.mainEntity = { "@id": ids.developer };
@@ -378,14 +391,23 @@ function webPageNode(page: SitePage) {
 
 function articleNode(page: SitePage, headline: string, published: string) {
   const url = absoluteUrl(page.path);
+  const sections = page.key === "appleWatch" ? watchAnswers : guides.find((guide) => guide.key === page.key)?.sections;
   return {
     "@type": "TechArticle",
+    isAccessibleForFree: true,
+    citation: sourcesFor(page.key).map((source) => source.url),
+    hasPart: sections?.map(({ id, question }) => ({
+      "@type": "WebPageElement",
+      "@id": url + "#" + id,
+      url: url + "#" + id,
+      name: question,
+    })),
     "@id": `${url}#article`,
     headline,
     description: page.description,
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    ...(page.key === "appleWatch" ? { image: absoluteUrl(screens.session.base + ".png") } : {}),
+    image: socialImage(page),
     datePublished: published,
     dateModified: page.updated,
     publisher: { "@id": ids.developer },
@@ -433,7 +455,9 @@ function escapeText(value: string) {
 export function renderHead(page: SitePage) {
   const url = absoluteUrl(page.path);
   const social = page.socialDescription ?? page.description;
-  const imageAlt = "Peak Surf app logo on a black background";
+  const card = cards[page.key];
+  const image = socialImage(page);
+  const imageAlt = card ? `Peak Surf — ${card.lines.join(" ")}` : "Peak Surf app logo on a black background";
   const meta = (attr: "name" | "property", key: string, content: string) =>
     `<meta ${attr}="${key}" content="${escapeAttribute(content)}" />`;
 
@@ -469,16 +493,16 @@ export function renderHead(page: SitePage) {
       : []),
     meta("property", "og:locale", "en_US"),
     meta("property", "og:url", url),
-    meta("property", "og:image", OG_IMAGE),
-    meta("property", "og:image:secure_url", OG_IMAGE),
-    meta("property", "og:image:type", "image/png"),
+    meta("property", "og:image", image),
+    meta("property", "og:image:secure_url", image),
+    meta("property", "og:image:type", card ? "image/jpeg" : "image/png"),
     meta("property", "og:image:width", "1200"),
     meta("property", "og:image:height", "630"),
     meta("property", "og:image:alt", imageAlt),
     meta("name", "twitter:card", "summary_large_image"),
     meta("name", "twitter:title", page.title),
     meta("name", "twitter:description", social),
-    meta("name", "twitter:image", OG_IMAGE),
+    meta("name", "twitter:image", image),
     meta("name", "twitter:image:alt", imageAlt),
     `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
     `<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />`,

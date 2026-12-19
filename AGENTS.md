@@ -16,7 +16,7 @@ Peak Surf website (https://www.peaksurf.club) is a static marketing site for the
 - `client/src/components/MobileDownloadBar.tsx`: the download bar pinned to the bottom of the screen on phones.
 - `client/src/components/AppStoreBadge.tsx`: Apple's official App Store badge, the desktop QR code, and the Android "iPhone only" note.
 - `client/src/App.tsx`: home page layout and marketing copy.
-- `client/src/components/SurfGuide.tsx` and `guide.css` supply the shared article layout for `JournalPage.tsx`, `BoardsPage.tsx` and `WindowsPage.tsx`. Each example is fictional and labeled.
+- `client/src/components/SurfGuide.tsx` and `guide.css` supply the shared article layout for the journal, boards, windows, stats calculator and backup guides. Label fictional examples.
 - Other pages: `FeaturesPage.tsx`, `AppleWatchPage.tsx`, `FaqPage.tsx`, `AboutPage.tsx`, `ChangelogPage.tsx`, `PrivacyPage.tsx`, `SupportPage.tsx`, `NotFoundPage.tsx`.
 - `client/*.html`: minimal page shells. Each has a `<!--peak:head-->` placeholder that `vite.config.ts` fills from the page registry, plus one module script.
 - `client/src/index.css`: the whole design system: color tokens, type scale (`t-hero`, `t-headline`, `t-title`, `t-card`, `t-eyebrow`, `t-intro`, `t-body`, `t-caption`), layout (`wrap`, `section`), and shared component classes.
@@ -27,7 +27,7 @@ Peak Surf website (https://www.peaksurf.club) is a static marketing site for the
 - `scripts/check-analytics.mjs`: enforces the Vercel Analytics setup and App Store click tracking.
 
 ## URLs
-Pages are served without `.html` (`/features`, `/faq`, `/apple-watch-surf-tracking`, `/surf-journal-template`, `/compare-surfboards`, `/best-time-to-surf`, `/about`, `/changelog`, `/privacy`, `/support`). `vercel.json` sets `cleanUrls: true`, so old `/about.html` links 308-redirect to `/about`. Always link with `hrefFor()` from `seo/routes.ts`; `check:seo` fails on internal `.html` links or links that do not resolve.
+Pages are served without `.html` (`/features`, `/faq`, `/apple-watch-surf-tracking`, `/surf-journal-template`, `/compare-surfboards`, `/best-time-to-surf`, `/surf-stats-calculator`, `/surf-log-backup`, `/about`, `/changelog`, `/privacy`, `/support`). `vercel.json` sets `cleanUrls: true`, so old `/about.html` links 308-redirect to `/about`. Always link with `hrefFor()` from `seo/routes.ts`; `check:seo` fails on internal `.html` links or links that do not resolve.
 
 ## Dev commands
 - `npm install`
@@ -41,7 +41,7 @@ Pages are served without `.html` (`/features`, `/faq`, `/apple-watch-surf-tracki
 When a version goes live on the App Store (not when it is submitted):
 1. Update `APP_VERSION` and `APP_VERSION_RELEASED` in `client/src/site.ts`.
 2. Add release notes to the top of `client/src/content/releases.ts`.
-3. Update `faq.ts` ("What is the latest version of Peak?") and `features.ts` if features changed. Check `guides.ts` against the public release, especially board eligibility, time windows and privacy. Describe shipped features only.
+3. Update `faq.ts` ("What is the latest version of Peak?") and `features.ts` if features changed. Check `guides.ts` against the public release, especially board eligibility, time windows and privacy. Describe shipped features only. Verify the claims against the public release and update the pinned commit and reviewedVersion in `content/sources.ts`.
 4. Bump `updated` for changed pages in `client/src/seo/pages.ts` (drives sitemap `lastmod` and `dateModified`).
 5. Run `npm run check` and `npm run build`. For an authorized production release, push the same commit to `main` and `prod` and verify the live domain.
 
@@ -59,9 +59,10 @@ Vite inputs, prerendering, sitemap, and llms files pick it up from the registry 
 - Every page needs one `<h1>`, a 30–62 character title, and a 110–160 character description, all unique. `check:seo` enforces this.
 - FAQ answers are plain strings in `content/faq.ts`; the FAQPage JSON-LD uses the same strings, so visible text and structured data always match. Keep answers direct, factual, and true for the current App Store version.
 - Keep FAQ and guide section IDs stable. The HTML, structured data and text reference use these URLs as citations. Include the answer in prerendered HTML even when an example has interactive controls.
-- New guides use a `Guide` entry in `content/guides.ts`. Add its route, module, shell and footer link. Keep the original publication date, updating only the revision date when content changes.
+- New guides use a `Guide` entry in `content/guides.ts`. Add its route, module, shell, source references, contextual links and footer link. Keep the original publication date, updating only the revision date when content changes.
 - The `MobileApplication` JSON-LD reads `softwareVersion` from `APP_VERSION`; never hard-code version numbers in copy, use the constant.
 - `robots.txt` explicitly allows search and AI crawlers. `llms.txt`/`llms-full.txt` are generated; do not hand-edit them in `dist`.
+- Page-specific share previews come from `seo/social.ts` and `scripts/social-cards.mjs`. Check in refreshed JPEGs from the generator when changing a card.
 - Heading levels must not skip (h1 → h2 → h3) for accessibility and outline quality.
 
 ## Environment

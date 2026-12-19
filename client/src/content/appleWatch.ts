@@ -33,3 +33,29 @@ export const appleWatchPrinciples = [
   "Your correction always wins, and a later import never overwrites it.",
   "Apple Health is entirely optional. Peak works the same as a manual surf log without it.",
 ];
+
+export const watchAnswers = [
+  {
+    id: "missing-route",
+    question: "Why did the workout import without a wave count?",
+    paragraphs: [
+      "Apple Health can store a surfing workout with a duration but no usable GPS route. Check that your workout app saved a route with the surf and that Peak has permission to read it. You can still save the session without ride estimates.",
+      "If you used only Peak’s phone timer, you recorded elapsed time. The timer can’t reconstruct a route after the surf.",
+    ],
+  },
+  {
+    id: "wave-detection",
+    question: "How does Peak tell a ride from a GPS spike?",
+    paragraphs: [
+      "Peak looks for sustained speed and a consistent direction across GPS readings. It filters out isolated spikes and stops counting distance across gaps longer than five seconds. A short ride during a gap can go uncounted.",
+      "For example, if the Watch loses the signal for eight seconds between takeoff and kickout, Peak won’t count the straight line between those two readings as a ride. Check the estimate against what you remember and edit it if needed.",
+    ],
+  },
+  {
+    id: "route-privacy",
+    question: "Does Peak keep a copy of my GPS route?",
+    paragraphs: [
+      "Peak reads the route from Apple Health into memory on your iPhone. It saves the workout ID with the session so it can find the workout again. The GPS track itself stays out of your journal and Peak backups.",
+    ],
+  },
+];

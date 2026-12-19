@@ -63,14 +63,17 @@ function SupportPage() {
 
       <section className="wrap" style={{ paddingBottom: 120, textAlign: "center" }} aria-labelledby="more-help">
         <h2 id="more-help" className="t-title" style={{ margin: 0 }} data-reveal>
-          Looking for something else?
+          Help with common questions
         </h2>
         <div
           style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 32px", marginTop: 16 }}
           data-reveal
         >
           <ChevronLink href={hrefFor("appleWatch") + "#missing-route"}>Missing wave count</ChevronLink>
-          <ChevronLink href={hrefFor("faq") + "#export"}>Backups and exports</ChevronLink>
+          <ChevronLink href={hrefFor("backup")}>Move a log to a new iPhone</ChevronLink>
+          <ChevronLink href={hrefFor("stats") + "#missing-time"}>Missing time in Stats</ChevronLink>
+          <ChevronLink href={hrefFor("boards") + "#qualifying-sessions"}>Excluded board sessions</ChevronLink>
+          <ChevronLink href={hrefFor("windows") + "#missing-window"}>No suggested surf window</ChevronLink>
           <ChevronLink href={hrefFor("faq")} large>
             Read the FAQ
           </ChevronLink>
