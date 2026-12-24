@@ -479,6 +479,11 @@ export function renderHead(page: SitePage) {
 
   if (page.indexable) tags.push(`<link rel="canonical" href="${url}" />`);
 
+  // Proves ownership to Google Search Console. It loads nothing and tracks no one; keep it to stay verified.
+  if (page.key === "home") {
+    tags.push(meta("name", "google-site-verification", "UPhk5SYXvhlj1kq09QsHehJGvh0sESRSmPFvbUiceYc"));
+  }
+
   tags.push(
     meta("name", "apple-itunes-app", `app-id=${APP_STORE_ID}`),
     meta("property", "og:site_name", SITE_NAME),
