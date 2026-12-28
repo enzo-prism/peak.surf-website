@@ -13,5 +13,11 @@ const sources: Partial<Record<PageKey, [string, string][]>> = {
 };
 
 export function sourcesFor(key: PageKey) {
+  if (key === "wind") {
+    return [
+      { label: "Met Office beach forecasts", url: "https://weather.metoffice.gov.uk/guides/coast-and-sea/beach-and-tide-times" },
+      { label: "WMO guide to measuring surface wind (PDF)", url: "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf" },
+    ];
+  }
   return (sources[key] ?? []).map(([label, file]) => ({ label, url: sourceRoot + file }));
 }

@@ -38,11 +38,11 @@ function FeaturesPage() {
         <header className="page-hero">
           <p className="section-label rise">Features</p>
           <h1 className="t-headline rise rise-1" id="features-title">
-            What can you track in Peak Surf?
+            How to track surfing on iPhone
           </h1>
           <p className="t-intro rise rise-2">
-            Start with a spot name. Add the board you rode, the conditions and a rating. As you log more surfs, compare
-            boards at the same break and see when you tend to catch it at its best.
+            Leave your Watch at home. Time your surf on iPhone or log it afterward with just a spot name.
+            Add a board, conditions and a rating to compare days at the same break.
           </p>
           <ChevronLink href="#tracking">Compare three ways to log a surf</ChevronLink>
         </header>
@@ -80,6 +80,10 @@ function FeaturesPage() {
           </tbody>
         </table>
         <ChevronLink href={hrefFor("appleWatch") + "#wave-detection"}>How Peak estimates waves from GPS</ChevronLink>
+        <div className="guide-links">
+          <ChevronLink href={hrefFor("journal")}>Download a blank surf log</ChevronLink>
+          <ChevronLink href={hrefFor("stats")}>Calculate your surf days and hours</ChevronLink>
+        </div>
       </section>
 
       <nav className="chipnav" aria-label="Feature sections">

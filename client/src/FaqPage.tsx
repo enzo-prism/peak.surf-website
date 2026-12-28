@@ -98,6 +98,11 @@ function FaqPage() {
                   <p className="t-body text-ink-2" style={{ margin: "10px 0 0" }}>
                     {item.answer}
                   </p>
+                  {item.id === "download-peak-surf" && (
+                    <AppStoreLink location="faq_download_answer" className="app-badge-link mt-3" data-download-cta>
+                      <AppStoreBadge />
+                    </AppStoreLink>
+                  )}
                   {item.link && <ChevronLink href={item.link.href}>{item.link.label}</ChevronLink>}
                 </article>
               ))}

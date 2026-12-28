@@ -55,6 +55,7 @@ try {
   const { tracking } = await vite.ssrLoadModule("/src/content/tracking.ts");
   const appleWatch = await vite.ssrLoadModule("/src/content/appleWatch.ts");
 
+  const screenshots = new Map();
   for (const page of registry.pages) {
     const htmlPath = path.join(distDir, page.file);
     const html = await fs.readFile(htmlPath, "utf8");
@@ -74,6 +75,10 @@ try {
       continue;
     }
 
+    // Only submit screenshots present in the page, once per URL.
+    const images = [...markup.matchAll(/<img [^>]*?src="(\/app-screens\/[\w./-]+\.png)"/g)];
+    screenshots.set(page.path, [...new Set(images.map((match) => match[1]))]);
+
     await fs.writeFile(htmlPath, html.replace(ROOT_DIV, `<div id="root">${markup}</div>`), "utf8");
     console.log(`prerender: ${page.file} <- ${page.module} (${markup.length} bytes)`);
   }
@@ -83,18 +88,17 @@ try {
   // sitemap.xml ------------------------------------------------------------
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...registry.indexablePages.map((page) =>
       [
         "  <url>",
         `    <loc>${url(page.path)}</loc>`,
         `    <lastmod>${page.updated}</lastmod>`,
-        page.changefreq ? `    <changefreq>${page.changefreq}</changefreq>` : null,
-        page.priority !== undefined ? `    <priority>${page.priority.toFixed(1)}</priority>` : null,
+        ...(screenshots.get(page.path) ?? []).map((src) =>
+          `    <image:image><image:loc>${url(src)}</image:loc></image:image>`,
+        ),
         "  </url>",
-      ]
-        .filter(Boolean)
-        .join("\n"),
+      ].join("\n"),
     ),
     "</urlset>",
     "",
@@ -129,9 +133,12 @@ try {
     "",
     `> ${site.SITE_NAME} is a free, private surf journal for iPhone and iPad. Start with a spot name, compare boards at the same break, revisit Surf Memories, or back up saved sessions and media to Files. Peak can import surfing workouts from Apple Health and estimate rides from GPS routes on iPhone. No account is required and the logbook stays on the device.`,
     "",
-    "## Key facts",
+    `The App Store lists the app as ${site.APP_STORE_NAME} by ${site.APP_DEVELOPER}. Peak ${site.APP_VERSION} requires iOS or iPadOS ${site.MIN_IOS} or later. Recording a GPS workout requires a separate app. The wind calculator and CSV template are free website tools.`,
     "",
-    ...facts,
+    "## Downloads",
+    "",
+    `- [Peak Surf on the App Store](${site.APP_STORE_URL}): Free for iPhone and iPad`,
+    `- [Blank surf log CSV](${url(templatePath)}): ${logFields.length} columns for Google Sheets, Excel or Numbers`,
     "",
     "## Pages",
     "",
@@ -169,6 +176,10 @@ try {
     "## Key facts",
     "",
     ...facts,
+    "",
+    "## Website",
+    "",
+    ...pageLinks((page) => !guideKeys.has(page.key)),
     "",
     "## Features",
     "",

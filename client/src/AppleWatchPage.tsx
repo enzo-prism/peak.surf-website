@@ -26,7 +26,7 @@ function AppleWatchPage() {
                 How to track surfing with Apple Watch
               </h1>
               <p className="t-intro rise rise-2">
-                Record a surfing workout with GPS on Apple Watch. Import it from Apple Health to see your estimated wave
+                Record a GPS surf with a workout app on Apple Watch. Import it through Apple Health to see your estimated wave
                 count, top speed, longest ride and paddle distance. Peak calculates them on iPhone.
               </p>
               <p className="t-body rise rise-3">

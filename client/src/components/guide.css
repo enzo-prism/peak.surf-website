@@ -114,3 +114,21 @@
 @media (scripting: none) {
   .duration-fields, .time-actions, #minutes-help { display: none; }
 }
+
+.wind-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.wind-fields label { font-size: 14px; font-weight: 550; }
+.wind-fields select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px;
+  min-height: 44px;
+  font-size: 16px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #778f90;
+}
+.wind-map { margin: 14px auto; width: min(100%, 320px); color: var(--coast); }
+.wind-map text { font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: #123837; }
+@media (max-width: 355px) { .wind-fields { grid-template-columns: 1fr; } }
+@media (scripting: none) { .wind-fields { display: none; } }

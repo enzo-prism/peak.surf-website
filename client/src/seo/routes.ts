@@ -9,6 +9,7 @@ export const routes = {
   appleWatch: "/apple-watch-surf-tracking",
   journal: "/surf-journal-template",
   boards: "/compare-surfboards",
+  wind: "/surf-wind-direction",
   windows: "/best-time-to-surf",
   stats: "/surf-stats-calculator",
   backup: "/surf-log-backup",

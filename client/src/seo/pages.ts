@@ -56,8 +56,6 @@ export type SitePage = {
   /** ISO date the page content last changed meaningfully. */
   updated: string;
   indexable: boolean;
-  changefreq?: "weekly" | "monthly" | "yearly";
-  priority?: number;
   /** Page uses Cloudinary images; adds a preconnect hint. */
   usesCloudinary?: boolean;
   webPageType?: string;
@@ -70,18 +68,16 @@ export const pages: SitePage[] = [
     path: routes.home,
     file: "index.html",
     module: "/src/App.tsx",
-    title: "Peak Surf — Free Surf Journal App for iPhone & iPad",
+    title: "Peak Surf App — Free Surf Journal for iPhone & iPad",
     description:
-      "Keep a private surf journal on iPhone and iPad. Log a spot, compare boards at the same break, and revisit your photos. Free to download, with no account.",
+      "Download Peak Surf for free on iPhone or iPad. Log surf sessions, compare boards at your break and keep photos in a private journal. No ads or account.",
     socialDescription:
       "Log surf sessions, track your boards, and keep your surf history private. Free on iPhone and iPad.",
     label: "Home",
     llmsSummary:
       "Overview of Peak: session logging, Best Window Today, Apple Health wave estimates, privacy, and a short FAQ.",
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     indexable: true,
-    changefreq: "weekly",
-    priority: 1,
     usesCloudinary: true,
   },
   {
@@ -89,17 +85,15 @@ export const pages: SitePage[] = [
     path: routes.features,
     file: "features.html",
     module: "/src/FeaturesPage.tsx",
-    title: "Surf Tracking on iPhone With or Without a Watch | Peak Surf",
+    title: "How to Track Surfing on iPhone Without a Watch | Peak Surf",
     description:
-      "Compare manual surf logs, the iPhone timer and Apple Health imports. See what Peak tracks without a Watch and when you need GPS for wave estimates.",
+      "Log a surf with just a spot name or time a session on iPhone. Compare both options with a GPS workout to see when you can count waves and measure speed.",
     socialDescription:
-      "Session logging, conditions, Best Window Today, board comparisons, stats, Apple Watch wave estimates, and private export.",
+      "See what a manual log, an iPhone timer and an imported GPS workout can each tell you about a surf.",
     label: "Features",
     llmsSummary: `What Peak ${APP_VERSION} tracks with just an iPhone, what requires a GPS workout, and how to log gear, conditions and time.`,
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     indexable: true,
-    changefreq: "monthly",
-    priority: 0.9,
     webPageType: "CollectionPage",
   },
   {
@@ -108,18 +102,16 @@ export const pages: SitePage[] = [
     path: routes.appleWatch,
     file: "apple-watch-surf-tracking.html",
     module: "/src/AppleWatchPage.tsx",
-    title: "How to Track Surfing with Apple Watch & Apple Health | Peak",
+    title: "Apple Watch Surf Tracking: GPS & Wave Counts | Peak Surf",
     description:
-      "Import a surfing workout from Apple Health into Peak on iPhone. Learn what GPS data you need for wave counts and how to troubleshoot missing rides.",
+      "Record a GPS surf workout with a separate Apple Watch app, then import it into Peak via Apple Health. See how wave counts work and why rides can be missing.",
     socialDescription:
       "Record a surf with a separate Watch app. Import it through Apple Health to estimate wave count, speed and longest ride from GPS on iPhone.",
     label: "Apple Watch surf tracking",
     llmsSummary:
       "How Peak imports Apple Watch surfing workouts from Apple Health and estimates wave count, top speed, longest ride, and paddle distance on-device.",
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     indexable: true,
-    changefreq: "monthly",
-    priority: 0.8,
   },
   ...guides.map(
     (guide): SitePage => ({
@@ -141,16 +133,14 @@ export const pages: SitePage[] = [
     path: routes.faq,
     file: "faq.html",
     module: "/src/FaqPage.tsx",
-    title: "Peak Surf FAQ — Price, Privacy, Apple Watch & Your Data",
+    title: "Peak Surf App FAQ — Downloads, Devices & Privacy",
     description:
-      "Answers about Peak, the private surf journal for iPhone and iPad: price, accounts, where your data lives, Apple Watch wave counts, surf conditions, and export.",
+      "Find peak.surf on the App Store, check iPhone and iPad requirements, and get answers about Apple Watch imports, private storage and backups.",
     label: "FAQ",
     llmsSummary:
       "Direct answers to common questions: price, requirements, accounts, data storage, export, Apple Watch, wave counting, forecasts, and support.",
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     indexable: true,
-    changefreq: "monthly",
-    priority: 0.8,
     webPageType: "FAQPage",
   },
   {
@@ -166,8 +156,6 @@ export const pages: SitePage[] = [
     llmsSummary: "The story of Peak, from a 2022 Cal Poly senior project to a 2026 iPhone app.",
     updated: "2026-12-19",
     indexable: true,
-    changefreq: "yearly",
-    priority: 0.6,
     usesCloudinary: true,
     webPageType: "AboutPage",
   },
@@ -182,8 +170,6 @@ export const pages: SitePage[] = [
     llmsSummary: `Release notes for Peak ${APP_VERSION} and a live feed of recent development commits.`,
     updated: "2026-12-19",
     indexable: true,
-    changefreq: "weekly",
-    priority: 0.7,
   },
   {
     key: "privacy",
@@ -200,8 +186,6 @@ export const pages: SitePage[] = [
       "Privacy policy: on-device storage, no Peak server, optional Open-Meteo conditions, Apple Health, exports, and website analytics.",
     updated: "2026-11-30",
     indexable: true,
-    changefreq: "yearly",
-    priority: 0.5,
   },
   {
     key: "support",
@@ -216,8 +200,6 @@ export const pages: SitePage[] = [
     llmsSummary: "Troubleshooting guides for surf stats, Apple Watch, board comparisons, surf windows and backups, plus email support.",
     updated: "2026-12-19",
     indexable: true,
-    changefreq: "yearly",
-    priority: 0.5,
     webPageType: "ContactPage",
   },
   {
@@ -289,9 +271,9 @@ export function appNode() {
   return {
     "@type": "MobileApplication",
     "@id": ids.app,
-    name: SITE_NAME,
+    name: APP_STORE_NAME,
     identifier: APP_STORE_ID,
-    alternateName: [APP_NAME, APP_STORE_NAME],
+    alternateName: [SITE_NAME, APP_NAME],
     description:
       "A free, private surf journal for iPhone and iPad. Log surf sessions, track your boards and gear, record surf conditions, import Apple Watch surfing workouts, and see when your spot works, with no account and your journal kept on your device.",
     applicationCategory: "SportsApplication",
@@ -361,6 +343,7 @@ function webPageNode(page: SitePage) {
     inLanguage: "en-US",
     isPartOf: { "@id": ids.website },
     dateModified: page.updated,
+    isAccessibleForFree: true,
     ...(page.key === "home" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
 
   };
@@ -371,7 +354,7 @@ function webPageNode(page: SitePage) {
       url: absoluteUrl((page.key === "features" ? screens.log : screens.session).base + ".png"),
     };
   }
-  if (page.indexable) node.about = { "@id": ids.app };
+  if (page.indexable && page.key !== "wind") node.about = { "@id": ids.app };
   if (page.key === "home" || page.key === "features") node.mainEntity = { "@id": ids.app };
   if (page.key === "about") node.mainEntity = { "@id": ids.developer };
   if (page.article) {
@@ -411,7 +394,7 @@ function articleNode(page: SitePage, headline: string, published: string) {
     datePublished: published,
     dateModified: page.updated,
     publisher: { "@id": ids.developer },
-    about: { "@id": ids.app },
+    about: page.key === "wind" ? { "@type": "Thing", name: "Wind direction relative to the shore" } : { "@id": ids.app },
     inLanguage: "en-US",
   };
 }
@@ -428,7 +411,8 @@ export function structuredDataFor(page: SitePage) {
       graph.push({
         "@type": "MobileApplication",
         "@id": ids.app,
-        name: SITE_NAME,
+        name: APP_STORE_NAME,
+        alternateName: [SITE_NAME, APP_NAME],
         url: absoluteUrl("/"),
         sameAs: [APP_STORE_URL],
         softwareVersion: APP_VERSION,
@@ -485,6 +469,7 @@ export function renderHead(page: SitePage) {
   }
 
   tags.push(
+    meta("name", "application-name", SITE_NAME),
     meta("name", "apple-itunes-app", `app-id=${APP_STORE_ID}`),
     meta("property", "og:site_name", SITE_NAME),
     meta("property", "og:title", page.title),

@@ -125,7 +125,7 @@ function App() {
             surf journal.
           </h1>
           <p className="hero-sub rise rise-2">
-            Peak is a free surf log app for iPhone and iPad. Start with a spot name, then compare boards and conditions at your favorite break.
+            Download peak.surf free on iPhone and iPad. Log your sessions, compare boards and see which conditions work at your break.
           </p>
           <div className="hero-actions rise rise-3">
             <AppStoreLink location="home_hero" data-download-cta className="app-badge-link">
@@ -277,6 +277,7 @@ function App() {
             <ChevronLink href={hrefFor("journal")}>Free surf journal template</ChevronLink>
             <ChevronLink href={hrefFor("stats")}>Surf stats calculator</ChevronLink>
             <ChevronLink href={hrefFor("boards")}>How to compare surfboards</ChevronLink>
+            <ChevronLink href={hrefFor("wind")}>Is the wind offshore? Try the calculator</ChevronLink>
             <ChevronLink href={hrefFor("windows")}>How to find your best time to surf</ChevronLink>
           </nav>
         </div>

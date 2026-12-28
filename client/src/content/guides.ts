@@ -20,13 +20,13 @@ export const journal: Guide = {
   module: "/src/JournalPage.tsx",
   published: "2026-12-15",
   label: "Surf journal template",
-  title: "Free Surf Journal Template & Example Session Log | Peak",
-  heading: "How to keep a surf journal",
+  title: "Free Surf Journal Template for Sheets, Excel & Numbers",
+  heading: "Free surf journal template",
   description:
-    "Download a free surf log template, see a filled-in example and learn what to record about your board, waves and tide after each session.",
+    "Download a free CSV surf log for Google Sheets, Excel or Numbers. Copy a sample entry and use two formulas to calculate your surf hours and average session.",
   answer:
     "Start a surf journal with the date, break, board, wave size and a rating. Add one sentence about what you’d change next time. That sentence gives you a reason to reopen the entry before your next surf.",
-  updated: "2026-12-19",
+  updated: "2026-12-28",
   feature: "logging",
   featureLabel: "See what you can log in Peak",
   sections: [
@@ -59,6 +59,8 @@ export const journal: Guide = {
       question: "Can I keep my surf log in a spreadsheet?",
       paragraphs: [
         "Yes. Open the CSV template in Numbers, Excel or Google Sheets and add one row per session. Sort by break, then compare similar wave sizes. Keep a private copy if your notes include places you don’t want to share.",
+        "With the headings in row 1, enter each duration in minutes in column D. In two empty cells outside that column, use =SUM(D2:D1000)/60 for total hours and =AVERAGE(D2:D1000) for average minutes per timed surf. Extend the ranges as your log grows.",
+        "Leave unknown durations blank. For example, 75 minutes, a blank and 45 minutes give you two hours in the water and a 60-minute average. Entering zero for the missing surf would lower the average to 40 minutes. Wait until you have a timed surf before using AVERAGE.",
         "Use the template as a standalone worksheet. Peak can’t import a CSV. Peak can export its own sessions as CSV or JSON. To preserve photos and videos for a restore, use a full backup in Files.",
       ],
     },
@@ -112,13 +114,13 @@ export const windows: Guide = {
   module: "/src/WindowsPage.tsx",
   published: "2026-12-15",
   label: "Find a surf window",
-  title: "How to Find Your Best Time to Surf a Break | Peak",
+  title: "Best Time to Surf: Comparing Tide, Wind & Swell | Peak Surf",
   heading: "When is the best time to surf your break?",
   description:
     "Compare swell, wind and tide with past sessions at one break. See how Peak finds a personal surf window and why some forecasts show no suggested time.",
   answer:
     "To find your best time to surf, compare forecast hours with sessions you rated at the same break. Look for similar swell, wind and tide. In Peak, Best Window Today uses that history to suggest a time when the match is strong enough.",
-  updated: "2026-12-19",
+  updated: "2026-12-28",
   feature: "conditions",
   featureLabel: "See how Peak records conditions",
   sections: [
@@ -256,4 +258,54 @@ export const backup: Guide = {
   ],
 };
 
-export const guides = [journal, boards, windows, stats, backup];
+export const wind: Guide = {
+  key: "wind",
+  module: "/src/WindPage.tsx",
+  published: "2026-12-28",
+  updated: "2026-12-28",
+  label: "Surf wind calculator",
+  title: "Surf Wind Calculator: Offshore, Onshore or Cross-Shore?",
+  heading: "Is the wind offshore at your beach?",
+  description:
+    "Choose the direction your beach faces and where the wind comes from. See the wind angle and whether it blows offshore, onshore or along the beach.",
+  answer:
+    "Face the water. Offshore wind blows from behind you toward the sea. Onshore wind blows toward you from the water. Cross-shore wind travels along the beach. At a west-facing beach, an east wind is offshore.",
+  feature: "conditions",
+  featureLabel: "How to log wind and waves in Peak",
+  sections: [
+    {
+      id: "beach-direction",
+      question: "Which way does my beach face?",
+      paragraphs: [
+        "On a map with north at the top, find the stretch of sand beside your break. Draw an imaginary line straight out to sea at a right angle to the water’s edge. If it points down and left, choose southwest.",
+        "Try the same exercise at the other end of a curved bay. An east wind blows straight offshore on a west-facing section and along the beach on a south-facing section.",
+      ],
+    },
+    {
+      id: "wind-arrow",
+      question: "Do I follow the wind arrow or the compass letters?",
+      paragraphs: [
+        "Use the letters for the direction the wind comes from. NE means it blows from the northeast toward the southwest. If your forecast only shows an arrow, check its legend. An arrow showing travel points the opposite way from the source you enter here.",
+        "With the beach facing west, try NE and then NW. Both winds blow partly south along the beach. The northeast wind also blows out to sea, while the northwest wind blows in toward land.",
+      ],
+    },
+    {
+      id: "wind-angle",
+      question: "How does the wind calculator work?",
+      paragraphs: [
+        "The calculator compares the direction the air travels with the direction you face looking out to sea. It uses the smaller angle between them. At 0° the wind blows straight offshore, at 90° it runs along the beach and at 180° it blows straight onshore.",
+        "For angles between those marks, the result shows whether the wind crosses the beach toward land or toward the sea. The 16 compass points are spaced 22.5° apart. Use a steady wind direction for this comparison. Calm or variable wind has no single direction to enter.",
+      ],
+    },
+    {
+      id: "surf-log",
+      question: "What should I record in my surf log?",
+      paragraphs: [
+        "Write down the wind direction, speed and what the water looked like at the peak. For example, “NE at 6 mph, smooth at the point, ripples halfway down the beach.” Keep the spot name consistent so you can compare entries.",
+        "A headland can shelter one part of a break. Check the actual surface against the forecast and note any difference. The calculator only describes direction. It has no live weather data and cannot assess water safety.",
+      ],
+    },
+  ],
+};
+
+export const guides = [journal, boards, windows, wind, stats, backup];

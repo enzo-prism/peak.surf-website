@@ -73,6 +73,19 @@ try {
   const { guides } = await vite.ssrLoadModule("/src/content/guides.ts");
   const { logFields, templatePath } = await vite.ssrLoadModule("/src/content/logTemplate.ts");
   const { watchAnswers } = await vite.ssrLoadModule("/src/content/appleWatch.ts");
+  const { compass, readWind } = await vite.ssrLoadModule("/src/content/wind.ts");
+  for (const facing of compass.keys()) {
+    for (const from of compass.keys()) {
+      const { angle, label } = readWind(facing, from);
+      const projection = -Math.cos((from - facing) * Math.PI / 8);
+      const expected = Math.abs(projection) < 1e-8 ? "Cross-shore"
+        : projection === 1 ? "Offshore" : projection === -1 ? "Onshore"
+        : projection > 0 ? "Cross-offshore" : "Cross-onshore";
+      if (label !== expected || Math.abs(Math.cos(angle * Math.PI / 180) - projection) > 1e-8) {
+        fail("wind", `incorrect result for beach facing ${compass[facing]} and wind from ${compass[from]}`);
+      }
+    }
+  }
   const { tracking } = await vite.ssrLoadModule("/src/content/tracking.ts");
   const { sourcesFor, reviewedVersion } = await vite.ssrLoadModule("/src/content/sources.ts");
   if (reviewedVersion !== site.APP_VERSION) {
@@ -95,6 +108,7 @@ try {
   const pagePaths = new Set(registry.pages.map((page) => page.path));
   const titles = new Map();
   const descriptions = new Map();
+  const socialImages = new Set();
 
   for (const page of registry.pages) {
     const where = page.file;
@@ -134,19 +148,54 @@ try {
     }
 
     if (ogUrl !== expectedUrl) fail(where, `og:url is ${ogUrl}, expected ${expectedUrl}`);
-    for (const key of ["og:title", "og:description", "og:image"]) {
-      if (!metaContent(html, "property", key)) fail(where, `missing ${key}`);
+    if (decode(title ?? "") !== page.title || page.description !== description) fail(where, "registry copy mismatch");
+    if ((html.match(/<link rel="canonical"/g) ?? []).length !== Number(page.indexable)) {
+      fail(where, "unexpected number of canonical tags");
     }
-    for (const key of ["twitter:card", "twitter:title", "twitter:image"]) {
-      if (!metaContent(html, "name", key)) fail(where, `missing ${key}`);
+    if (page.key === "home" && !metaContent(html, "name", "google-site-verification")) {
+      fail(where, "missing Search Console verification");
     }
 
     const image = metaContent(html, "property", "og:image");
-    if (!image?.startsWith(site.SITE_URL + "/") || !distFiles.has(new URL(image).pathname) ||
-        image !== metaContent(html, "name", "twitter:image") ||
-        image !== metaContent(html, "property", "og:image:secure_url") ||
-        !metaContent(html, "property", "og:image:alt")) {
-      fail(where, "social preview missing or inconsistent");
+    const alt = metaContent(html, "property", "og:image:alt");
+    const social = page.socialDescription ?? page.description;
+    const required = {
+      name: {
+        description: page.description, robots, "twitter:card": "summary_large_image",
+        "twitter:title": page.title, "twitter:description": social, "twitter:image": image,
+        "twitter:image:alt": alt, "apple-itunes-app": `app-id=${site.APP_STORE_ID}`,
+      },
+      property: {
+        "og:title": page.title, "og:description": social, "og:url": expectedUrl,
+        "og:type": page.article ? "article" : "website", "og:site_name": site.SITE_NAME,
+        "og:locale": "en_US", "og:image": image, "og:image:secure_url": image,
+        "og:image:width": "1200", "og:image:height": "630", "og:image:alt": alt,
+        "og:image:type": page.indexable ? "image/jpeg" : "image/png",
+      },
+    };
+    for (const [attr, tags] of Object.entries(required)) {
+      for (const [key, expected] of Object.entries(tags)) {
+        if (!expected || html.split(`<meta ${attr}="${key}"`).length !== 2 || metaContent(html, attr, key) !== expected) {
+          fail(where, `missing, duplicate or incorrect ${key}`);
+        }
+      }
+    }
+    if (page.indexable) {
+      if (image !== site.absoluteUrl(`/social/${page.key}.jpg`) || socialImages.has(image)) {
+        fail(where, "expected a unique page-specific social card");
+      }
+      socialImages.add(image);
+    }
+    if (!image?.startsWith(site.SITE_URL + "/") || !distFiles.has(new URL(image).pathname)) {
+      fail(where, "social preview asset missing");
+    } else if (page.indexable) {
+      const jpeg = await fs.readFile(path.join(distDir, new URL(image).pathname));
+      // Baseline or progressive JPEG frame. The generator encodes 8-bit RGB.
+      const frame = jpeg.toString("latin1").match(/\xff[\xc0\xc2]\x00\x11\x08/);
+      if (jpeg.readUInt16BE(0) !== 0xffd8 || !frame ||
+          jpeg.readUInt16BE(frame.index + 5) !== 630 || jpeg.readUInt16BE(frame.index + 7) !== 1200) {
+        fail(where, "social JPEG dimensions disagree with Open Graph");
+      }
     }
 
     if (page.indexable) {
@@ -351,16 +400,33 @@ try {
     fail("sitemap.xml", `urls ${JSON.stringify(sitemapUrls)} != indexable pages`);
   }
 
+  const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  for (const [index, page] of registry.indexablePages.entries()) {
+    const entry = entries[index]?.[1] ?? "";
+    if (!entry.includes(`<lastmod>${page.updated}</lastmod>`) || page.updated > new Date().toISOString().slice(0, 10)) {
+      fail(page.file, "invalid sitemap revision date");
+    }
+    const html = await fs.readFile(path.join(distDir, page.file), "utf8");
+    for (const [, src] of html.matchAll(/<img [^>]*?src="(\/app-screens\/[^"]+)"/g)) {
+      if (!distFiles.has(src) || !entry.includes(`<image:loc>${site.absoluteUrl(src)}</image:loc>`)) {
+        fail(page.file, `missing screenshot or sitemap image ${src}`);
+      }
+    }
+  }
+
   const robots = await fs.readFile(path.join(distDir, "robots.txt"), "utf8").catch(() => "");
   if (!robots.includes(`Sitemap: ${site.SITE_URL}/sitemap.xml`)) fail("robots.txt", "missing Sitemap line");
-  if (/^Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt", "blocks the whole site");
+  if (/^disallow:\s*\//im.test(robots) || !robots.includes("User-agent: *\nAllow: /")) {
+    fail("robots.txt", "public site must allow crawling");
+  }
 
   const llms = await fs.readFile(path.join(distDir, "llms.txt"), "utf8").catch(() => "");
   if (!llms.startsWith(`# ${site.SITE_NAME}`)) fail("llms.txt", "missing H1");
   for (const pageUrl of expectedSitemap) {
     if (!llms.includes(`](${pageUrl})`)) fail("llms.txt", `does not link ${pageUrl}`);
   }
-  if (!llms.includes(`Current version: ${site.APP_VERSION}`)) fail("llms.txt", "stale version");
+  if (!llms.includes(`Peak ${site.APP_VERSION} requires`) || !llms.includes(`](${site.APP_STORE_URL})`) ||
+      !llms.includes(`](${site.absoluteUrl(templatePath)})`)) fail("llms.txt", "stale version or missing downloads");
 
   for (const item of allFaqItems) {
     const source = site.absoluteUrl(registry.pageByKey("faq").path) + "#" + item.id;
@@ -371,11 +437,11 @@ try {
   for (const guide of guides) {
     if (!fullText.includes(guide.answer)) fail("llms-full.txt", `missing answer for ${guide.key}`);
   }
-  for (const match of fullText.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+  for (const match of (llms + "\n" + fullText).matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
     const { origin, pathname, hash } = new URL(match[1]);
     if (origin !== site.SITE_URL) continue;
     if (hash ? !idsByPath.get(pathname)?.has(hash.slice(1)) : !(pagePaths.has(pathname) || distFiles.has(pathname))) {
-      fail("llms-full.txt", `broken source link ${match[1]}`);
+      fail("llms", `broken source link ${match[1]}`);
     }
   }
   const vercel = JSON.parse(await fs.readFile(path.join(projectRoot, "vercel.json"), "utf8"));

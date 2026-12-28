@@ -6,7 +6,7 @@
 // (APP_VERSION in site.ts). Do not describe unreleased features.
 
 import { hrefFor } from "../seo/routes";
-import { APP_DEVELOPER, APP_VERSION, MIN_IOS, SUPPORT_EMAIL } from "../site";
+import { APP_DEVELOPER, APP_STORE_NAME, APP_VERSION, MIN_IOS, SUPPORT_EMAIL } from "../site";
 
 export type FaqItem = {
   id: string;
@@ -40,6 +40,11 @@ export const faqGroups: FaqGroup[] = [
         answer:
           "Yes. Peak is free to download on the App Store, with no ads and no account to create.",
         featured: true,
+      },
+      {
+        id: "download-peak-surf",
+        question: "Where can I download the Peak Surf app?",
+        answer: `Search the App Store for “${APP_STORE_NAME}” by ${APP_DEVELOPER} on your iPhone or iPad. Tap Get, then open Peak and choose Log a finished surf to save your first entry. You can start with just the spot name.`,
       },
       {
         id: "manual-log",

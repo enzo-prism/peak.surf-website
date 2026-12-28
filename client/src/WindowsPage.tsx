@@ -1,6 +1,8 @@
 import { AppStoreBadge } from "@/components/AppStoreBadge";
 import AppStoreLink from "@/components/AppStoreLink";
 import { SurfGuide } from "@/components/SurfGuide";
+import { ChevronLink } from "@/components/Kit";
+import { hrefFor } from "@/seo/routes";
 import { windows } from "@/content/guides";
 
 export default function WindowsPage() {
@@ -47,6 +49,7 @@ export default function WindowsPage() {
         <p className="t-caption">
           Two fictional entries to illustrate the comparison. A pair of sessions alone doesn’t establish a pattern.
         </p>
+        <ChevronLink href={hrefFor("wind")}>Check the wind direction at your beach</ChevronLink>
       </figure>
     </SurfGuide>
   );

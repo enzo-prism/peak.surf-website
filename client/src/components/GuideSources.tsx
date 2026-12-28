@@ -6,12 +6,12 @@ import { ChevronLink } from "./Kit";
 export function GuideSources({ page }: { page: PageKey }) {
   return (
     <aside className="guide-sources" aria-label="Sources">
-      <h2 className="t-eyebrow">Sources for Peak {APP_VERSION}</h2>
-      <ChevronLink href={hrefFor("changelog") + "#peak-" + APP_VERSION.replaceAll(".", "-")}>
+      <h2 className="t-eyebrow">{page === "wind" ? "Wind references" : `Sources for Peak ${APP_VERSION}`}</h2>
+      {page !== "wind" && <ChevronLink href={hrefFor("changelog") + "#peak-" + APP_VERSION.replaceAll(".", "-")}>
         Release notes
-      </ChevronLink>
+      </ChevronLink>}
       {sourcesFor(page).map(({ label, url }) => (
-        <ChevronLink key={url} href={url} external>{label} on GitHub</ChevronLink>
+        <ChevronLink key={url} href={url} external>{label}{url.startsWith("https://github.com/") && " on GitHub"}</ChevronLink>
       ))}
     </aside>
   );
